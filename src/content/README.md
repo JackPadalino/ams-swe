@@ -31,6 +31,11 @@ units/
   folder from the student's work page to check it by hand.
 - `"afterPrevious": true`: stays locked until the lesson before it in the
   module is passed.
+- `"devSkills": true`: a Dev Skills lesson (real developer habits like
+  researching, debugging, VS Code). It gets a 🛠️ Dev Skills badge; start its
+  title with "Dev Skills: ". Each module ends with one.
+- `"skipSyntaxCheck": true`: Check my work skips the up-front "Fix your HTML
+  first" check (for debugging lessons, where finding broken HTML is the point).
 - `"questions"`: short-answer boxes, e.g. `[{ "id": "secret", "label": "What's the secret word?" }]`.
   Checks read them from `answers`.
 - `"previewExtra"`: HTML added to the bottom of the student's page in the
@@ -39,6 +44,11 @@ units/
 In lessons, Check my work checks items in order and stops at the first wrong
 one, so students fix one thing at a time. Each item's hint shows from its
 second wrong try.
+
+A check can also have `tip({ answers })`, which returns advice (or null).
+It shows on the first wrong try instead of "not quite": Dev Skills search
+questions use `searchQuestionTip()` from checkHelpers for this. A quote that
+starts with 🔎 in lesson.md becomes a highlighted "look it up" box.
 
 Each lesson saves its own files, starting from its `starter/` folder. Images
 any page can use go in `public/avatars/` and are written as

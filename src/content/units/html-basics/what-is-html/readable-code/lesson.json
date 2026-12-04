@@ -1,0 +1,11 @@
+{
+  "title": "Dev Skills: Writing Readable Code",
+  "order": 4,
+  "type": "challenge",
+  "minutes": 20,
+  "devSkills": true,
+  "questions": [
+    { "id": "comments", "label": "What does the browser do with comments (<!-- … -->)?" },
+    { "id": "indent", "label": "Why do developers indent their code? Answer in your own words." }
+  ]
+}

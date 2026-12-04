@@ -92,3 +92,5 @@
   .download-card-icon { width: 44px; height: 44px; }
   .download-card-actions { grid-column: 1 / -1; justify-content: flex-start; }
 }
+.lesson-row.dev-skills { background: repeating-linear-gradient(-45deg, var(--surface), var(--surface) 10px, var(--surface-2) 10px, var(--surface-2) 20px); }
+.lesson-row.dev-skills .lesson-row-sub { font-weight: 700; color: var(--ink); }

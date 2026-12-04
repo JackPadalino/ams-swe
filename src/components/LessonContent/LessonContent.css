@@ -45,3 +45,9 @@
   background: #fff;
 }
 .lesson-figure figcaption { margin-top: 8px; font-size: 13.5px; color: var(--text-muted); text-align: center; }
+.lesson-content blockquote.lesson-lookup {
+  background: var(--accent-soft);
+  border-style: dashed;
+  border-color: var(--accent);
+  box-shadow: none;
+}

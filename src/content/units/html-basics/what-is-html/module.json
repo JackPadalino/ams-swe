@@ -8,6 +8,7 @@
     "Explain what HTML is and what a browser does with it",
     "Name the parts of an HTML file",
     "Point out the opening tag, closing tag and content of an element",
-    "Use empty elements like <hr> and <br>"
+    "Use empty elements like <hr> and <br>",
+    "Write code other people can read: one element per line, indented, with comments"
   ]
 }

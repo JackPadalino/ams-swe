@@ -11,12 +11,12 @@ const STATUS_PILLS = {
 
 export default function LessonRow({ lesson, number, status, isCurrent }) {
   return (
-    <Link to={pathTo(lesson)} className={`lesson-row ${isCurrent ? "current" : ""} ${lesson.type === "project" ? "project" : ""}`}>
+    <Link to={pathTo(lesson)} className={`lesson-row ${isCurrent ? "current" : ""} ${lesson.type === "project" ? "project" : ""} ${lesson.devSkills ? "dev-skills" : ""}`}>
       <span className={`lesson-row-num ${status}`}>{status === "done" ? "✓" : lesson.type === "project" ? "★" : number}</span>
       <div className="lesson-row-body">
         <div className="lesson-row-title">{lesson.title}</div>
         <div className="lesson-row-sub">
-          {TYPE_LABELS[lesson.type] ?? "Lesson"}
+          {lesson.devSkills ? "🛠️ Dev Skills" : TYPE_LABELS[lesson.type] ?? "Lesson"}
           {lesson.minutes && <> · {lesson.minutes} min</>}
           {lesson.checks.length > 0 && <> · {lesson.checks.length} {lesson.type === "project" ? "requirements" : "checks"}</>}
         </div>

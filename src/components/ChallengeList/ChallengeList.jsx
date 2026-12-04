@@ -9,11 +9,15 @@ const STILL_STUCK = "Still stuck? Re-read the lesson, then ask a classmate or yo
 
 // The one feedback box under an item. Its text is replaced (not added to) as
 // the student keeps trying: "not quite" → the hint → the hint plus "ask for help".
-function FeedbackBox({ check, fails, last }) {
+// A check with its own tip() (search questions) shows that tip right away.
+function FeedbackBox({ check, fails, last, answers }) {
   if (last === "pass") {
     return <p className="challenge-box good">Nice! That's right.</p>;
   }
   if (last !== "fail") return null;
+
+  const tip = check.tip?.({ answers });
+  if (tip) return <p key={`${fails}-${tip}`} className="challenge-box bad">{tip}</p>;
 
   let content = NOT_QUITE;
   if (fails >= HINT_AFTER_ATTEMPTS && check.hint) {
@@ -83,7 +87,7 @@ export default function ChallengeList({ checks, questions, progress, onSubmit, a
                 {mark} {check.label}
               </span>
             )}
-            <FeedbackBox check={check} fails={fails} last={last} />
+            <FeedbackBox check={check} fails={fails} last={last} answers={answers} />
           </li>
         );
       })}

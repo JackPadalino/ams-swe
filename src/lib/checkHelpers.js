@@ -9,6 +9,12 @@
 //       test: ({ doc, html, preview, answers }) => doc.querySelector("h1") !== null,
 //     },
 //     {
+//       question: "searchMark",                   // a search question (Dev Skills):
+//       label: "Writes a good search question",   // tip() explains what to improve, and
+//       test: ({ answers }) => !tip(answers),     // shows on the first wrong try instead
+//       tip: ({ answers }) => searchQuestionTip(answers.searchMark, { … }),  // of "not quite"
+//     },
+//     {
 //       question: "browser",                      // grades a question from lesson.json:
 //       label: "Knows what reads HTML",           // the student sees the question and an
 //       hint: "You're using one right now.",      // answer box instead of the label, and
@@ -64,6 +70,11 @@ export function normalize(answer = "") {
   return answer.toLowerCase().replace(/["'`.!]/g, "").replace(/\s+/g, " ").trim();
 }
 
+// True if the answer names this tag, written as "ul", "<ul>" or "</ul>".
+export function namesTag(answer = "", tag) {
+  return normalize(answer).replace(/[<>/\s]/g, "") === tag;
+}
+
 // True if the answer is a number within `tolerance` of `expected`. "120px" counts as 120.
 export function numberNear(answer = "", expected, tolerance = 1) {
   const n = parseFloat(answer.replace(/[^\d.-]/g, ""));
@@ -87,4 +98,30 @@ export function yourTurn(doc) {
 // The elements in the YOUR TURN part that match a CSS selector.
 export function inYourTurn(doc, selector) {
   return yourTurn(doc).filter((el) => el.matches(selector));
+}
+
+// Is this a good search question, the way Dev Skills lessons teach them?
+//   "How do I highlight text in HTML?"
+// Returns null when it's good, or a tip saying what to improve.
+//   topic:     words that show they named what they want, e.g. ["highlight"]
+//   example:   what to suggest if they didn't, e.g. "highlight text"
+//   answer:    a pattern that would mean they already know the answer, e.g. /<\s*mark|mark tag/i
+//   languages: what counts as naming the language (default html and css)
+export function searchQuestionTip(text = "", { topic, example, answer, languages = ["html", "css"] }) {
+  const question = text.trim();
+  const words = question.split(/\s+/).filter(Boolean);
+  if (words.length < 4) return "Give it a few more words, so a search engine knows exactly what you mean.";
+  if (!/^(how|what|which|why|where|can|is|does|do)\b/i.test(question)) {
+    return "Phrase it as a question: start with \"How do I…\" or \"What…\".";
+  }
+  if (!new RegExp(`\\b(${languages.join("|")})\\b`, "i").test(question)) {
+    return "Say which language it's in: add \"in HTML\" (or \"in CSS\"), so you get web results, not Google Docs or Word.";
+  }
+  if (answer && answer.test(question)) {
+    return "If you already knew the answer, you wouldn't need to search! Ask it the way you would before you know.";
+  }
+  if (!topic.some((word) => question.toLowerCase().includes(word))) {
+    return `Say exactly what you want to do, like "${example}".`;
+  }
+  return null;
 }

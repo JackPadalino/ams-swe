@@ -33,7 +33,7 @@ export default function LessonPanel({ blockPaste, unit, lesson, number, progress
     <section className="lesson-panel">
       <header className="lesson-panel-head">
         <div className="eyebrow">
-          {isCapstone ? "Capstone" : `Lesson ${number}`} · {TYPE_LABELS[lesson.type] ?? "Lesson"}
+          {isCapstone ? "Capstone" : `Lesson ${number}`} · {lesson.devSkills ? "🛠️ Dev Skills" : TYPE_LABELS[lesson.type] ?? "Lesson"}
           {lesson.minutes && <> · ~{lesson.minutes} min</>}
         </div>
         <h1>{lesson.title}</h1>

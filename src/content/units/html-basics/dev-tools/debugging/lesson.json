@@ -1,0 +1,12 @@
+{
+  "title": "Dev Skills: Debugging",
+  "order": 3,
+  "type": "challenge",
+  "minutes": 30,
+  "devSkills": true,
+  "skipSyntaxCheck": true,
+  "questions": [
+    { "id": "panel", "label": "Which DevTools panel shows a page's HTML, so you can inspect something that looks broken?" },
+    { "id": "colon", "label": "In CSS, what character goes between a property and its value?" }
+  ]
+}

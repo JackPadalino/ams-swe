@@ -1,0 +1,15 @@
+{
+  "title": "Dev Skills: Asking Questions, Doing Research",
+  "order": 4,
+  "type": "challenge",
+  "minutes": 30,
+  "devSkills": true,
+  "questions": [
+    { "id": "searchMark", "label": "Write the question you'd search to find out how to highlight text, like with a highlighter pen.", "placeholder": "How do I…" },
+    { "id": "mark", "label": "What tag highlights text?", "placeholder": "Now look it up!" },
+    { "id": "searchQuote", "label": "Write the question you'd search to find out how to show a long quote from someone, set apart from the rest of the page.", "placeholder": "How do I…" },
+    { "id": "blockquote", "label": "What tag shows a long quote as its own block?", "placeholder": "Now look it up!" },
+    { "id": "searchSup", "label": "Write the question you'd search to find out how to make small raised text, like the \"st\" in 1st.", "placeholder": "How do I…" },
+    { "id": "sup", "label": "What tag makes text raised up like that?", "placeholder": "Now look it up!" }
+  ]
+}

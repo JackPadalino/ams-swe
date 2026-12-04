@@ -78,7 +78,8 @@ function LessonView({ unit, module, lesson, crumbs }) {
   // past it, so the page could look right while the code is wrong.
   async function checkWork() {
     if (checking) return;
-    const error = findSyntaxError(files["index.html"] ?? "");
+    // Debugging lessons skip this: finding the broken HTML is the point.
+    const error = lesson.skipSyntaxCheck ? null : findSyntaxError(files["index.html"] ?? "");
     setSyntaxError(error);
     if (error) return;
     setChecking(true);

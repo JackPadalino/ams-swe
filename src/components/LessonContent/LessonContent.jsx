@@ -9,6 +9,7 @@ const escapeAttr = (text = "") => text.replace(/&/g, "&amp;").replace(/"/g, "&qu
 //
 // images: { "diagram.svg": url } for pictures in the lesson's folder.
 // ![What it shows](diagram.svg "A caption") becomes a figure with a caption.
+// A quote that starts with 🔎 ("> 🔎 **Look it up:** …") becomes a Look it up box.
 export default function LessonContent({ markdown, images = {} }) {
   const html = useMemo(() => {
     const marked = new Marked({
@@ -17,6 +18,11 @@ export default function LessonContent({ markdown, images = {} }) {
           const src = images[href] ?? href;
           const caption = title ? `<figcaption>${escapeAttr(title)}</figcaption>` : "";
           return `<figure class="lesson-figure"><img src="${escapeAttr(src)}" alt="${escapeAttr(text)}">${caption}</figure>`;
+        },
+        blockquote({ tokens }) {
+          const body = this.parser.parse(tokens);
+          const lookup = /^\s*<p>\s*🔎/.test(body);
+          return `<blockquote${lookup ? ' class="lesson-lookup"' : ""}>${body}</blockquote>`;
         },
       },
     });

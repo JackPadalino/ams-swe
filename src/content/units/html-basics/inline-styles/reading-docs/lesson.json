@@ -1,0 +1,13 @@
+{
+  "title": "Dev Skills: Reading Documentation",
+  "order": 4,
+  "type": "challenge",
+  "minutes": 25,
+  "devSkills": true,
+  "questions": [
+    { "id": "section", "label": "On an MDN page, which section lists all the values a property can have?" },
+    { "id": "transform", "label": "Read MDN's page for text-transform. What value makes every letter a capital?", "placeholder": "Look it up on MDN" },
+    { "id": "spacing", "label": "Read MDN's page for letter-spacing. Write one value it can have, copied from its Syntax section or examples.", "placeholder": "Look it up on MDN" },
+    { "id": "compat", "label": "What does the Browser compatibility table at the bottom of an MDN page tell you?" }
+  ]
+}

@@ -1,7 +1,8 @@
 {
-  "title": "Build it in VS Code",
+  "title": "Dev Skills: Setting Up VS Code",
   "order": 2,
   "type": "upload",
   "minutes": 60,
-  "afterPrevious": true
+  "afterPrevious": true,
+  "devSkills": true
 }
