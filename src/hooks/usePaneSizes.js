@@ -1,0 +1,40 @@
+import { useState } from "react";
+
+// How much room each pane gets in a lesson, as percentages. Each layout keeps
+// its own sizes, remembered in this browser only.
+//   lesson  the lesson text's share of the page width
+//   code    the code editor's share (next to or above the preview)
+const KEY = "ams-swe:pane-sizes";
+const DEFAULTS = {
+  side: { lesson: 30, code: 50 },
+  stacked: { lesson: 42, code: 50 },
+  upload: { lesson: 42, code: 50 },
+};
+
+function load() {
+  try {
+    return JSON.parse(localStorage.getItem(KEY)) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+// Returns [sizes, setSize(name, value), resetSize(name)] for one layout.
+export function usePaneSizes(layout) {
+  const [saved, setSaved] = useState(load);
+  const sizes = { ...DEFAULTS[layout], ...saved[layout] };
+
+  function update(name, value) {
+    setSaved((all) => {
+      const next = { ...all, [layout]: { ...all[layout], [name]: value } };
+      try {
+        localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {
+        // Private windows can block storage; the sizes just won't be remembered.
+      }
+      return next;
+    });
+  }
+
+  return [sizes, update, (name) => update(name, DEFAULTS[layout][name])];
+}

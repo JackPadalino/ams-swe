@@ -1,0 +1,24 @@
+.splitter { position: relative; background: var(--ink); touch-action: none; z-index: 1; }
+.splitter-columns { width: 8px; cursor: col-resize; }
+.splitter-rows { height: 8px; cursor: row-resize; }
+/* A small grip in the middle */
+.splitter::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: #6c6688;
+}
+.splitter-columns::after { width: 2px; height: 36px; }
+.splitter-rows::after { width: 36px; height: 2px; }
+.splitter:hover::after, .splitter:focus-visible::after, .splitter:active::after { background: var(--yellow); }
+.splitter:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: -3px; }
+
+/* While dragging, keep the resize cursor everywhere and stop iframes eating the mouse. */
+body.is-resizing { user-select: none; }
+body.is-resizing iframe { pointer-events: none; }
+body.resizing-columns, body.resizing-columns * { cursor: col-resize !important; }
+body.resizing-rows, body.resizing-rows * { cursor: row-resize !important; }
+
+@media (max-width: 900px) { .splitter { display: none; } }

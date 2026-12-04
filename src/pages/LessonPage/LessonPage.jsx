@@ -6,9 +6,11 @@ import { useProgress } from "../../context/ProgressContext";
 import { WorkspaceProvider, useWorkspace } from "../../context/WorkspaceContext";
 import { lessonsBlocking, pathTo } from "../../lib/lessonStatus";
 import { useComments } from "../../hooks/useComments";
+import { usePaneSizes } from "../../hooks/usePaneSizes";
 import { findSyntaxError } from "../../lib/findSyntaxError";
 import { runCheck } from "../../lib/runCheck";
 import LockedNotice from "../../components/LockedNotice/LockedNotice";
+import Splitter from "../../components/Splitter/Splitter";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import LessonPanel from "./LessonPanel";
@@ -67,6 +69,7 @@ function LessonView({ unit, module, lesson, crumbs }) {
   // { line, message } when the HTML has a mistake, found by the last check.
   const [syntaxError, setSyntaxError] = useState(null);
   const [layout, setLayout] = useLessonLayout();
+  const [sizes, setSize, resetSize] = usePaneSizes(layout);
 
   const progress = lessonProgress(lesson.id);
   const isProject = lesson.type === "project";
@@ -97,7 +100,7 @@ function LessonView({ unit, module, lesson, crumbs }) {
   return (
     <div className={`lesson-page c-${module.color}`}>
       <TopBar crumbs={crumbs} />
-      <div className={`lesson-split layout-${layout}`}>
+      <div className={`lesson-split layout-${layout}`} style={{ "--lesson-size": `${sizes.lesson}%` }}>
         <LessonPanel
           blockPaste={!isTeacher}
           unit={unit}
@@ -111,6 +114,14 @@ function LessonView({ unit, module, lesson, crumbs }) {
           onCheck={checkWork}
           onAnswer={(questionId, text) => setAnswer(lesson.id, questionId, text)}
         />
+        <Splitter
+          label="Resize the lesson"
+          value={sizes.lesson}
+          min={20}
+          max={65}
+          onChange={(v) => setSize("lesson", v)}
+          onReset={() => resetSize("lesson")}
+        />
         <WorkPanel
           unit={unit}
           lesson={lesson}
@@ -118,6 +129,9 @@ function LessonView({ unit, module, lesson, crumbs }) {
           blockPaste={!isTeacher}
           syntaxError={syntaxError}
           layout={layout}
+          codeSize={sizes.code}
+          onCodeSize={(v) => setSize("code", v)}
+          onCodeReset={() => resetSize("code")}
           onToggleLayout={() => setLayout(layout === "side" ? "stacked" : "side")}
         />
       </div>

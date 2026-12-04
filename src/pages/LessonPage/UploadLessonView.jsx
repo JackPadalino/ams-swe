@@ -2,7 +2,9 @@ import { useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useProgress } from "../../context/ProgressContext";
 import { useComments } from "../../hooks/useComments";
+import { usePaneSizes } from "../../hooks/usePaneSizes";
 import { filesToSave } from "../../lib/readFolder";
+import Splitter from "../../components/Splitter/Splitter";
 import TopBar from "../../components/TopBar/TopBar";
 import LessonPanel from "./LessonPanel";
 import UploadPanel from "./UploadPanel";
@@ -16,6 +18,7 @@ export default function UploadLessonView({ unit, module, lesson, crumbs }) {
   const { lessonProgress, saveUpload } = useProgress();
   const progress = lessonProgress(lesson.id);
   const previewRef = useRef(null);
+  const [sizes, setSize, resetSize] = usePaneSizes("upload");
   // What's on screen: the latest upload this visit (pictures and all), or what was saved before.
   const [files, setFiles] = useState(progress.files);
 
@@ -31,7 +34,7 @@ export default function UploadLessonView({ unit, module, lesson, crumbs }) {
   return (
     <div className={`lesson-page c-${module.color}`}>
       <TopBar crumbs={crumbs} />
-      <div className="lesson-split">
+      <div className="lesson-split" style={{ "--lesson-size": `${sizes.lesson}%` }}>
         <LessonPanel
           blockPaste={!isTeacher}
           unit={unit}
@@ -43,6 +46,14 @@ export default function UploadLessonView({ unit, module, lesson, crumbs }) {
           comments={comments}
           onCheck={() => {}}
           onAnswer={() => {}}
+        />
+        <Splitter
+          label="Resize the lesson"
+          value={sizes.lesson}
+          min={20}
+          max={65}
+          onChange={(v) => setSize("lesson", v)}
+          onReset={() => resetSize("lesson")}
         />
         <UploadPanel files={files} previewRef={previewRef} onUpload={upload} notSaved={progress.notSaved} />
       </div>

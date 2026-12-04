@@ -1,8 +1,9 @@
 .lesson-page { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-.lesson-split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(360px, 42%) 1fr; }
+/* lesson | splitter | work. --lesson-size is set by dragging the splitter. */
+.lesson-split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, var(--lesson-size, 42%)) auto minmax(0, 1fr); }
 
 /* Lesson side */
-.lesson-panel { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-right: 2px solid var(--ink); }
+.lesson-panel { display: flex; flex-direction: column; min-height: 0; background: var(--surface); }
 .lesson-panel-head { background: var(--mc); color: var(--mc-text); padding: 18px 24px 16px; border-bottom: 2px solid var(--ink); }
 .lesson-panel-head .eyebrow { color: inherit; opacity: 0.85; }
 .lesson-panel-head h1 { font-size: 26px; margin: 4px 0 0; }
@@ -46,24 +47,21 @@
 .lesson-attempts { font: 600 12px var(--mono); color: var(--text-muted); white-space: nowrap; }
 
 /* Work side: tabs, editor, preview */
-.work-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); min-height: 0; }
+/* tabs, code, splitter, preview. --code-size / --preview-size come from the splitter. */
+.work-panel { display: grid; grid-template-rows: auto minmax(0, var(--code-size, 1fr)) auto minmax(0, var(--preview-size, 1fr)); min-height: 0; }
+.work-panel .preview-bar { border-top: 0; }
 
 /* Side by side: lesson | code | preview, with the file tabs across code and preview */
-.lesson-split.layout-side { grid-template-columns: minmax(320px, 30%) 1fr; }
-.work-panel.side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.work-panel.side { grid-template-columns: minmax(0, var(--code-size, 1fr)) auto minmax(0, var(--preview-size, 1fr)); grid-template-rows: auto minmax(0, 1fr); }
 .work-panel.side .file-tabs { grid-column: 1 / -1; }
-.work-panel.side .preview { border-left: 2px solid var(--ink); }
-.work-panel.side .preview-bar { border-top: 0; }
 
 @media (max-width: 900px) {
   .lesson-page { height: auto; overflow: visible; }
   .lesson-split { grid-template-columns: 1fr; }
   .lesson-panel { border-right: 0; border-bottom: 2px solid var(--ink); }
   .lesson-panel-body { overflow: visible; }
-  .lesson-split.layout-side { grid-template-columns: 1fr; }
   .work-panel, .work-panel.side { grid-template-columns: 1fr; grid-template-rows: auto 380px 420px; }
-  .work-panel.side .preview { border-left: 0; }
-  .work-panel.side .preview-bar { border-top: 2px solid var(--ink); }
+  .work-panel .preview-bar { border-top: 2px solid var(--ink); }
   .layout-toggle { display: none; }
 }
 
