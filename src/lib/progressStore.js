@@ -5,7 +5,7 @@
 //   students/{uid}/lessons/{docId}/comments   the teacher's comments on it
 //     { authorId, authorName, text, createdAt }
 //
-// Lesson ids have slashes ("my-corner/structure/lists"), which Firestore
+// Lesson ids have slashes ("html-basics/structure/lists"), which Firestore
 // doesn't allow in a document id, so the doc id swaps them for "~".
 import {
   addDoc,
@@ -20,13 +20,27 @@ import {
   setDoc,
 } from "firebase/firestore";
 import { db } from "./firebase";
+import { courseRenames, loadCourse } from "./loadCourse";
+
+// Old lesson ids -> current ones, so work saved before a rename still shows.
+// scripts/migrate-renamed-lessons.mjs moves it (and its comments) for good.
+const renames = courseRenames(loadCourse());
 
 const docIdFor = (lessonId) => lessonId.replaceAll("/", "~");
 const lessonsOf = (uid) => collection(db, "students", uid, "lessons");
 const lessonDoc = (uid, lessonId) => doc(db, "students", uid, "lessons", docIdFor(lessonId));
 const commentsOf = (uid, lessonId) => collection(lessonDoc(uid, lessonId), "comments");
 
-const byLessonId = (snapshot) => Object.fromEntries(snapshot.docs.map((d) => [d.data().lessonId, d.data()]));
+function byLessonId(snapshot) {
+  const lessons = {};
+  // Docs already under a current id go last, so they win over leftovers under an old id.
+  const docs = [...snapshot.docs].sort((a, b) => Number(!renames[a.data().lessonId]) - Number(!renames[b.data().lessonId]));
+  for (const d of docs) {
+    const id = renames[d.data().lessonId] ?? d.data().lessonId;
+    lessons[id] = { ...d.data(), lessonId: id };
+  }
+  return lessons;
+}
 
 // All of one student's lessons, once: { [lessonId]: data }.
 export async function loadLessons(uid) {

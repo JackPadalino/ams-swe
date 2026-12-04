@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
 import { useProgress } from "../../context/ProgressContext";
 import { lessonStatus, moduleBlocking, pathTo } from "../../lib/lessonStatus";
@@ -12,10 +12,11 @@ import "./UnitPage.css";
 
 export default function UnitPage() {
   const { unitId } = useParams();
-  const { getUnit } = useCourse();
+  const { getUnit, movedTo } = useCourse();
   const { lessonProgress } = useProgress();
   const { isTeacher } = useAuth();
   const unit = getUnit(unitId);
+  if (!unit && movedTo(unitId)) return <Navigate to={`/learn/${movedTo(unitId)}`} replace />;
   if (!unit) return <NotFoundPage />;
 
   const passed = unit.lessons.filter((l) => lessonProgress(l.id).passed).length;

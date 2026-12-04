@@ -1,0 +1,9 @@
+{
+  "title": "My first web page",
+  "order": 1,
+  "type": "project",
+  "minutes": 120,
+  "previousSlugs": [
+    "my-corner"
+  ]
+}

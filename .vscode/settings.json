@@ -1,0 +1,6 @@
+{
+  // Format HTML the way the lessons teach it: <head> and <body> indented
+  // inside <html>, with no extra blank lines around them.
+  "html.format.indentInnerHtml": true,
+  "html.format.extraLiners": ""
+}

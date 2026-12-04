@@ -17,6 +17,29 @@ function partsOf(path) {
 
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id);
 
+// Units and lessons can be renamed: unit.json lists "previousIds" and
+// lesson.json lists "previousSlugs". Returns { oldId: currentId } for every
+// old unit, module and lesson id, so old links and saved work still find them.
+export function courseRenames(units) {
+  const renames = {};
+  for (const unit of units) {
+    const unitIds = [unit.id, ...(unit.previousIds ?? [])];
+    for (const oldUnit of unit.previousIds ?? []) renames[oldUnit] = unit.id;
+    for (const module of unit.modules) {
+      for (const u of unitIds) if (u !== unit.id) renames[`${u}/${module.slug}`] = module.id;
+      for (const lesson of module.lessons) {
+        for (const u of unitIds) {
+          for (const slug of [lesson.slug, ...(lesson.previousSlugs ?? [])]) {
+            const oldId = `${u}/${module.slug}/${slug}`;
+            if (oldId !== lesson.id) renames[oldId] = lesson.id;
+          }
+        }
+      }
+    }
+  }
+  return renames;
+}
+
 export function loadCourse() {
   const units = Object.entries(unitFiles).map(([path, data]) => {
     const [unitId] = partsOf(path);

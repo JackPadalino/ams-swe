@@ -38,6 +38,12 @@ Each lesson saves its own files, starting from its `starter/` folder. Images
 any page can use go in `public/avatars/` and are written as
 `src="avatars/cat.svg"`.
 
+To rename a unit or lesson folder, list its old name so links and saved work
+keep working: `"previousIds": ["old-unit"]` in unit.json, or
+`"previousSlugs": ["old-lesson"]` in lesson.json. Old links redirect, saved
+work shows under the new name, and `npm run migrate:renames` moves it for good
+(see the main README).
+
 `order` sets the sort order. Modules open in that order: each one unlocks when
 every lesson in the modules before it has passed. `color` picks a module color: `orange`, `blue`,
 `violet`, `teal`, `pink` or `yellow`.

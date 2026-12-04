@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
 import { useProgress } from "../../context/ProgressContext";
 import { buildPage } from "../../lib/buildPage";
@@ -12,7 +12,7 @@ import NotFoundPage from "../NotFoundPage/NotFoundPage";
 // It shows the latest saved files, so refreshing picks up new changes.
 export default function ProjectViewPage() {
   const { unitId, moduleSlug, lessonSlug } = useParams();
-  const { getLesson } = useCourse();
+  const { getLesson, movedTo } = useCourse();
   const lesson = getLesson(`${unitId}/${moduleSlug}/${lessonSlug}`);
   const { lessonProgress } = useProgress();
 
@@ -27,6 +27,8 @@ export default function ProjectViewPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const moved = movedTo(`${unitId}/${moduleSlug}/${lessonSlug}`);
+  if (!lesson && moved) return <Navigate to={`/view/${moved}`} replace />;
   if (!lesson) return <NotFoundPage />;
   return <LoadingScreen message="Opening your page…" />;
 }

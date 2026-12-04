@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo } from "react";
-import { loadCourse } from "../lib/loadCourse";
+import { courseRenames, loadCourse } from "../lib/loadCourse";
 
 const CourseContext = createContext(null);
 
@@ -11,8 +11,11 @@ export function CourseProvider({ children }) {
     const modules = units.flatMap((u) => u.modules);
     const lessons = modules.flatMap((m) => m.lessons);
     const find = (list) => (id) => list.find((item) => item.id === id) ?? null;
+    const renames = courseRenames(units);
     return {
       units,
+      // The current id for a renamed unit, module or lesson, or null.
+      movedTo: (oldId) => renames[oldId] ?? null,
       getUnit: find(units),
       getModule: find(modules),
       getLesson: find(lessons),

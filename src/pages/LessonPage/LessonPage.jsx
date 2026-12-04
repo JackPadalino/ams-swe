@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useCourse } from "../../context/CourseContext";
 import { useProgress } from "../../context/ProgressContext";
@@ -18,11 +18,13 @@ import "./LessonPage.css";
 export default function LessonPage() {
   const { unitId, moduleSlug, lessonSlug } = useParams();
   const { isTeacher } = useAuth();
-  const { getUnit, getModule, getLesson } = useCourse();
+  const { getUnit, getModule, getLesson, movedTo } = useCourse();
   const { lessonProgress } = useProgress();
   const unit = getUnit(unitId);
   const module = getModule(`${unitId}/${moduleSlug}`);
   const lesson = getLesson(`${unitId}/${moduleSlug}/${lessonSlug}`);
+  const moved = movedTo(`${unitId}/${moduleSlug}/${lessonSlug}`);
+  if (!lesson && moved) return <Navigate to={`/learn/${moved}`} replace />;
   if (!unit || !module || !lesson) return <NotFoundPage />;
 
   const crumbs = [

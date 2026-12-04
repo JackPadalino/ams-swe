@@ -133,6 +133,18 @@ and the checks most students miss on their first try. Clicking a student
 opens their code, preview, checks and answers, with comments below and a
 Reset lesson button.
 
+## Renaming a unit or lesson
+
+Rename the folder and add its old name to `unit.json` (`"previousIds"`) or
+`lesson.json` (`"previousSlugs"`). Old links redirect and saved work still
+shows. Then move the saved work (and comments) to the new name for good:
+
+```bash
+GOOGLE_APPLICATION_CREDENTIALS=service-account.json npm run migrate:renames -- --project ams-swe --dry-run
+```
+
+Drop `--dry-run` to do it. Running it again is safe.
+
 ## Firestore rules
 
 `firestore.rules` decides who can read and write what: students read and write
