@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// Who can read and write what. The app's role checks are only for showing the
+// right screens; these rules are what actually protect the data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isTeacher() {
+      return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+
+    // Accounts: { email, displayName, role: "teacher" | "student" }.
+    // Made by scripts/create-accounts.mjs, never from the app.
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isTeacher();
+      allow write: if false;
+    }
+
+    // One student's work on one lesson: progress, answers and files.
+    // Only that student writes it; the teacher can read it, and reset it by deleting.
+    match /students/{uid}/lessons/{lessonId} {
+      allow read: if isSelf(uid) || isTeacher();
+      allow create, update: if isSelf(uid);
+      allow delete: if isTeacher();
+
+      // The teacher's comments on that work, shown below it.
+      match /comments/{commentId} {
+        allow read: if isSelf(uid) || isTeacher();
+        allow create: if isTeacher() && request.resource.data.authorId == request.auth.uid;
+        allow update, delete: if isTeacher() && resource.data.authorId == request.auth.uid;
+      }
+    }
+  }
+}

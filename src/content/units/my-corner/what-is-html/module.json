@@ -1,0 +1,13 @@
+{
+  "title": "What is HTML?",
+  "order": 1,
+  "color": "orange",
+  "icon": "</>",
+  "description": "What a web page really is, what's inside an HTML file, and how tags work.",
+  "goals": [
+    "Explain what HTML is and what a browser does with it",
+    "Name the parts of an HTML file",
+    "Point out the opening tag, closing tag and content of an element",
+    "Use empty elements like <hr> and <br>"
+  ]
+}

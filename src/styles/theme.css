@@ -1,0 +1,79 @@
+/* Theme tokens and base element styles. Component styles live next to each
+   component (components/Name/Name.css). The look: cream paper, ink outlines,
+   hard shadows, and one bright color per module. */
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+:root {
+  --ink: #17132b;
+  --bg: #fff4dc;
+  --surface: #ffffff;
+  --surface-2: #fff8ea;
+  --border: #eadcbd;
+  --text: #17132b;
+  --text-muted: #554f6b;
+  --text-faint: #958ea8;
+  --accent: #5b3df5;
+  --accent-hover: #4a2ee0;
+  --accent-soft: #e7e1ff;
+  --good: #0fa968;
+  --good-soft: #c9f5df;
+  --warn: #c26a00;
+  --warn-soft: #ffe7a8;
+  --bad: #e5352b;
+  --bad-soft: #ffd9d4;
+  --yellow: #ffd23f;
+  --pink: #ff4fa3;
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* One color per module. A module's JSON picks one of these by name. */
+.c-orange { --mc: #ff6b35; --mc-soft: #ffe1d4; --mc-text: #fff; }
+.c-blue   { --mc: #2e7cf6; --mc-soft: #d8e7ff; --mc-text: #fff; }
+.c-violet { --mc: #5b3df5; --mc-soft: #e7e1ff; --mc-text: #fff; }
+.c-teal   { --mc: #0fb5a5; --mc-soft: #ccf4ef; --mc-text: #fff; }
+.c-pink   { --mc: #ff4fa3; --mc-soft: #ffd9ec; --mc-text: #fff; }
+.c-yellow { --mc: #f2b705; --mc-soft: #fff0bf; --mc-text: var(--ink); }
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
+
+code, pre { font-family: var(--mono); font-size: 0.88em; }
+:not(pre) > code {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  padding: 0 4px;
+}
+
+input, select, textarea { font: inherit; color: inherit; }
+
+.page { max-width: 1140px; margin: 0 auto; padding: 36px 20px 72px; }
+@media (max-width: 700px) { .page { padding: 24px 16px 56px; } }
+
+.muted { color: var(--text-muted); }
+.eyebrow {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mc, var(--accent));
+}

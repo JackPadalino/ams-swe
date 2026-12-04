@@ -1,0 +1,16 @@
+.requirement-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.requirement {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 2px solid rgba(23, 19, 43, 0.12);
+  font-size: 15px;
+  font-weight: 600;
+}
+.requirement:first-child { border-top: 0; }
+.requirement-mark { color: var(--text-faint); font-weight: 700; }
+.requirement.pass .requirement-mark { color: var(--good); }
+.requirement.fail .requirement-mark { color: var(--bad); }
+.requirement.pass { color: var(--text-muted); }
+.requirement-review { margin-top: 3px; font-size: 13.5px; font-weight: 500; color: var(--text-muted); }

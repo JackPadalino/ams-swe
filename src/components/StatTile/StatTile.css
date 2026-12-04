@@ -1,0 +1,7 @@
+.stat-tile { padding: 14px 16px; }
+.stat-value { font: 700 34px var(--mono); line-height: 1; }
+.stat-label { font-size: 13px; font-weight: 600; margin-top: 6px; }
+.stat-red { background: var(--bad); color: #fff; }
+.stat-violet { background: var(--accent); color: #fff; }
+.stat-yellow { background: var(--yellow); }
+.stat-pink { background: var(--pink); color: #fff; }

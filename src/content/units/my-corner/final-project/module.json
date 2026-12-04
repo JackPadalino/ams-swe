@@ -1,0 +1,11 @@
+{
+  "title": "Capstone Project",
+  "order": 5,
+  "color": "yellow",
+  "icon": "★",
+  "description": "Build your own corner of the web from scratch, using everything from this unit. Opens after you finish every lesson.",
+  "goals": [
+    "Plan and build a complete personal page on your own",
+    "Use structure, links, images, styles and DevTools together"
+  ]
+}

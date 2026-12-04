@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMS SWE Mockups</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .intro { max-width: 680px; margin-bottom: 28px; }
+  .intro h1 { font-size: 28px; margin-bottom: 8px; }
+  .group { margin-top: 28px; }
+  .group h2 { font-size: 15px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .tile { padding: 18px 20px; display: block; color: var(--text); }
+  .tile:hover { border-color: var(--accent); text-decoration: none; }
+  .tile h3 { font-size: 16px; margin-bottom: 4px; }
+  .tile p { margin: 0; color: var(--text-muted); font-size: 14px; }
+  .tile .num { font: 700 12px var(--mono); color: var(--accent); margin-bottom: 6px; }
+  .flow { margin-top: 36px; padding: 20px; }
+  .flow ol { margin: 8px 0 0; padding-left: 20px; color: var(--text-muted); }
+  .flow li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="logo">&lt;/&gt;</span> AMS SWE</div>
+  <span class="pill warn">Mockups only, no real data</span>
+</div>
+
+<main class="page">
+  <div class="intro">
+    <h1>AMS SWE mockups</h1>
+    <p class="muted">A walk through the course app before we build it. It goes: course → <strong>units</strong> → <strong>modules</strong> → <strong>lessons</strong>. Lessons are split screen: the lesson on the left, your files and a live preview on the right, and a <strong>Check my work</strong> button that grades the challenge. The lesson pages are clickable, so try them.</p>
+  </div>
+
+  <section class="group">
+    <h2>Student pages</h2>
+    <div class="grid">
+      <a class="card tile" href="unit.html">
+        <div class="num">01</div>
+        <h3>Unit page</h3>
+        <p>"Unit 2: Building Web Apps" and its six modules, with progress for each and what to do next.</p>
+      </a>
+      <a class="card tile" href="module.html">
+        <div class="num">02</div>
+        <h3>Module page</h3>
+        <p>The URL Parameters module: its lessons in order, each one's status, and the module project at the end.</p>
+      </a>
+      <a class="card tile" href="lesson.html">
+        <div class="num">03</div>
+        <h3>Lesson: split-screen challenge</h3>
+        <p>Read a short lesson, edit files, change the URL in the preview, then click Check my work. <strong>The editor and checks really work.</strong></p>
+      </a>
+      <a class="card tile" href="lesson-database.html">
+        <div class="num">04</div>
+        <h3>Lesson: with the database tool</h3>
+        <p>A Databases lesson where the database tool sits in the right pane and the checks look at what's in your database.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Teacher pages</h2>
+    <div class="grid">
+      <a class="card tile" href="teacher.html">
+        <div class="num">05</div>
+        <h3>Class progress</h3>
+        <p>A grid of every student and every lesson, who's stuck, raised hands, and which checks the class keeps failing. Click a cell to open a student's work.</p>
+      </a>
+      <a class="card tile" href="teacher-student.html">
+        <div class="num">06</div>
+        <h3>One student's work</h3>
+        <p>Their code exactly as they left it, every Check my work attempt, and a place to leave them a note on a line.</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="card flow">
+    <strong>A typical class period</strong>
+    <ol>
+      <li>The student signs in with their ticketapp account and opens <em>Continue where you left off</em>.</li>
+      <li>They read a step, edit <code>app.js</code>, and watch the preview update as they type.</li>
+      <li>They click <em>Check my work</em>. Each check passes or fails with a hint, never the answer.</li>
+      <li>After 3 failed tries, a <em>Raise hand</em> button shows up. It puts them on your Needs attention list.</li>
+      <li>You open their work from the progress grid, see the exact line, and leave a note. It shows up in their lesson.</li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>

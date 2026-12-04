@@ -1,0 +1,29 @@
+.file-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 10px 12px 0;
+  background: var(--ink);
+}
+.file-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 13px var(--mono);
+  padding: 7px 12px;
+  border-radius: 8px 8px 0 0;
+  border: 2px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  color: #cfc9e6;
+  cursor: pointer;
+}
+.file-tab.active { background: #221c3d; color: #fff; border-color: #4c4470; }
+.file-ext { font-size: 9px; padding: 1px 4px; border-radius: 3px; color: #fff; background: #6c6688; }
+.ext-html { background: #ff6b35; }
+.ext-css { background: #2e7cf6; }
+.ext-js { background: #c9a400; }
+.file-tabs-spacer { flex: 1; }
+.file-tabs-status { font: 600 11px var(--mono); color: #8ef0c2; padding-bottom: 9px; }
+.file-tabs-actions { display: flex; gap: 6px; padding-bottom: 6px; }
+.file-tabs-actions .btn { color: #d8d3ea; font-size: 12px; padding: 3px 8px; }

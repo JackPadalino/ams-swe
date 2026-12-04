@@ -1,0 +1,8 @@
+.comment-list { display: flex; flex-direction: column; gap: 10px; }
+.comment { background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow-sm); }
+.comment-meta { font: 600 12px var(--mono); color: var(--text-muted); margin-bottom: 4px; }
+.comment p { margin: 0; white-space: pre-wrap; font-size: 14.5px; }
+.comment-empty { margin: 0; font-size: 14px; }
+.comment-form { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.comment-form textarea { width: 100%; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; font: 14px var(--sans); resize: vertical; background: #fff; }
+.comment-form textarea:focus { outline: 3px solid var(--accent-soft); }

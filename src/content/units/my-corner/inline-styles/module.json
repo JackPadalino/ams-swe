@@ -1,0 +1,13 @@
+{
+  "title": "Style It Inline",
+  "order": 3,
+  "color": "pink",
+  "icon": "🎨",
+  "description": "Make your page yours with colors, fonts and boxes using the style attribute.",
+  "goals": [
+    "Write a style attribute with properties and values",
+    "Use color names and hex colors",
+    "Change fonts, sizes and alignment",
+    "Build a card with borders, padding and rounded corners"
+  ]
+}

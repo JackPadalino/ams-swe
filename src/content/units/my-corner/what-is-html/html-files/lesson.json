@@ -1,0 +1,9 @@
+{
+  "title": "What's inside an HTML file?",
+  "order": 2,
+  "type": "challenge",
+  "minutes": 15,
+  "questions": [
+    { "id": "extension", "label": "What do the names of HTML files end with?", "placeholder": "Hint: look at the tab above the code" }
+  ]
+}

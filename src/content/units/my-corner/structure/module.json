@@ -1,0 +1,13 @@
+{
+  "title": "Structure & Text",
+  "order": 2,
+  "color": "blue",
+  "icon": "H1",
+  "description": "Give your page sections, lists, links and a profile picture.",
+  "goals": [
+    "Organize a page with headings",
+    "Make bulleted and numbered lists",
+    "Link to other websites",
+    "Add images with helpful alt text"
+  ]
+}

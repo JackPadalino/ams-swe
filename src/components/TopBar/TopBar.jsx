@@ -1,0 +1,40 @@
+import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import Button from "../Button/Button";
+import Pill from "../Pill/Pill";
+import "./TopBar.css";
+
+function initials(name = "") {
+  return name.split(/\s+/).filter(Boolean).map((part) => part[0]).join("").slice(0, 2).toUpperCase() || "?";
+}
+
+// Dark bar across the top: brand, optional breadcrumbs, and who's signed in.
+// crumbs: [{ label, to? }] — the last one is the current page.
+export default function TopBar({ crumbs = [] }) {
+  const { profile, isTeacher, logout } = useAuth();
+  const name = profile?.displayName || profile?.email || "";
+
+  return (
+    <header className="topbar">
+      <Link to="/" className="topbar-brand">
+        <span className="topbar-logo">&lt;/&gt;</span> AMS SWE
+      </Link>
+      {isTeacher && <Pill tone="yellow">Teacher</Pill>}
+      {crumbs.length > 0 && (
+        <nav className="topbar-crumbs" aria-label="Breadcrumb">
+          {crumbs.map((crumb, i) => (
+            <span key={i} className={i === crumbs.length - 1 ? "here" : undefined}>
+              {crumb.to && i < crumbs.length - 1 ? <Link to={crumb.to}>{crumb.label}</Link> : crumb.label}
+            </span>
+          ))}
+        </nav>
+      )}
+      <span className="topbar-spacer" />
+      <div className="topbar-user">
+        <span className="topbar-avatar">{initials(name)}</span>
+        <span className="topbar-name">{name}</span>
+        <Button variant="ghost" size="small" onClick={logout}>Sign out</Button>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,44 @@
+# Course content
+
+Lessons are plain files. The app reads everything in `units/` when it builds,
+so adding a lesson means adding a folder. There's nothing here yet.
+
+```
+units/
+  unit-2-web-apps/            ← a unit (folder name is its id)
+    unit.json                 { "title": "Building Web Apps", "order": 2, "description": "…" }
+    downloads/                files for the "Work in VS Code" download (templates, cheat sheets, README.md)
+    url-params/               ← a module
+      module.json             { "title": "URL Parameters", "order": 3, "color": "violet", "description": "…" }
+      greeting-card/          ← a lesson
+        lesson.json           { "title": "Greeting card: two parameters", "order": 3, "minutes": 20 }
+        lesson.md             the lesson text students read on the left side
+        checks.js             the checks behind Check my work (see src/lib/checkHelpers.js)
+        starter/index.html    this lesson's practice file (each lesson has its own)
+        diagram.svg           images the lesson text shows with ![alt](diagram.svg "caption")
+```
+
+`lesson.json` can also have:
+
+- `"type"`: `"reading"`, `"challenge"` or `"project"`. A unit's `"project"` is
+  its capstone: put it in the last module so it opens after every lesson. It checks
+  every requirement at once, and shows no hints. Instead, each requirement in
+  its checks.js can have `review: "module/lesson"`, which links students back
+  to the lesson that teaches it.
+- `"questions"`: short-answer boxes, e.g. `[{ "id": "secret", "label": "What's the secret word?" }]`.
+  Checks read them from `answers`.
+- `"previewExtra"`: HTML added to the bottom of the student's page in the
+  preview, for this lesson only (e.g. a hidden message to find with DevTools).
+
+In lessons, Check my work checks items in order and stops at the first wrong
+one, so students fix one thing at a time. Each item's hint shows from its
+second wrong try.
+
+Each lesson saves its own files, starting from its `starter/` folder. Images
+any page can use go in `public/avatars/` and are written as
+`src="avatars/cat.svg"`.
+
+`order` sets the sort order. Modules open in that order: each one unlocks when
+every lesson in the modules before it has passed. `color` picks a module color: `orange`, `blue`,
+`violet`, `teal`, `pink` or `yellow`.
+

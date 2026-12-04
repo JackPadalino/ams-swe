@@ -1,0 +1,47 @@
+.lesson-content { font-size: 15.5px; }
+.lesson-content > :first-child { margin-top: 0; }
+.lesson-content p, .lesson-content ul, .lesson-content ol { margin: 0 0 12px; }
+.lesson-content li { margin: 3px 0; }
+.lesson-content h2 { font-size: 20px; margin: 24px 0 10px; }
+.lesson-content h3 { font-size: 16px; margin: 18px 0 8px; }
+.lesson-content pre {
+  background: var(--ink);
+  color: #f3efff;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 10px 0 14px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+.lesson-content pre code { background: none; border: 0; padding: 0; font-size: 13px; }
+.lesson-content blockquote {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.lesson-content blockquote p:last-child { margin-bottom: 0; }
+.lesson-content img { max-width: 100%; }
+.lesson-content table { border-collapse: collapse; margin: 10px 0 14px; font-size: 14px; }
+.lesson-content th, .lesson-content td { border: 2px solid var(--ink); padding: 6px 10px; text-align: left; }
+.lesson-content th { background: var(--surface-2); }
+.lesson-content kbd {
+  font: 700 12px var(--mono);
+  border: 2px solid var(--ink);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 0 5px;
+  background: #fff;
+}
+.lesson-figure { margin: 16px 0 18px; }
+.lesson-figure img {
+  display: block;
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+}
+.lesson-figure figcaption { margin-top: 8px; font-size: 13.5px; color: var(--text-muted); text-align: center; }

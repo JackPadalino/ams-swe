@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Work Mockup</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .page { max-width: 1320px; }
+  .teacher-pill { background: var(--yellow); color: var(--ink); border-color: #fff; }
+  .profile { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .profile .avatar.big { width: 64px; height: 64px; font-size: 22px; border: 3px solid var(--ink); box-shadow: var(--shadow-sm); }
+  .profile h1 { font-size: 34px; }
+  .profile .spacer { flex: 1; }
+  .profile .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .layout { display: grid; grid-template-columns: 250px 1fr 320px; gap: 20px; align-items: start; }
+  @media (max-width: 1150px) { .layout { grid-template-columns: 1fr; } }
+
+  .mods { padding: 14px; }
+  .mods h3, .timeline h3 { font-size: 15px; margin-bottom: 10px; }
+  .mod { padding: 8px 0; border-top: 2px solid var(--border); font-size: 13.5px; }
+  .mod:first-of-type { border-top: 0; }
+  .mod .top { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 600; }
+  .mod .bar { height: 10px; }
+  .mod.sel { background: var(--mc-soft); margin: 0 -14px; padding: 8px 14px; }
+
+  .work { overflow: hidden; }
+  .work-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 2px solid var(--ink); background: var(--mc); color: #fff; flex-wrap: wrap; }
+  .work-head h2 { font-size: 17px; }
+  .work-head .spacer { flex: 1; }
+  .snap { font: 600 12px var(--mono); background: rgba(255,255,255,.2); border: 2px solid var(--ink); border-radius: 8px; padding: 3px 8px; }
+  .files { display: flex; gap: 4px; padding: 8px 10px 0; background: var(--ink); }
+  .files span { font: 600 12.5px var(--mono); color: #cfc9e6; padding: 6px 12px; border-radius: 8px 8px 0 0; }
+  .files span.active { background: #221c3d; color: #fff; }
+  .code { background: #221c3d; color: #f3efff; font: 13px/1.7 var(--mono); padding: 10px 0; overflow-x: auto; }
+  .ln { display: grid; grid-template-columns: 44px 1fr; padding-right: 16px; cursor: pointer; }
+  .ln:hover { background: rgba(255,255,255,.05); }
+  .ln b { color: #6c6688; font-weight: 400; text-align: right; padding-right: 14px; user-select: none; }
+  .ln.changed { background: rgba(15,169,104,.18); }
+  .ln.changed b { color: #8ef0c2; }
+  .ln .k { color: #ff8fc6; } .ln .s { color: #8ef0c2; } .ln .c { color: #8c86a8; }
+  .inline-note { margin: 6px 16px 8px 58px; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; font: 13.5px var(--sans); box-shadow: var(--shadow-sm); }
+  .inline-note .from { font: 700 11px var(--mono); text-transform: uppercase; margin-bottom: 2px; }
+  .inline-note .reply { margin-top: 6px; padding-top: 6px; border-top: 2px dashed rgba(23,19,43,.3); }
+  .work-foot { padding: 10px 14px; font-size: 13px; color: var(--text-muted); border-top: 2px solid var(--ink); background: var(--surface-2); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .preview-mini { padding: 18px; background: var(--accent); display: grid; place-items: center; border-top: 2px solid var(--ink); }
+  .preview-mini .c { background: #fff; border: 3px solid var(--ink); border-radius: 12px; padding: 12px 18px; box-shadow: 6px 6px 0 var(--pink); font-family: Georgia, serif; transform: rotate(-2deg); }
+
+  .timeline { padding: 14px; }
+  .ev { display: grid; grid-template-columns: 52px 22px 1fr; gap: 8px; padding: 4px 0; font-size: 13.5px; cursor: pointer; border-radius: 8px; }
+  .ev:hover { background: var(--surface-2); }
+  .ev.sel { background: var(--mc-soft); }
+  .ev time { font: 600 12px var(--mono); color: var(--text-muted); padding-top: 2px; text-align: right; }
+  .ev .mark { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); margin-top: 2px; background: #fff; position: relative; }
+  .ev .mark.pass { background: var(--good); }
+  .ev .mark.part { background: var(--warn-soft); }
+  .ev .mark.fail { background: var(--bad); }
+  .ev .mark.hand { background: var(--yellow); }
+  .ev .mark.note { background: var(--accent); }
+  .ev small { display: block; color: var(--text-muted); font-size: 12px; }
+  .tl-foot { margin-top: 10px; font-size: 12.5px; color: var(--text-muted); }
+</style>
+</head>
+<body class="c-url">
+<div class="mock-banner"><strong>Mockup</strong> 06 One student's work <span class="spacer"></span><a href="teacher.html">← Class progress</a><a href="index.html">All mockups</a></div>
+
+<header class="topbar">
+  <div class="brand"><span class="logo">&lt;/&gt;</span> AMS SWE</div>
+  <span class="pill teacher-pill">Teacher</span>
+  <nav class="crumbs"><a href="teacher.html">Period 3</a><span class="sep">/</span><span class="here">Ava Smith</span></nav>
+  <span class="spacer"></span>
+  <div class="user-chip"><span class="avatar" style="background:var(--accent)">JP</span> <span class="name">jpadalino</span></div>
+</header>
+
+<main class="page">
+  <section class="profile">
+    <span class="avatar big">AS</span>
+    <div>
+      <div class="eyebrow">asmith2029 · Period 3 · <span style="color:var(--good)">● working now</span></div>
+      <h1>Ava Smith</h1>
+    </div>
+    <span class="spacer"></span>
+    <div class="actions">
+      <span class="pill" style="background:var(--yellow)">✋ Hand raised 1 min ago</span>
+      <button class="btn">Lower hand</button>
+      <button class="btn">Reset this lesson</button>
+      <button class="btn primary">Unlock next module for Ava</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="card mods">
+      <h3>Unit 2 progress</h3>
+      <div class="mod c-html"><div class="top"><span>HTML Structure</span><span>6/6</span></div><div class="bar"><span style="width:100%"></span></div></div>
+      <div class="mod c-css"><div class="top"><span>Styling with CSS</span><span>7/7</span></div><div class="bar"><span style="width:100%"></span></div></div>
+      <div class="mod sel"><div class="top"><span>URL Parameters</span><span>2/5</span></div><div class="bar"><span style="width:40%"></span></div></div>
+      <div class="mod c-api"><div class="top"><span>API Requests</span><span>0/6</span></div><div class="bar"><span style="width:0"></span></div></div>
+      <div class="mod c-state"><div class="top"><span>State Management</span><span>0/5</span></div><div class="bar"><span style="width:0"></span></div></div>
+      <div class="mod c-db"><div class="top"><span>Databases</span><span>0/5</span></div><div class="bar"><span style="width:0"></span></div></div>
+      <div style="margin-top:14px;font-size:13px" class="muted">
+        <div><strong style="color:var(--ink)">4h 10m</strong> spent in Unit 2</div>
+        <div><strong style="color:var(--ink)">63</strong> checks run · <strong style="color:var(--ink)">71%</strong> pass on first try</div>
+        <div><strong style="color:var(--ink)">1</strong> project waiting for your review</div>
+      </div>
+    </aside>
+
+    <section class="card work">
+      <div class="work-head">
+        <h2>Lesson 3.3 · Greeting card</h2>
+        <span class="spacer"></span>
+        <span class="snap">Showing: check #4 · 10:12</span>
+        <button class="btn small">Live</button>
+      </div>
+      <div class="files"><span>index.html</span><span>style.css</span><span class="active">app.js</span></div>
+      <div class="code">
+        <div class="ln"><b>1</b><span><span class="c">// Read the parameters from the URL</span></span></div>
+        <div class="ln"><b>2</b><span><span class="k">const</span> params = <span class="k">new</span> URLSearchParams(window.location.search);</span></div>
+        <div class="ln"><b>3</b><span></span></div>
+        <div class="ln changed"><b>4</b><span><span class="k">const</span> to = params.get(<span class="s">"to"</span>);</span></div>
+        <div class="ln changed"><b>5</b><span><span class="k">const</span> from = params.get(<span class="s">"From"</span>);</span></div>
+        <div class="inline-note">
+          <div class="from">You · note on line 5 · 10:13</div>
+          Compare the name in your URL with the name on this line, letter by letter. Capitals count!
+          <div class="reply"><div class="from">Ava · 10:14</div>ohhh the F 😅 thank you</div>
+        </div>
+        <div class="ln"><b>6</b><span></span></div>
+        <div class="ln"><b>7</b><span>document.querySelector(<span class="s">"#to"</span>).textContent = to;</span></div>
+        <div class="ln changed"><b>8</b><span>document.querySelector(<span class="s">"#from"</span>).textContent = from;</span></div>
+      </div>
+      <div class="preview-mini"><div class="c"><em>Dear Ava,</em><br><strong style="color:#e5352b;font-size:20px">Happy Holidays!</strong><br><em>From, null</em></div></div>
+      <div class="work-foot">
+        <span>Green lines changed since the last check. Click any line to leave a note.</span>
+        <span class="spacer" style="flex:1"></span>
+        <span class="pill bad">2 of 4 checks at this point</span>
+      </div>
+    </section>
+
+    <aside class="card timeline">
+      <h3>Today's attempts</h3>
+      <div class="ev"><time>9:58</time><span class="mark"></span><span>Opened Lesson 3.3</span></div>
+      <div class="ev"><time>10:02</time><span class="mark fail"></span><span>Check #1 · 1/4<small>Still had "friend" typed in</small></span></div>
+      <div class="ev"><time>10:05</time><span class="mark fail"></span><span>Check #2 · 1/4<small>Changed 1 line</small></span></div>
+      <div class="ev"><time>10:09</time><span class="mark part"></span><span>Check #3 · 2/4<small>Now reads <code>to</code></small></span></div>
+      <div class="ev sel"><time>10:12</time><span class="mark part"></span><span>Check #4 · 2/4<small>Added <code>from</code>, spelled "From"</small></span></div>
+      <div class="ev"><time>10:12</time><span class="mark hand"></span><span>Raised hand</span></div>
+      <div class="ev"><time>10:13</time><span class="mark note"></span><span>You left a note on line 5</span></div>
+      <div class="ev"><time>10:15</time><span class="mark pass"></span><span>Check #5 · 4/4 ✓<small>Lesson passed</small></span></div>
+      <p class="tl-foot">Click an attempt to see Ava's code exactly as it was then. Every Check my work saves a snapshot.</p>
+    </aside>
+  </div>
+</main>
+
+<script>
+  document.querySelectorAll(".ev").forEach((ev) => (ev.onclick = () => {
+    document.querySelectorAll(".ev").forEach((x) => x.classList.toggle("sel", x === ev));
+    const t = ev.querySelector("time").textContent;
+    document.querySelector(".snap").textContent = "Showing: " + t;
+  }));
+</script>
+</body>
+</html>

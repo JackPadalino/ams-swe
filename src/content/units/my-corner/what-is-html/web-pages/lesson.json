@@ -1,0 +1,10 @@
+{
+  "title": "What is a web page?",
+  "order": 1,
+  "type": "reading",
+  "minutes": 15,
+  "questions": [
+    { "id": "html", "label": "What does HTML stand for?" },
+    { "id": "browser", "label": "What kind of program reads HTML and shows you the page?" }
+  ]
+}

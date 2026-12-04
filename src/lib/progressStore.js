@@ -1,0 +1,61 @@
+// Where student work lives in Firestore (see firestore.rules):
+//
+//   students/{uid}/lessons/{docId}            one student's work on one lesson
+//     { lessonId, passed, answers, checks, files, updatedAt }
+//   students/{uid}/lessons/{docId}/comments   the teacher's comments on it
+//     { authorId, authorName, text, createdAt }
+//
+// Lesson ids have slashes ("my-corner/structure/lists"), which Firestore
+// doesn't allow in a document id, so the doc id swaps them for "~".
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+} from "firebase/firestore";
+import { db } from "./firebase";
+
+const docIdFor = (lessonId) => lessonId.replaceAll("/", "~");
+const lessonsOf = (uid) => collection(db, "students", uid, "lessons");
+const lessonDoc = (uid, lessonId) => doc(db, "students", uid, "lessons", docIdFor(lessonId));
+const commentsOf = (uid, lessonId) => collection(lessonDoc(uid, lessonId), "comments");
+
+const byLessonId = (snapshot) => Object.fromEntries(snapshot.docs.map((d) => [d.data().lessonId, d.data()]));
+
+// All of one student's lessons, once: { [lessonId]: data }.
+export async function loadLessons(uid) {
+  return byLessonId(await getDocs(lessonsOf(uid)));
+}
+
+// All of one student's lessons, kept up to date. Returns an unsubscribe function.
+export function watchLessons(uid, onChange, onError) {
+  return onSnapshot(lessonsOf(uid), (snapshot) => onChange(byLessonId(snapshot)), onError);
+}
+
+// Saves some fields of a student's lesson (nested maps like answers are merged).
+export function saveLesson(uid, lessonId, fields) {
+  return setDoc(lessonDoc(uid, lessonId), { ...fields, lessonId, updatedAt: serverTimestamp() }, { merge: true });
+}
+
+// The teacher's "Reset lesson": the student starts it over from the starter file.
+export function deleteLesson(uid, lessonId) {
+  return deleteDoc(lessonDoc(uid, lessonId));
+}
+
+export function watchComments(uid, lessonId, onChange, onError) {
+  return onSnapshot(
+    query(commentsOf(uid, lessonId), orderBy("createdAt")),
+    (snapshot) => onChange(snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    onError,
+  );
+}
+
+export function addComment(uid, lessonId, { authorId, authorName, text }) {
+  return addDoc(commentsOf(uid, lessonId), { authorId, authorName, text, createdAt: serverTimestamp() });
+}

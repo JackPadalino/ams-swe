@@ -1,0 +1,133 @@
+import { useEffect, useRef } from "react";
+import { EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
+import { Decoration, EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers } from "@codemirror/view";
+import { defaultKeymap, history, historyKeymap, indentLess, indentMore, insertTab } from "@codemirror/commands";
+import { HighlightStyle, bracketMatching, indentOnInput, indentUnit, syntaxHighlighting } from "@codemirror/language";
+import { html } from "@codemirror/lang-html";
+import { tags as t } from "@lezer/highlight";
+import { isFromApp } from "../../lib/appClipboard";
+import "./CodeEditor.css";
+
+// Like AMS Python's editor: no autocomplete and no auto-closing tags, so
+// students type every tag themselves.
+
+// Blocks pasting or dropping text from outside the app. Text copied inside
+// the app (lessons, hints, the student's own code) is still allowed.
+function outsidePasteBlocker(onBlocked) {
+  const guard = (text, event) => {
+    if (isFromApp(text)) return false; // let the editor handle it normally
+    event.preventDefault();
+    onBlocked();
+    return true;
+  };
+  return EditorView.domEventHandlers({
+    paste: (event) => guard(event.clipboardData?.getData("text/plain"), event),
+    drop: (event) => guard(event.dataTransfer?.getData("text/plain"), event),
+  });
+}
+
+// Highlights the line with an HTML mistake. Cleared as soon as the student types.
+const setErrorLine = StateEffect.define();
+const errorLineDecoration = Decoration.line({ class: "cm-error-line" });
+const errorLineField = StateField.define({
+  create: () => Decoration.none,
+  update(decorations, tr) {
+    if (tr.docChanged) decorations = Decoration.none;
+    for (const effect of tr.effects) {
+      if (!effect.is(setErrorLine)) continue;
+      const line = effect.value;
+      decorations = line && line <= tr.state.doc.lines ? Decoration.set([errorLineDecoration.range(tr.state.doc.line(line).from)]) : Decoration.none;
+    }
+    return decorations;
+  },
+  provide: (field) => EditorView.decorations.from(field),
+});
+
+const highlightStyle = HighlightStyle.define([
+  { tag: [t.tagName, t.angleBracket], color: "#ff8fc6" },
+  { tag: t.attributeName, color: "#ffd23f" },
+  { tag: [t.attributeValue, t.string], color: "#8ef0c2" },
+  { tag: t.comment, color: "#8c86a8", fontStyle: "italic" },
+  { tag: [t.propertyName], color: "#9fc0ff" },
+  { tag: [t.number, t.color, t.unit], color: "#ffb38a" },
+  { tag: t.documentMeta, color: "#8c86a8" },
+  { tag: t.invalid, color: "#ff6b5f" },
+]);
+
+const editorTheme = EditorView.theme(
+  {
+    "&": { height: "100%", fontSize: "14px", backgroundColor: "#221c3d", color: "#f3efff" },
+    ".cm-scroller": { fontFamily: "var(--mono)", lineHeight: "1.6" },
+    ".cm-content": { padding: "12px 0", caretColor: "#ffd23f" },
+    ".cm-gutters": { backgroundColor: "#221c3d", color: "#6c6688", border: "none" },
+    ".cm-lineNumbers .cm-gutterElement": { padding: "0 12px 0 14px" },
+    ".cm-activeLine": { backgroundColor: "rgba(255,255,255,0.05)" },
+    ".cm-error-line": { backgroundColor: "rgba(229,53,43,0.35)" },
+    ".cm-activeLineGutter": { backgroundColor: "rgba(255,255,255,0.05)", color: "#cfc9e6" },
+    ".cm-cursor": { borderLeftColor: "#ffd23f", borderLeftWidth: "2px" },
+    "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "rgba(91,61,245,0.55)" },
+    "&.cm-focused .cm-matchingBracket": { backgroundColor: "rgba(255,210,63,0.25)", outline: "none" },
+    "&.cm-focused": { outline: "none" },
+  },
+  { dark: true },
+);
+
+// docKey: change it to load a different file (resets undo history).
+// blockPaste: stop pasting from outside the app (on for students).
+// readOnly: show code that can't be edited (the teacher viewing a student's work).
+// error: { line } of an HTML mistake to highlight, or null. Each new error
+// object highlights again, even on the same line.
+export default function CodeEditor({ docKey, value, onChange, blockPaste = false, onPasteBlocked, error = null, readOnly = false }) {
+  const hostRef = useRef(null);
+  const viewRef = useRef(null);
+  // Keep the latest callbacks without rebuilding the editor.
+  const callbacks = useRef({});
+  callbacks.current = { onChange, onPasteBlocked };
+
+  useEffect(() => {
+    const state = EditorState.create({
+      doc: value ?? "",
+      extensions: [
+        lineNumbers(),
+        highlightActiveLineGutter(),
+        history(),
+        drawSelection(),
+        highlightActiveLine(),
+        bracketMatching(),
+        indentOnInput(),
+        html({ autoCloseTags: false }),
+        syntaxHighlighting(highlightStyle),
+        indentUnit.of("  "),
+        EditorState.tabSize.of(2),
+        Prec.highest(keymap.of([{ key: "Tab", run: (view) => (view.state.selection.ranges.some((r) => !r.empty) ? indentMore(view) : insertTab(view)), shift: indentLess }])),
+        keymap.of([...defaultKeymap, ...historyKeymap]),
+        blockPaste ? outsidePasteBlocker(() => callbacks.current.onPasteBlocked?.()) : [],
+        errorLineField,
+        readOnly ? [EditorState.readOnly.of(true), EditorView.editable.of(false)] : [],
+        editorTheme,
+        EditorView.lineWrapping,
+        EditorView.contentAttributes.of({ spellcheck: "false", autocorrect: "off", autocapitalize: "off" }),
+        EditorView.updateListener.of((update) => {
+          if (update.docChanged) callbacks.current.onChange?.(update.state.doc.toString());
+        }),
+      ],
+    });
+    const view = new EditorView({ state, parent: hostRef.current });
+    viewRef.current = view;
+    return () => view.destroy();
+    // Rebuilt only when a different file is opened; typing flows out through onChange.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [docKey, blockPaste, readOnly]);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    const line = error?.line ?? null;
+    if (!view) return;
+    view.dispatch({ effects: setErrorLine.of(line) });
+    if (line && line <= view.state.doc.lines) {
+      view.dispatch({ effects: EditorView.scrollIntoView(view.state.doc.line(line).from, { y: "center" }) });
+    }
+  }, [error]);
+
+  return <div className="code-editor" ref={hostRef} />;
+}

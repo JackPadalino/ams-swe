@@ -1,0 +1,13 @@
+{
+  "title": "Browser DevTools",
+  "order": 4,
+  "color": "teal",
+  "icon": "🔍",
+  "description": "Every browser has tools for looking inside any web page. Learn to inspect, experiment and use the console.",
+  "goals": [
+    "Open DevTools and inspect an element",
+    "Read styles and sizes in the Styles and Computed tabs",
+    "Try out style changes live, then save them in your code",
+    "Run a command in the Console"
+  ]
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module Page Mockup</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .head { display: flex; gap: 20px; align-items: center; margin-bottom: 28px; }
+  .big-icon { width: 84px; height: 84px; border-radius: 18px; background: var(--mc); color: #fff; border: 2px solid var(--ink); box-shadow: var(--shadow); transform: rotate(-4deg); display: grid; place-items: center; font: 700 22px var(--mono); flex: none; }
+  .head h1 { font-size: 42px; margin: 2px 0 4px; }
+  .head p { margin: 0; }
+
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .lessons { overflow: hidden; }
+  .lesson {
+    display: grid; grid-template-columns: 36px 1fr auto auto; gap: 16px; align-items: center;
+    padding: 16px 20px; border-top: 2px solid var(--ink); color: var(--text);
+  }
+  .lesson:first-child { border-top: 0; }
+  a.lesson:hover { background: var(--surface-2); text-decoration: none; }
+  .lesson.current { background: var(--mc-soft); }
+  .lesson.current:hover { background: #dcd3ff; }
+  .num {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+    border: 2px solid var(--ink); color: var(--ink); background: #fff;
+  }
+  .num.done { background: var(--good); color: #fff; }
+  .num.doing { background: var(--mc); color: #fff; box-shadow: var(--shadow-sm); }
+  .l-title { font-weight: 650; font-size: 15.5px; }
+  .l-sub { font-size: 13px; color: var(--text-muted); display: flex; gap: 10px; margin-top: 2px; flex-wrap: wrap; }
+  .lesson > div { min-width: 0; }
+  @media (max-width: 640px) {
+    .lesson { grid-template-columns: 36px 1fr; gap: 6px 12px; }
+    .lesson .checks, .lesson > .pill, .lesson > .btn { grid-column: 2; justify-self: start; text-align: left; }
+    .head h1 { font-size: 32px; }
+  }
+  .checks { font-size: 13px; color: var(--text-muted); text-align: right; min-width: 90px; }
+  .project { border-top: 2px dashed var(--ink); background: var(--yellow); }
+  .project .num { border-radius: 8px; transform: rotate(-6deg); }
+
+  .side .card { padding: 18px; margin-bottom: 16px; }
+  .side h3 { font-size: 14px; margin-bottom: 10px; }
+  .side ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--text-muted); }
+  .side li { margin: 4px 0; }
+  .file { display: flex; align-items: center; gap: 8px; font: 13px var(--mono); padding: 5px 0; }
+  .file .ext { font: 700 10px var(--mono); padding: 2px 5px; border-radius: 4px; color: #fff; border: 1.5px solid var(--ink); }
+  .ext.html { background: #e44d26; }
+  .ext.css { background: #2965f1; }
+  .ext.js { background: #c9a400; }
+</style>
+</head>
+<body class="c-url">
+<div class="mock-banner"><strong>Mockup</strong> 02 Module page <span class="spacer"></span><a href="unit.html">← Unit page</a><a href="index.html">All mockups</a><a href="lesson.html">Next: Lesson →</a></div>
+
+<header class="topbar">
+  <div class="brand"><span class="logo">&lt;/&gt;</span> AMS SWE</div>
+  <nav class="crumbs"><a href="unit.html">Unit 2: Building Web Apps</a><span class="sep">/</span><span class="here">URL Parameters</span></nav>
+  <span class="spacer"></span>
+  <div class="user-chip"><span class="avatar">AS</span> <span class="name">asmith2029</span></div>
+</header>
+
+<main class="page">
+  <section class="head">
+    <div class="big-icon">?=</div>
+    <div>
+      <div class="eyebrow">Module 3 · Unit 2</div>
+      <h1>URL Parameters</h1>
+      <p class="muted">One page, many versions. Read values from the address bar and use them to change what the page shows.</p>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section class="card lessons">
+      <a class="lesson" href="#">
+        <span class="num done">✓</span>
+        <div>
+          <div class="l-title">What's in a URL?</div>
+          <div class="l-sub"><span>Reading + quiz</span><span>· 10 min</span></div>
+        </div>
+        <span class="checks">Quiz 5 / 5</span>
+        <span class="pill good">Done</span>
+      </a>
+      <a class="lesson" href="#">
+        <span class="num done">✓</span>
+        <div>
+          <div class="l-title">Reading one parameter</div>
+          <div class="l-sub"><span>Challenge</span><span>· 15 min</span><span>· Uses <code>URLSearchParams</code></span></div>
+        </div>
+        <span class="checks">3 / 3 checks</span>
+        <span class="pill good">Done</span>
+      </a>
+      <a class="lesson current" href="lesson.html">
+        <span class="num doing">3</span>
+        <div>
+          <div class="l-title">Greeting card: two parameters</div>
+          <div class="l-sub"><span>Challenge</span><span>· 20 min</span><span>· You're on step 2 of 3</span></div>
+        </div>
+        <span class="checks">1 / 4 checks</span>
+        <span class="btn primary small">Continue</span>
+      </a>
+      <div class="lesson">
+        <span class="num">4</span>
+        <div>
+          <div class="l-title">When a parameter is missing</div>
+          <div class="l-sub"><span>Challenge</span><span>· 15 min</span><span>· Default values and <code>null</code></span></div>
+        </div>
+        <span class="checks">4 checks</span>
+        <span class="pill">Not started</span>
+      </div>
+      <div class="lesson">
+        <span class="num">5</span>
+        <div>
+          <div class="l-title">Building links with parameters</div>
+          <div class="l-sub"><span>Challenge</span><span>· 20 min</span></div>
+        </div>
+        <span class="checks">5 checks</span>
+        <span class="pill">Not started</span>
+      </div>
+      <div class="lesson project">
+        <span class="num">★</span>
+        <div>
+          <div class="l-title">Module project: Profile card</div>
+          <div class="l-sub"><span>Project</span><span>· 1–2 class periods</span><span>· Build a page that changes with <code>?name</code>, <code>?color</code> and <code>?hobby</code></span></div>
+        </div>
+        <span class="checks">6 checks + teacher review</span>
+        <span class="pill warn">Due Fri</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <h3>You'll be able to…</h3>
+        <ul>
+          <li>Point out the path, query string and parameters in any URL</li>
+          <li>Read parameters with <code>URLSearchParams</code></li>
+          <li>Handle a missing parameter without breaking the page</li>
+          <li>Make links that pass data to another page</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Your files for this module</h3>
+        <div class="file"><span class="ext html">HTML</span> index.html</div>
+        <div class="file"><span class="ext css">CSS</span> style.css</div>
+        <div class="file"><span class="ext js">JS</span> app.js</div>
+        <p class="muted" style="font-size:13px;margin:10px 0 0">Your files carry over from one lesson to the next, so by the project you've already built most of it.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

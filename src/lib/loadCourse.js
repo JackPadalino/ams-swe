@@ -1,0 +1,83 @@
+// Builds the course tree from the files in src/content/units (see the README
+// there). Vite reads every file at build time, so adding a lesson is just
+// adding a folder.
+const unitFiles = import.meta.glob("../content/units/*/unit.json", { eager: true, import: "default" });
+const downloadFiles = import.meta.glob("../content/units/*/downloads/*", { eager: true, query: "?raw", import: "default" });
+const moduleFiles = import.meta.glob("../content/units/*/*/module.json", { eager: true, import: "default" });
+const lessonFiles = import.meta.glob("../content/units/*/*/*/lesson.json", { eager: true, import: "default" });
+const lessonBodies = import.meta.glob("../content/units/*/*/*/lesson.md", { eager: true, query: "?raw", import: "default" });
+const lessonImages = import.meta.glob("../content/units/*/*/*/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
+const lessonStarters = import.meta.glob("../content/units/*/*/*/starter/*", { eager: true, query: "?raw", import: "default" });
+const lessonChecks = import.meta.glob("../content/units/*/*/*/checks.js", { eager: true, import: "default" });
+
+// "../content/units/unit-1/structure/module.json" -> ["unit-1", "structure", "module.json"]
+function partsOf(path) {
+  return path.replace("../content/units/", "").split("/");
+}
+
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id);
+
+export function loadCourse() {
+  const units = Object.entries(unitFiles).map(([path, data]) => {
+    const [unitId] = partsOf(path);
+    return { ...data, id: unitId, downloads: {}, modules: [], lessons: [], capstone: null };
+  });
+  const unitsById = Object.fromEntries(units.map((u) => [u.id, u]));
+
+  for (const [path, text] of Object.entries(downloadFiles)) {
+    const [unitId, , fileName] = partsOf(path);
+    if (unitsById[unitId]) unitsById[unitId].downloads[fileName] = text;
+  }
+
+  const modulesById = {};
+  for (const [path, data] of Object.entries(moduleFiles)) {
+    const [unitId, moduleSlug] = partsOf(path);
+    const unit = unitsById[unitId];
+    if (!unit) continue;
+    const module = { ...data, id: `${unitId}/${moduleSlug}`, slug: moduleSlug, unitId, lessons: [] };
+    unit.modules.push(module);
+    modulesById[module.id] = module;
+  }
+
+  for (const [path, data] of Object.entries(lessonFiles)) {
+    const [unitId, moduleSlug, lessonSlug] = partsOf(path);
+    const module = modulesById[`${unitId}/${moduleSlug}`];
+    if (!module) continue;
+    const folder = path.replace("lesson.json", "");
+    // Images in the lesson's folder, so lesson.md can show ![alt](diagram.svg).
+    const images = Object.fromEntries(
+      Object.entries(lessonImages)
+        .filter(([imagePath]) => imagePath.startsWith(folder))
+        .map(([imagePath, url]) => [imagePath.slice(folder.length), url]),
+    );
+    // The lesson's own practice files: everything in its starter/ folder.
+    const starterFiles = Object.fromEntries(
+      Object.entries(lessonStarters)
+        .filter(([filePath]) => filePath.startsWith(`${folder}starter/`))
+        .map(([filePath, text]) => [filePath.slice(`${folder}starter/`.length), text]),
+    );
+    module.lessons.push({
+      questions: [],
+      ...data,
+      id: `${unitId}/${moduleSlug}/${lessonSlug}`,
+      slug: lessonSlug,
+      unitId,
+      moduleId: module.id,
+      body: lessonBodies[`${folder}lesson.md`] ?? "",
+      images,
+      starterFiles,
+      checks: lessonChecks[`${folder}checks.js`] ?? [],
+    });
+  }
+
+  units.sort(byOrder);
+  for (const unit of units) {
+    unit.modules.sort(byOrder);
+    for (const module of unit.modules) module.lessons.sort(byOrder);
+    // Every lesson in the unit, in the order students take them.
+    unit.lessons = unit.modules.flatMap((m) => m.lessons);
+    // The capstone project (type "project") opens once every other lesson is passed.
+    unit.capstone = unit.lessons.find((l) => l.type === "project") ?? null;
+  }
+  return units;
+}

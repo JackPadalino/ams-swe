@@ -1,0 +1,11 @@
+{
+  "title": "Inspecting a page",
+  "order": 1,
+  "type": "challenge",
+  "minutes": 20,
+  "previewExtra": "<p hidden id=\"secret-message\">Nice inspecting! The secret word is: pixelpop</p>",
+  "questions": [
+    { "id": "secret", "label": "What's the secret word hidden on your page?" },
+    { "id": "imgWidth", "label": "How wide is the alien picture, in pixels?", "placeholder": "Find it in the Computed tab" }
+  ]
+}

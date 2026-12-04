@@ -1,0 +1,19 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 11.5px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  white-space: nowrap;
+}
+.pill-good { background: var(--good-soft); }
+.pill-warn { background: var(--warn-soft); }
+.pill-bad { background: var(--bad-soft); }
+.pill-accent { background: var(--accent-soft); }
+.pill-yellow { background: var(--yellow); }

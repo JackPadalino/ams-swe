@@ -1,0 +1,5 @@
+.locked-notice { max-width: 560px; margin: 0 auto; padding-bottom: 24px; }
+.locked-notice-list { padding: 0 32px; }
+.locked-notice-list h3 { font-size: 15px; margin-bottom: 6px; }
+.locked-notice-list ul { margin: 0; padding-left: 20px; font-size: 14px; }
+.locked-notice-list li { margin: 4px 0; }

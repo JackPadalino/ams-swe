@@ -1,0 +1,169 @@
+/* Shared styles for the AMS SWE mockups: a bold, chunky theme
+   (cream paper, ink outlines, hard shadows, one bright color per module). */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap");
+
+:root {
+  --ink: #17132b;
+  --bg: #fff4dc;
+  --surface: #ffffff;
+  --surface-2: #fff8ea;
+  --border: #eadcbd;
+  --border-strong: #17132b;
+  --text: #17132b;
+  --text-muted: #554f6b;
+  --text-faint: #958ea8;
+  --accent: #5b3df5;
+  --accent-hover: #4a2ee0;
+  --accent-soft: #e7e1ff;
+  --good: #0fa968;
+  --good-soft: #c9f5df;
+  --warn: #c26a00;
+  --warn-soft: #ffe7a8;
+  --bad: #e5352b;
+  --bad-soft: #ffd9d4;
+  --yellow: #ffd23f;
+  --pink: #ff4fa3;
+  --radius: 10px;
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* One color per module, used for icons, tabs and headers */
+.c-html  { --mc: #ff6b35; --mc-soft: #ffe1d4; }
+.c-css   { --mc: #2e7cf6; --mc-soft: #d8e7ff; }
+.c-url   { --mc: #5b3df5; --mc-soft: #e7e1ff; }
+.c-api   { --mc: #0fb5a5; --mc-soft: #ccf4ef; }
+.c-state { --mc: #ff4fa3; --mc-soft: #ffd9ec; }
+.c-db    { --mc: #f2b705; --mc-soft: #fff0bf; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+code, pre { font-family: var(--mono); font-size: 0.88em; }
+:not(pre) > code { background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 5px; padding: 0 4px; }
+h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
+h1 { font-weight: 700; }
+
+/* Mockup banner so nobody mistakes these for the real app */
+.mock-banner {
+  background: var(--yellow);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font: 600 12.5px var(--mono);
+  padding: 6px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.mock-banner a { color: var(--ink); text-decoration: underline; }
+.mock-banner .spacer { flex: 1; }
+
+/* Top bar */
+.topbar {
+  height: 60px;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+}
+.brand { white-space: nowrap; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; color: #fff; }
+.brand .logo {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--yellow); color: var(--ink);
+  border: 2px solid #fff;
+  display: grid; place-items: center;
+  font: 700 12px var(--mono);
+  transform: rotate(-4deg);
+}
+.crumbs { color: #b9b3d1; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.crumbs a { color: #b9b3d1; font-weight: 500; }
+.crumbs .sep { color: #6c6688; }
+.crumbs .here { color: #fff; font-weight: 700; }
+.topbar .spacer { flex: 1; }
+@media (max-width: 700px) {
+  .topbar { gap: 12px; padding: 0 16px; }
+  .crumbs > :not(.here) { display: none; }
+  .crumbs .here { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
+  .user-chip .name { display: none; }
+  .page { padding: 24px 16px 56px; }
+}
+.user-chip { display: flex; align-items: center; gap: 8px; font: 600 13px var(--mono); color: #d8d3ea; }
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--pink); color: #fff;
+  border: 2px solid #fff;
+  display: grid; place-items: center; font: 700 12px var(--sans);
+}
+
+.page { max-width: 1140px; margin: 0 auto; padding: 36px 20px 72px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 7px 14px;
+  font: 700 14px var(--sans);
+  cursor: pointer;
+  text-decoration: none !important;
+  box-shadow: var(--shadow-sm);
+  transition: transform .08s, box-shadow .08s;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.good { background: var(--good); color: #fff; }
+.btn.yellow { background: var(--yellow); }
+.btn.pink { background: var(--pink); color: #fff; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.btn.ghost { border-color: transparent; background: transparent; box-shadow: none; color: var(--text-muted); }
+
+/* Cards, pills, progress */
+.card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 700 11.5px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 2px 9px; border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--ink);
+  white-space: nowrap;
+}
+.pill.good { background: var(--good-soft); }
+.pill.warn { background: var(--warn-soft); }
+.pill.bad { background: var(--bad-soft); }
+.pill.accent { background: var(--accent-soft); }
+
+.bar { height: 12px; border-radius: 999px; background: var(--surface); border: 2px solid var(--ink); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--mc, var(--accent)); }
+.bar.good > span { background: var(--good); }
+
+.muted { color: var(--text-muted); }
+.faint { color: var(--text-faint); }
+.eyebrow { font: 700 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mc, var(--accent)); }
+
+/* Status dots */
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; border: 2px solid var(--ink); }
+.dot.done { background: var(--good); }
+.dot.doing { background: var(--accent); }
+.dot.stuck { background: var(--bad); }
+.dot.todo { background: var(--surface); }

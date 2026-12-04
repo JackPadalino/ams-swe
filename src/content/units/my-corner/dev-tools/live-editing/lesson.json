@@ -1,0 +1,10 @@
+{
+  "title": "Live editing and the Console",
+  "order": 2,
+  "type": "challenge",
+  "minutes": 20,
+  "questions": [
+    { "id": "title", "label": "What did document.title show?" },
+    { "id": "liCount", "label": "What did document.querySelectorAll(\"li\").length show?" }
+  ]
+}

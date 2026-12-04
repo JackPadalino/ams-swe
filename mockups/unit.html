@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Page Mockup</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .hero { display: flex; gap: 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; }
+  .hero h1 { font-size: 44px; margin: 4px 0 6px; }
+  .hero p { margin: 0; max-width: 560px; }
+  .hero-progress { min-width: 260px; }
+  .hero-progress .row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .continue { margin-top: 14px; width: 100%; justify-content: center; padding: 10px; }
+
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .path { display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .module {
+    display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center;
+    padding: 18px 20px;
+  }
+  .module { transition: transform .1s; }
+  .module:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  .module.current { background: var(--mc-soft); box-shadow: 6px 6px 0 var(--mc); }
+  .module.locked { background: var(--surface-2); border-style: dashed; box-shadow: none; }
+  .module.locked:hover { transform: none; }
+  .module.locked .m-title, .module.locked .m-desc { color: var(--text-faint); }
+  .m-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: grid; place-items: center;
+    font: 700 16px var(--mono);
+    background: var(--mc); color: #fff;
+    border: 2px solid var(--ink); box-shadow: var(--shadow-sm);
+    transform: rotate(-3deg);
+  }
+  .m-icon.locked { background: var(--surface); color: var(--text-faint); box-shadow: none; transform: none; }
+  .m-title { font-size: 19px; font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .m-desc { margin: 2px 0 10px; color: var(--text-muted); font-size: 14px; }
+  .m-meta { display: flex; gap: 14px; align-items: center; font-size: 13px; color: var(--text-muted); }
+  .m-meta .bar { width: 160px; }
+  .m-action { text-align: right; }
+  .module > div { min-width: 0; }
+  @media (max-width: 640px) {
+    .module { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
+    .m-icon { width: 44px; height: 44px; }
+    .m-action { grid-column: 2; text-align: left; }
+    .m-action:empty { display: none; }
+    .m-meta { flex-wrap: wrap; }
+    .hero h1 { font-size: 34px; }
+    .hero-progress { min-width: 0; width: 100%; }
+  }
+
+  .side .card { padding: 18px; margin-bottom: 16px; }
+  .side h3 { font-size: 14px; margin-bottom: 10px; }
+  .note { background: var(--yellow); transform: rotate(-1deg); }
+  .note p { margin: 0 0 6px; font-size: 14px; }
+  .due { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; padding: 8px 0; border-top: 2px solid var(--border); }
+  .due:first-of-type { border-top: 0; }
+  .units a { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 14px; color: var(--text); border-top: 2px solid var(--border); }
+  .units a:first-of-type { border-top: 0; }
+  .units a.active { font-weight: 700; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="mock-banner"><strong>Mockup</strong> 01 Unit page <span class="spacer"></span><a href="index.html">All mockups</a><a href="module.html">Next: Module page →</a></div>
+
+<header class="topbar">
+  <div class="brand"><span class="logo">&lt;/&gt;</span> AMS SWE</div>
+  <nav class="crumbs"><a href="#">Course</a><span class="sep">/</span><span class="here">Unit 2: Building Web Apps</span></nav>
+  <span class="spacer"></span>
+  <div class="user-chip"><span class="avatar">AS</span> <span class="name">asmith2029</span></div>
+</header>
+
+<main class="page">
+  <section class="hero c-url">
+    <div>
+      <div class="eyebrow" style="color:var(--pink)">Unit 2 of 4</div>
+      <h1>Building Web Apps</h1>
+      <p class="muted">Go from a static page to a real app: structure it, style it, read the URL, call APIs, keep track of state, and save data in a database.</p>
+    </div>
+    <div class="hero-progress">
+      <div class="row"><span class="muted">Unit progress</span><strong>15 of 34 lessons</strong></div>
+      <div class="bar"><span style="width:44%"></span></div>
+      <a class="btn primary continue" href="lesson.html">Continue: URL Parameters, Lesson 3 →</a>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section class="path">
+      <article class="card module c-html">
+        <div class="m-icon">&lt;/&gt;</div>
+        <div>
+          <div class="m-title">1. HTML Structure <span class="pill good">✓ Complete</span></div>
+          <p class="m-desc">Tags, nesting, links, images, forms and semantic layout.</p>
+          <div class="m-meta"><div class="bar"><span style="width:100%"></span></div> 6 / 6 lessons</div>
+        </div>
+        <div class="m-action"><a class="btn small" href="#">Review</a></div>
+      </article>
+
+      <article class="card module c-css">
+        <div class="m-icon">{ }</div>
+        <div>
+          <div class="m-title">2. Styling with CSS <span class="pill good">✓ Complete</span></div>
+          <p class="m-desc">Selectors, the box model, flexbox, grid, and making it work on phones.</p>
+          <div class="m-meta"><div class="bar"><span style="width:100%"></span></div> 7 / 7 lessons</div>
+        </div>
+        <div class="m-action"><a class="btn small" href="#">Review</a></div>
+      </article>
+
+      <article class="card module current c-url">
+        <div class="m-icon">?=</div>
+        <div>
+          <div class="m-title">3. URL Parameters <span class="pill accent">In progress</span></div>
+          <p class="m-desc">Read <code>?name=Ava&amp;color=blue</code> from the address bar so one page can show different content.</p>
+          <div class="m-meta"><div class="bar"><span style="width:40%"></span></div> 2 / 5 lessons <span class="pill warn">Project due Fri</span></div>
+        </div>
+        <div class="m-action"><a class="btn primary small" href="module.html">Open</a></div>
+      </article>
+
+      <article class="card module c-api">
+        <div class="m-icon">⇄</div>
+        <div>
+          <div class="m-title">4. API Requests</div>
+          <p class="m-desc">Use <code>fetch()</code>, read JSON, show loading and error states. Uses the class practice API.</p>
+          <div class="m-meta"><div class="bar"><span style="width:0%"></span></div> 0 / 6 lessons</div>
+        </div>
+        <div class="m-action"><a class="btn small" href="#">Preview</a></div>
+      </article>
+
+      <article class="card module locked c-state">
+        <div class="m-icon locked">◐</div>
+        <div>
+          <div class="m-title">5. State Management <span class="pill">🔒 Opens Jan 6</span></div>
+          <p class="m-desc">Keep track of what changes on the page: counters, to-do lists, and a shopping cart.</p>
+          <div class="m-meta"><div class="bar"><span style="width:0%"></span></div> 0 / 5 lessons</div>
+        </div>
+        <div class="m-action"></div>
+      </article>
+
+      <article class="card module locked c-db">
+        <div class="m-icon locked">▤</div>
+        <div>
+          <div class="m-title">6. Databases <span class="pill">🔒 Opens Jan 20</span></div>
+          <p class="m-desc">Design tables in the database tool, then save and load data from your app.</p>
+          <div class="m-meta"><div class="bar"><span style="width:0%"></span></div> 0 / 5 lessons <a href="lesson-database.html">peek at a lesson</a></div>
+        </div>
+        <div class="m-action"></div>
+      </article>
+    </section>
+
+    <aside class="side">
+      <div class="card note">
+        <h3>📌 Note from your teacher</h3>
+        <p>Nice work on the CSS project! In lesson 3.3, remember that <code>get()</code> gives you <code>null</code> when the parameter isn't in the URL.</p>
+        <span class="faint" style="font-size:12px">Tuesday · on URL Parameters, Lesson 3</span>
+      </div>
+
+      <div class="card">
+        <h3>Coming up</h3>
+        <div class="due"><span class="dot doing" style="margin-top:6px"></span><div><strong>URL Parameters project</strong><br><span class="muted">Due Friday, Dec 6</span></div></div>
+        <div class="due"><span class="dot todo" style="margin-top:6px"></span><div><strong>API Requests opens</strong><br><span class="muted">Monday, Dec 9</span></div></div>
+      </div>
+
+      <div class="card units">
+        <h3>All units</h3>
+        <a href="#">Unit 1: How the Web Works <span class="pill good">✓</span></a>
+        <a href="#" class="active">Unit 2: Building Web Apps <span class="pill accent">44%</span></a>
+        <a href="#">Unit 3: Full-Stack Project <span class="pill">🔒</span></a>
+        <a href="#">Unit 4: Ship It <span class="pill">🔒</span></a>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
