@@ -5,7 +5,7 @@ import { useClassProgress } from "../../hooks/useClassProgress";
 import { useComments } from "../../hooks/useComments";
 import { cellFor, shareDone } from "../../lib/classStats";
 import { pathTo } from "../../lib/lessonStatus";
-import { addComment, deleteLesson } from "../../lib/progressStore";
+import { addComment, deleteComment, deleteLesson, updateComment } from "../../lib/progressStore";
 import LoadingScreen from "../../components/LoadingScreen/LoadingScreen";
 import ProgressBar from "../../components/ProgressBar/ProgressBar";
 import TopBar from "../../components/TopBar/TopBar";
@@ -87,6 +87,9 @@ export default function StudentWorkPage() {
             data={studentWork[lesson.id]}
             comments={comments}
             onComment={(text) => addComment(uid, lesson.id, { authorId: user.uid, authorName: profile.displayName, text })}
+            onEditComment={(id, text) => updateComment(uid, lesson.id, id, text)}
+            onDeleteComment={(id) => deleteComment(uid, lesson.id, id)}
+            myUid={user.uid}
             onReset={reset}
             lessonLink={<Link to={pathTo(lesson)}>open the lesson</Link>}
             downloadName={`${student.email.split("@")[0]}-${lesson.slug}`}

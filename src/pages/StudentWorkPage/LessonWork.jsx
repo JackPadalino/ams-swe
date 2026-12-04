@@ -26,7 +26,7 @@ function when(timestamp) {
 // One student's work on one lesson: checks, answers, code, preview, comments.
 // Upload lessons aren't checked automatically: download the folder to check it.
 // downloadName: the zip's name for an upload, e.g. "asmith2029-vs-code".
-export default function LessonWork({ lesson, data, comments, onComment, onReset, lessonLink, downloadName }) {
+export default function LessonWork({ lesson, data, comments, onComment, onEditComment, onDeleteComment, myUid, onReset, lessonLink, downloadName }) {
   const files = data?.files ?? lesson.starterFiles;
   const html = useMemo(() => buildPage(files, lesson.previewExtra), [files, lesson.previewExtra]);
   const questions = Object.fromEntries(lesson.questions.map((q) => [q.id, q]));
@@ -95,7 +95,7 @@ export default function LessonWork({ lesson, data, comments, onComment, onReset,
       <Card className="lesson-work-comments">
         <h3>💬 Comments</h3>
         <p className="muted">The student sees these below the challenge in this lesson.</p>
-        <CommentList comments={comments} onAdd={onComment} />
+        <CommentList comments={comments} onAdd={onComment} onEdit={onEditComment} onDelete={onDeleteComment} myUid={myUid} />
       </Card>
     </section>
   );

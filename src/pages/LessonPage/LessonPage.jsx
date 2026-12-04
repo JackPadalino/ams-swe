@@ -66,10 +66,10 @@ function LessonView({ unit, module, lesson, crumbs }) {
   const [checking, setChecking] = useState(false);
   // { line, message } when the HTML has a mistake, found by the last check.
   const [syntaxError, setSyntaxError] = useState(null);
+  const [layout, setLayout] = useLessonLayout();
 
   const progress = lessonProgress(lesson.id);
   const isProject = lesson.type === "project";
-  const nextLesson = unit.lessons[unit.lessons.indexOf(lesson) + 1] ?? null;
 
   // Lessons: check items in order and stop at the first wrong one, so students
   // fix one thing at a time and only ever see one hint.
@@ -97,7 +97,7 @@ function LessonView({ unit, module, lesson, crumbs }) {
   return (
     <div className={`lesson-page c-${module.color}`}>
       <TopBar crumbs={crumbs} />
-      <div className="lesson-split">
+      <div className={`lesson-split layout-${layout}`}>
         <LessonPanel
           blockPaste={!isTeacher}
           unit={unit}
@@ -110,11 +110,39 @@ function LessonView({ unit, module, lesson, crumbs }) {
           comments={comments}
           onCheck={checkWork}
           onAnswer={(questionId, text) => setAnswer(lesson.id, questionId, text)}
-          nextPath={nextLesson ? pathTo(nextLesson) : pathTo(unit)}
-          nextLabel={nextLesson ? (nextLesson.type === "project" ? "On to the capstone →" : "Next lesson →") : "Back to the unit →"}
         />
-        <WorkPanel unit={unit} lesson={lesson} previewRef={previewRef} blockPaste={!isTeacher} syntaxError={syntaxError} />
+        <WorkPanel
+          unit={unit}
+          lesson={lesson}
+          previewRef={previewRef}
+          blockPaste={!isTeacher}
+          syntaxError={syntaxError}
+          layout={layout}
+          onToggleLayout={() => setLayout(layout === "side" ? "stacked" : "side")}
+        />
       </div>
     </div>
   );
+}
+
+// "side": lesson, code and preview in three columns (the default).
+// "stacked": code above preview. Remembered in this browser only.
+const LAYOUT_KEY = "ams-swe:lesson-layout";
+function useLessonLayout() {
+  const [layout, setLayout] = useState(() => {
+    try {
+      return localStorage.getItem(LAYOUT_KEY) === "stacked" ? "stacked" : "side";
+    } catch {
+      return "side";
+    }
+  });
+  function save(next) {
+    setLayout(next);
+    try {
+      localStorage.setItem(LAYOUT_KEY, next);
+    } catch {
+      // Private windows can block storage; the layout just won't be remembered.
+    }
+  }
+  return [layout, save];
 }

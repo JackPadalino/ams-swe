@@ -5,6 +5,7 @@ import LessonContent from "../../components/LessonContent/LessonContent";
 import Pill from "../../components/Pill/Pill";
 import RequirementList from "../../components/RequirementList/RequirementList";
 import { useCourse } from "../../context/CourseContext";
+import { pathTo } from "../../lib/lessonStatus";
 
 // Shown instead of checking the challenge when the HTML itself has a mistake.
 function SyntaxErrorBox({ error }) {
@@ -18,8 +19,8 @@ function SyntaxErrorBox({ error }) {
 const TYPE_LABELS = { reading: "Reading + questions", challenge: "Challenge", project: "Project", upload: "VS Code" };
 
 // Left side of a lesson: the reading, then either the challenge (lessons) or
-// the requirements list (the capstone), and the check button.
-export default function LessonPanel({ blockPaste, unit, lesson, number, progress, checkProgress, checking, canCheck = true, syntaxError, comments, onCheck, onAnswer, nextPath, nextLabel }) {
+// the requirements list (the capstone), and Previous / Next / check buttons.
+export default function LessonPanel({ blockPaste, unit, lesson, number, progress, checkProgress, checking, canCheck = true, syntaxError, comments, onCheck, onAnswer }) {
   const { getLesson } = useCourse();
   const isCapstone = lesson.type === "project";
   // The capstone and upload lessons check every requirement at once, with no hints.
@@ -28,6 +29,11 @@ export default function LessonPanel({ blockPaste, unit, lesson, number, progress
   // The banner follows the latest check; the Passed badge remembers that it passed once.
   const allMetNow = lesson.checks.length > 0 && doneCount === lesson.checks.length;
   const uploaded = lesson.type === "upload" && progress.passed;
+  // Previous and Next go through every lesson in the unit, across modules.
+  // At either end they go back to the unit page.
+  const index = unit.lessons.indexOf(lesson);
+  const previous = unit.lessons[index - 1];
+  const next = unit.lessons[index + 1];
 
   return (
     <section className="lesson-panel">
@@ -90,11 +96,20 @@ export default function LessonPanel({ blockPaste, unit, lesson, number, progress
       )}
 
       <footer className="lesson-panel-foot">
-        <span className="lesson-attempts">
-          {lesson.checks.length > 0 ? `${doneCount} of ${lesson.checks.length} ${isProject ? "requirements met" : "done"}` : ""}
-        </span>
+        <nav className="lesson-nav" aria-label="Lessons">
+          <Button to={previous ? pathTo(previous) : pathTo(unit)} title={previous ? previous.title : unit.title}>
+            {previous ? "← Previous" : "← Unit"}
+          </Button>
+          <Button to={next ? pathTo(next) : pathTo(unit)} title={next ? next.title : unit.title}>
+            {next ? "Next →" : "Unit →"}
+          </Button>
+        </nav>
         <span className="spacer" />
-        <Button to={nextPath}>{nextLabel}</Button>
+        {lesson.checks.length > 0 && (
+          <span className="lesson-attempts" title={`${doneCount} of ${lesson.checks.length} ${isProject ? "requirements met" : "done"}`}>
+            {doneCount}/{lesson.checks.length}
+          </span>
+        )}
         {lesson.checks.length > 0 && (
           <Button variant="primary" className="lesson-check-btn" onClick={onCheck} disabled={checking || !canCheck}>
             {checking ? "Checking…" : lesson.type === "upload" ? "▶ Check my upload" : isProject ? "▶ Check my project" : "▶ Check my work"}

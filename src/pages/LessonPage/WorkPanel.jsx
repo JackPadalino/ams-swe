@@ -7,8 +7,9 @@ import CodeEditor from "../../components/CodeEditor/CodeEditor";
 import FileTabs from "../../components/FileTabs/FileTabs";
 import Preview from "../../components/Preview/Preview";
 
-// Right side of a lesson: the student's files and a live preview.
-export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntaxError }) {
+// Right side of a lesson: the student's files and a live preview, side by
+// side or stacked (layout: "side" | "stacked").
+export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntaxError, layout, onToggleLayout }) {
   const { files, activeFile, setActiveFile, updateFile } = useWorkspace();
   const [notice, setNotice] = useState("");
   const noticeTimer = useRef(null);
@@ -22,8 +23,17 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
   }
 
   return (
-    <section className="work-panel">
+    <section className={`work-panel ${layout}`}>
       <FileTabs files={Object.keys(files)} active={activeFile} onSelect={setActiveFile} status={notice || "● Saved"}>
+        <Button
+          variant="ghost"
+          size="small"
+          className="layout-toggle"
+          onClick={onToggleLayout}
+          title={layout === "side" ? "Put the preview under the code" : "Put the preview next to the code"}
+        >
+          {layout === "side" ? "⬓ Stack" : "◫ Side by side"}
+        </Button>
         <Button variant="ghost" size="small" onClick={() => downloadMyWork(unit, lesson, files)} title="Download to open in VS Code">
           ⬇ Download
         </Button>

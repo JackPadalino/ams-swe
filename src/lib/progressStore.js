@@ -3,7 +3,7 @@
 //   students/{uid}/lessons/{docId}            one student's work on one lesson
 //     { lessonId, passed, answers, checks, files, updatedAt }
 //   students/{uid}/lessons/{docId}/comments   the teacher's comments on it
-//     { authorId, authorName, text, createdAt }
+//     { authorId, authorName, text, createdAt, editedAt? }
 //
 // Lesson ids have slashes ("html-basics/structure/lists"), which Firestore
 // doesn't allow in a document id, so the doc id swaps them for "~".
@@ -18,6 +18,7 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  updateDoc,
 } from "firebase/firestore";
 import { db } from "./firebase";
 import { courseRenames, loadCourse } from "./loadCourse";
@@ -72,4 +73,13 @@ export function watchComments(uid, lessonId, onChange, onError) {
 
 export function addComment(uid, lessonId, { authorId, authorName, text }) {
   return addDoc(commentsOf(uid, lessonId), { authorId, authorName, text, createdAt: serverTimestamp() });
+}
+
+// The teacher can change or remove their own comments (see firestore.rules).
+export function updateComment(uid, lessonId, commentId, text) {
+  return updateDoc(doc(commentsOf(uid, lessonId), commentId), { text, editedAt: serverTimestamp() });
+}
+
+export function deleteComment(uid, lessonId, commentId) {
+  return deleteDoc(doc(commentsOf(uid, lessonId), commentId));
 }

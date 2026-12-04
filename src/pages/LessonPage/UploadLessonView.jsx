@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useProgress } from "../../context/ProgressContext";
 import { useComments } from "../../hooks/useComments";
-import { pathTo } from "../../lib/lessonStatus";
 import { filesToSave } from "../../lib/readFolder";
 import TopBar from "../../components/TopBar/TopBar";
 import LessonPanel from "./LessonPanel";
@@ -19,7 +18,6 @@ export default function UploadLessonView({ unit, module, lesson, crumbs }) {
   const previewRef = useRef(null);
   // What's on screen: the latest upload this visit (pictures and all), or what was saved before.
   const [files, setFiles] = useState(progress.files);
-  const nextLesson = unit.lessons[unit.lessons.indexOf(lesson) + 1] ?? null;
 
   // Saves the upload and marks the lesson done. Remembers any pictures that
   // didn't make it, so the teacher knows why they're missing.
@@ -45,8 +43,6 @@ export default function UploadLessonView({ unit, module, lesson, crumbs }) {
           comments={comments}
           onCheck={() => {}}
           onAnswer={() => {}}
-          nextPath={nextLesson ? pathTo(nextLesson) : pathTo(unit)}
-          nextLabel={nextLesson ? "Next lesson →" : "Back to the unit →"}
         />
         <UploadPanel files={files} previewRef={previewRef} onUpload={upload} notSaved={progress.notSaved} />
       </div>
