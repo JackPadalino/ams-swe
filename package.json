@@ -10,7 +10,10 @@
     "seed:emulators": "node scripts/seed-emulators.mjs",
     "accounts": "node scripts/create-accounts.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy": "node scripts/check-deploy-branch.mjs",
+    "deploy": "vite build && firebase deploy --only hosting --project ams-swe --account pada0867@gmail.com",
+    "deploy:rules": "firebase deploy --only firestore:rules --project ams-swe --account pada0867@gmail.com"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",

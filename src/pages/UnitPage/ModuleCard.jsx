@@ -19,7 +19,6 @@ export default function ModuleCard({ module, number, statuses, isCurrent, locked
           {number}. {module.title}
           {complete && <Pill tone="good">✓ Complete</Pill>}
           {isCurrent && <Pill tone="accent">Up next</Pill>}
-          {locked && <Pill>{lockedLabel}</Pill>}
         </div>
         {module.description && <p className="module-card-desc">{module.description}</p>}
         <div className="module-card-meta">

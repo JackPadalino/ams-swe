@@ -142,9 +142,28 @@ emulators use the same file.
 
 ## Deploying
 
+The live site is https://ams-swe.web.app, and it always comes from `main`.
+
 ```bash
-npx vite build && npx firebase deploy --only hosting,firestore:rules --account pada0867@gmail.com
+npm run deploy
 ```
 
-The site is https://ams-swe.web.app. `--account` matters if the Firebase CLI is
-also signed in to the school account (which owns AMS Python and ticketapp).
+That builds the app and publishes it. It stops first if you're not on `main`
+or have uncommitted changes. To publish work from the `test` branch, merge it
+into `main` first:
+
+```bash
+git switch main && git merge test && git push && npm run deploy
+```
+
+If you changed `firestore.rules`, publish those too (they don't go up with the
+site):
+
+```bash
+npm run deploy:rules
+```
+
+Both scripts name the project and the Firebase account (pada0867@gmail.com)
+on purpose: the Firebase CLI on this Mac is also signed in to the school
+account, which owns AMS Python and ticketapp. On a new computer, run
+`npm install` and `npx firebase login` (as pada0867@gmail.com) once.
