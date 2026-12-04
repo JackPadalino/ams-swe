@@ -21,7 +21,7 @@ export default [
     hint: "Change the text between <p> and </p>. Keep the tags, change the words.",
     test: ({ doc }) => {
       const text = textOf(doc.querySelector("p"));
-      return text !== "" && text !== "Welcome to my corner of the web!";
+      return text !== "" && text !== "Welcome to my page!";
     },
   },
 ];

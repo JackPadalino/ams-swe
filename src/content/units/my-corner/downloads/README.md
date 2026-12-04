@@ -1,4 +1,4 @@
-# My Corner of the Web
+# My Page
 
 Your personal web page project from AMS SWE, ready to work on in VS Code.
 

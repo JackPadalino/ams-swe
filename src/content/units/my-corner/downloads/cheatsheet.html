@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>HTML Cheat Sheet</title>
-  </head>
-  <body style="background-color: #fff4dc; color: #17132b; font-family: Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px;">
-    <h1 style="font-size: 40px;">HTML Cheat Sheet</h1>
-    <p>Everything from <strong>Unit 1: My Corner of the Web</strong>. Open this file in a browser to read it, or open it in VS Code to see how it's built.</p>
 
-    <h2>Page skeleton</h2>
-    <pre style="background-color: #17132b; color: white; padding: 14px; border-radius: 8px;">&lt;!DOCTYPE html&gt;
+<head>
+  <title>HTML Cheat Sheet</title>
+</head>
+
+<body
+  style="background-color: #fff4dc; color: #17132b; font-family: Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px;">
+  <h1 style="font-size: 40px;">HTML Cheat Sheet</h1>
+  <p>Everything from <strong>Unit 1: HTML Basics</strong>. Open this file in a browser to read it, or open it in VS Code
+    to see how it's built.</p>
+
+  <h2>Page skeleton</h2>
+  <pre style="background-color: #17132b; color: white; padding: 14px; border-radius: 8px;">&lt;!DOCTYPE html&gt;
 &lt;html&gt;
   &lt;head&gt;
     &lt;title&gt;Shows in the tab&lt;/title&gt;
@@ -18,36 +22,102 @@
   &lt;/body&gt;
 &lt;/html&gt;</pre>
 
-    <h2>Tags</h2>
-    <table style="border-collapse: collapse; width: 100%;">
-      <tr style="background-color: #ffd23f;"><th style="border: 2px solid #17132b; padding: 6px; text-align: left;">Tag</th><th style="border: 2px solid #17132b; padding: 6px; text-align: left;">What it's for</th></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;h1&gt;</code> … <code>&lt;h6&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">Headings, from most to least important. One h1 per page.</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;p&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">A paragraph</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;b&gt;</code> / <code>&lt;em&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">Bold / emphasis (italics)</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">Bulleted / numbered list, with list items inside</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;a href="https://…"&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">A link. The words inside are what people click.</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;img src="…" alt="…"&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">A picture. No closing tag. Always write alt text.</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;div&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">An invisible box for grouping and styling</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;hr&gt;</code> / <code>&lt;br&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">A line across the page / a line break. No closing tag.</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;!-- … --&gt;</code></td><td style="border: 2px solid #17132b; padding: 6px;">A comment. The browser ignores it.</td></tr>
-    </table>
+  <h2>Tags</h2>
+  <table style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #ffd23f;">
+      <th style="border: 2px solid #17132b; padding: 6px; text-align: left;">Tag</th>
+      <th style="border: 2px solid #17132b; padding: 6px; text-align: left;">What it's for</th>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;h1&gt;</code> … <code>&lt;h6&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">Headings, from most to least important. One h1 per page.</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;p&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">A paragraph</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;b&gt;</code> / <code>&lt;em&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">Bold / emphasis (italics)</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code> +
+        <code>&lt;li&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">Bulleted / numbered list, with list items inside</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;a href="https://…"&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">A link. The words inside are what people click.</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;img src="…" alt="…"&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">A picture. No closing tag. Always write alt text.</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;div&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">An invisible box for grouping and styling</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;hr&gt;</code> / <code>&lt;br&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">A line across the page / a line break. No closing tag.</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>&lt;!-- … --&gt;</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;">A comment. The browser ignores it.</td>
+    </tr>
+  </table>
 
-    <h2>Inline styles</h2>
-    <p>Write them as <code>style="property: value; property: value;"</code></p>
-    <table style="border-collapse: collapse; width: 100%;">
-      <tr style="background-color: #ff4fa3; color: white;"><th style="border: 2px solid #17132b; padding: 6px; text-align: left;">Property</th><th style="border: 2px solid #17132b; padding: 6px; text-align: left;">Example</th></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>color</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>color: hotpink;</code> or <code>color: #ff4fa3;</code></td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>background-color</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>background-color: black;</code></td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>font-family</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>font-family: 'Comic Sans MS', cursive;</code></td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>font-size</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>font-size: 48px;</code></td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>text-align</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>text-align: center;</code></td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>border</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>border: 3px solid black;</code></td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>padding</code> / <code>margin</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>padding: 20px;</code> (inside the border) / <code>margin: 20px;</code> (outside)</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>border-radius</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>border-radius: 12px;</code> or <code>50%</code> for a circle</td></tr>
-      <tr><td style="border: 2px solid #17132b; padding: 6px;"><code>box-shadow</code></td><td style="border: 2px solid #17132b; padding: 6px;"><code>box-shadow: 8px 8px 0 black;</code></td></tr>
-    </table>
+  <h2>Inline styles</h2>
+  <p>Write them as <code>style="property: value; property: value;"</code></p>
+  <table style="border-collapse: collapse; width: 100%;">
+    <tr style="background-color: #ff4fa3; color: white;">
+      <th style="border: 2px solid #17132b; padding: 6px; text-align: left;">Property</th>
+      <th style="border: 2px solid #17132b; padding: 6px; text-align: left;">Example</th>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>color</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>color: hotpink;</code> or <code>color: #ff4fa3;</code>
+      </td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>background-color</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>background-color: black;</code></td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>font-family</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>font-family: 'Comic Sans MS', cursive;</code></td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>font-size</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>font-size: 48px;</code></td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>text-align</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>text-align: center;</code></td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>border</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>border: 3px solid black;</code></td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>padding</code> / <code>margin</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>padding: 20px;</code> (inside the border) /
+        <code>margin: 20px;</code> (outside)</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>border-radius</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>border-radius: 12px;</code> or <code>50%</code> for a
+        circle</td>
+    </tr>
+    <tr>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>box-shadow</code></td>
+      <td style="border: 2px solid #17132b; padding: 6px;"><code>box-shadow: 8px 8px 0 black;</code></td>
+    </tr>
+  </table>
 
-    <h2>DevTools</h2>
-    <p>Right-click anything → <strong>Inspect</strong>. Or press <strong>Cmd+Option+I</strong> (Mac) or <strong>Ctrl+Shift+I</strong> (Windows/Chromebook).</p>
-  </body>
+  <h2>DevTools</h2>
+  <p>Right-click anything → <strong>Inspect</strong>. Or press <strong>Cmd+Option+I</strong> (Mac) or
+    <strong>Ctrl+Shift+I</strong> (Windows/Chromebook).</p>
+</body>
+
 </html>

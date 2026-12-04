@@ -67,6 +67,6 @@ This unit is all about HTML (plus a little styling).
 
 The top half is **`index.html`**, an HTML file. The bottom half is a little **browser** showing what that file looks like. Change the file and the page changes.
 
-> **Try it:** Find the words `Welcome to my corner of the web!` in the code. Change them to say hello in your own words, and watch the preview update.
+> **Try it:** Find the words `Welcome to my page!` in the code. Change them to say hello in your own words, and watch the preview update.
 
 Every lesson gives you **its own practice file** like this one, so you can try things as you read. After the last lesson comes the **capstone**: you'll use everything you learned to build your own personal web page from scratch, kind of like the profile pages people made on MySpace.
