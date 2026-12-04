@@ -16,7 +16,7 @@ https://ams-swe-db.web.app. It's a separate app with its own Firebase project.
 
 Design mockups are in `mockups/` (open `mockups/index.html`).
 
-**Unit 1: My Corner of the Web** teaches HTML basics, inline styles and
+**Unit 1: HTML Basics** teaches HTML basics, inline styles and
 browser DevTools. Each lesson has its own practice file. After the last lesson,
 students build a MySpace-style personal page as their capstone project.
 

@@ -1,4 +1,4 @@
-You made it through every lesson. 🎉 Now it's time to build **your own corner of the web**, a personal page that's all about you, MySpace style.
+You made it through every lesson. 🎉 Now it's time to build **your first web page**, a personal page that's all about you, MySpace style.
 
 This time you're starting from an almost empty file, and there are **no hints**. You already know how to do everything on the list. If you get stuck on something, the requirements list links back to the lesson that teaches it.
 
