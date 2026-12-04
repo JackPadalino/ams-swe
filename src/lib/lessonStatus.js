@@ -18,8 +18,13 @@ export function moduleBlocking(module, unit, lessonProgress) {
   return earlier.flatMap((m) => m.lessons).filter((l) => !lessonProgress(l.id).passed);
 }
 
-// A lesson is locked when its module is.
+// A lesson is locked when its module is. A lesson with "afterPrevious": true in
+// its lesson.json also waits for the lesson right before it in the module.
 export function lessonsBlocking(lesson, unit, lessonProgress) {
   const module = unit.modules.find((m) => m.id === lesson.moduleId);
-  return module ? moduleBlocking(module, unit, lessonProgress) : [];
+  if (!module) return [];
+  const blocking = moduleBlocking(module, unit, lessonProgress);
+  const previous = module.lessons[module.lessons.indexOf(lesson) - 1];
+  if (lesson.afterPrevious && previous && !lessonProgress(previous.id).passed) blocking.push(previous);
+  return blocking;
 }

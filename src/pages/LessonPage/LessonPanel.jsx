@@ -15,26 +15,29 @@ function SyntaxErrorBox({ error }) {
   );
 }
 
-const TYPE_LABELS = { reading: "Reading + questions", challenge: "Challenge", project: "Project" };
+const TYPE_LABELS = { reading: "Reading + questions", challenge: "Challenge", project: "Project", upload: "VS Code" };
 
 // Left side of a lesson: the reading, then either the challenge (lessons) or
 // the requirements list (the capstone), and the check button.
-export default function LessonPanel({ blockPaste, unit, lesson, number, progress, checkProgress, checking, syntaxError, comments, onCheck, onAnswer, nextPath, nextLabel }) {
+export default function LessonPanel({ blockPaste, unit, lesson, number, progress, checkProgress, checking, canCheck = true, syntaxError, comments, onCheck, onAnswer, nextPath, nextLabel }) {
   const { getLesson } = useCourse();
-  const isProject = lesson.type === "project";
+  const isCapstone = lesson.type === "project";
+  // The capstone and upload lessons check every requirement at once, with no hints.
+  const isProject = isCapstone || lesson.type === "upload";
   const doneCount = checkProgress.filter((c) => c.last === "pass").length;
   // The banner follows the latest check; the Passed badge remembers that it passed once.
   const allMetNow = lesson.checks.length > 0 && doneCount === lesson.checks.length;
+  const uploaded = lesson.type === "upload" && progress.passed;
 
   return (
     <section className="lesson-panel">
       <header className="lesson-panel-head">
         <div className="eyebrow">
-          {isProject ? "Capstone" : `Lesson ${number}`} · {TYPE_LABELS[lesson.type] ?? "Lesson"}
+          {isCapstone ? "Capstone" : `Lesson ${number}`} · {TYPE_LABELS[lesson.type] ?? "Lesson"}
           {lesson.minutes && <> · ~{lesson.minutes} min</>}
         </div>
         <h1>{lesson.title}</h1>
-        {progress.passed && <Pill tone="good">✓ Passed</Pill>}
+        {progress.passed && <Pill tone="good">{lesson.type === "upload" ? "✓ Uploaded" : "✓ Passed"}</Pill>}
       </header>
 
       <div className="lesson-panel-body">
@@ -76,6 +79,10 @@ export default function LessonPanel({ blockPaste, unit, lesson, number, progress
         )}
       </div>
 
+      {uploaded && (
+        <div className="lesson-result win" role="status">📁 Uploaded! Your teacher will check it. You can upload a new version any time.</div>
+      )}
+
       {allMetNow && (
         <div className="lesson-result win" role="status">
           {isProject ? "🎉 Every requirement is met! Your teacher will take a look." : "🎉 You finished this lesson! Nice work."}
@@ -89,8 +96,8 @@ export default function LessonPanel({ blockPaste, unit, lesson, number, progress
         <span className="spacer" />
         <Button to={nextPath}>{nextLabel}</Button>
         {lesson.checks.length > 0 && (
-          <Button variant="primary" className="lesson-check-btn" onClick={onCheck} disabled={checking}>
-            {checking ? "Checking…" : isProject ? "▶ Check my project" : "▶ Check my work"}
+          <Button variant="primary" className="lesson-check-btn" onClick={onCheck} disabled={checking || !canCheck}>
+            {checking ? "Checking…" : lesson.type === "upload" ? "▶ Check my upload" : isProject ? "▶ Check my project" : "▶ Check my work"}
           </Button>
         )}
       </footer>

@@ -11,9 +11,17 @@ function saveFile(fileName, blob) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-// files: { "path/in/zip": text }. Everything goes inside one folder named `folder`.
+// "data:image/png;base64,…" -> the picture's bytes; anything else -> the text's bytes.
+function bytesOf(value) {
+  const match = /^data:[^;,]*;base64,(.*)$/s.exec(value);
+  if (!match) return strToU8(value);
+  const binary = atob(match[1]);
+  return Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+}
+
+// files: { "path/in/zip": text or data URL }. Everything goes inside one folder named `folder`.
 function downloadZip(folder, files) {
-  const entries = Object.fromEntries(Object.entries(files).map(([path, text]) => [`${folder}/${path}`, strToU8(text)]));
+  const entries = Object.fromEntries(Object.entries(files).map(([path, value]) => [`${folder}/${path}`, bytesOf(value)]));
   saveFile(`${folder}.zip`, new Blob([zipSync(entries)], { type: "application/zip" }));
 }
 
@@ -22,6 +30,12 @@ const folderName = (unit) => unit.id;
 // The unit's starter templates (src/content/units/<unit>/downloads) plus the avatars.
 export function downloadStarter(unit) {
   downloadZip(`${folderName(unit)}-starter`, { ...unit.downloads, ...avatars });
+}
+
+// For the teacher: exactly what a student uploaded (their index.html and
+// pictures), to unzip and open.
+export function downloadUpload(name, files) {
+  downloadZip(name, files);
 }
 
 // The student's own files for a lesson or the capstone, with the README,

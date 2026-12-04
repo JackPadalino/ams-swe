@@ -11,7 +11,7 @@ export const HELP_PROMPT_AFTER_ATTEMPTS = 3;
 
 const ProgressContext = createContext(null);
 
-const EMPTY_LESSON = { passed: false, answers: {}, checks: {}, files: null };
+const EMPTY_LESSON = { passed: false, answers: {}, checks: {}, files: null, notSaved: [] };
 const EMPTY_CHECK = { fails: 0, passed: false, last: null, first: null };
 
 // uid: whose progress this is (null until loaded)
@@ -25,6 +25,8 @@ const EMPTY_CHECK = { fails: 0, passed: false, last: null, first: null };
 //     first: "pass" | "fail" | null,          result the first time it was checked
 //   } },
 //   files: { [fileName]: text } | null,       the student's files (null = still the starter)
+//   notSaved: [{ path, why }],                upload lessons: pictures in their folder that weren't saved
+//   uploadedAt: Date,                         upload lessons: when the folder was last uploaded
 // } }
 function progressReducer(state, action) {
   const prev = { ...EMPTY_LESSON, ...state.lessons[action.lessonId] };
@@ -54,6 +56,9 @@ function progressReducer(state, action) {
       return withLesson({ ...prev, answers: { ...prev.answers, [action.questionId]: action.text } });
     case "files":
       return withLesson({ ...prev, files: action.files });
+    // Upload lessons aren't checked: handing in the folder finishes the lesson.
+    case "upload":
+      return withLesson({ ...prev, files: action.files, notSaved: action.notSaved, uploadedAt: new Date(), passed: true });
     default:
       throw new Error(`Unknown progress action: ${action.type}`);
   }
@@ -139,6 +144,7 @@ export function ProgressProvider({ children }) {
     recordCheckRun: (lessonId, results, checkCount) => apply({ type: "checkRun", lessonId, results, checkCount }, ["checks", "passed"]),
     setAnswer: (lessonId, questionId, text) => apply({ type: "answer", lessonId, questionId, text }, ["answers"], 800),
     saveFiles: (lessonId, files) => apply({ type: "files", lessonId, files }, ["files"], 800),
+    saveUpload: (lessonId, files, notSaved) => apply({ type: "upload", lessonId, files, notSaved }, ["files", "notSaved", "uploadedAt", "passed"]),
     flushPending,
   };
 

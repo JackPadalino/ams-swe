@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { HELP_PROMPT_AFTER_ATTEMPTS } from "../../context/ProgressContext";
 import { buildPage } from "../../lib/buildPage";
+import { downloadUpload } from "../../lib/downloads";
 import { cellFor, checkOf } from "../../lib/classStats";
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";
@@ -10,18 +11,28 @@ import Pill from "../../components/Pill/Pill";
 import Preview from "../../components/Preview/Preview";
 
 const STATUS = {
+  uploaded: <Pill tone="good">✓ Uploaded</Pill>,
   done: <Pill tone="good">✓ Finished</Pill>,
   stuck: <Pill tone="bad">Stuck</Pill>,
   doing: <Pill tone="accent">Working on it</Pill>,
   todo: <Pill>Not started</Pill>,
 };
 
+function when(timestamp) {
+  const date = timestamp?.toDate?.() ?? (timestamp instanceof Date ? timestamp : null);
+  return date ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : null;
+}
+
 // One student's work on one lesson: checks, answers, code, preview, comments.
-export default function LessonWork({ lesson, data, comments, onComment, onReset, lessonLink }) {
+// Upload lessons aren't checked automatically: download the folder to check it.
+// downloadName: the zip's name for an upload, e.g. "asmith2029-vs-code".
+export default function LessonWork({ lesson, data, comments, onComment, onReset, lessonLink, downloadName }) {
   const files = data?.files ?? lesson.starterFiles;
   const html = useMemo(() => buildPage(files, lesson.previewExtra), [files, lesson.previewExtra]);
   const questions = Object.fromEntries(lesson.questions.map((q) => [q.id, q]));
-  const status = cellFor(data, lesson).status;
+  const isUpload = lesson.type === "upload";
+  const status = isUpload && data?.passed ? "uploaded" : cellFor(data, lesson).status;
+  const otherFiles = Object.keys(files).filter((path) => path !== "index.html");
 
   return (
     <section className="lesson-work">
@@ -29,9 +40,17 @@ export default function LessonWork({ lesson, data, comments, onComment, onReset,
         <div className="lesson-work-head">
           <div>
             <h2>{lesson.title}</h2>
-            <div className="lesson-work-pills">{STATUS[status]}</div>
+            <div className="lesson-work-pills">
+              {STATUS[status]}
+              {isUpload && when(data?.uploadedAt) && <span className="muted lesson-work-when">Uploaded {when(data.uploadedAt)}</span>}
+            </div>
           </div>
-          {data && <Button size="small" onClick={onReset}>Reset lesson</Button>}
+          <div className="lesson-work-actions">
+            {isUpload && data?.files && (
+              <Button size="small" variant="primary" onClick={() => downloadUpload(downloadName, data.files)}>⬇ Download their folder</Button>
+            )}
+            {data && <Button size="small" onClick={onReset}>Reset lesson</Button>}
+          </div>
         </div>
 
         {lesson.checks.length > 0 && (
@@ -61,7 +80,11 @@ export default function LessonWork({ lesson, data, comments, onComment, onReset,
       <Card className="lesson-work-code">
         <div className="lesson-work-code-head">
           <strong>index.html</strong>
-          <span className="muted">{data?.files ? "Saved as they type" : "Still the starter file"} · to try it yourself, {lessonLink}</span>
+          <span className="muted">
+            {isUpload ? (data?.files ? "Uploaded from VS Code" : "Nothing uploaded yet") : data?.files ? "Saved as they type" : "Still the starter file"}
+            {" · "}to try it yourself, {lessonLink}
+          </span>
+          {otherFiles.length > 0 && <span className="lesson-work-files">Also in their folder: {otherFiles.join(", ")}</span>}
         </div>
         <div className="lesson-work-panes">
           <CodeEditor docKey={`${lesson.id}:${data?.updatedAt?.toMillis?.() ?? "start"}`} value={files["index.html"] ?? ""} readOnly />

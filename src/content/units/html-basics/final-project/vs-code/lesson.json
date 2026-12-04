@@ -1,0 +1,7 @@
+{
+  "title": "Build it in VS Code",
+  "order": 2,
+  "type": "upload",
+  "minutes": 60,
+  "afterPrevious": true
+}

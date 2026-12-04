@@ -1,9 +1,24 @@
 // Turns the student's files into one HTML document for the preview.
-//   - A <base> tag makes paths like "/avatars/cat.svg" load from this app.
+//   - Pictures and CSS files from the student's own folder (an upload) are
+//     put right into the page, so src="images/me.png" shows their picture.
+//   - A <base> tag makes other paths, like "avatars/cat.svg", load from this app.
 //   - `extraHtml` (from a lesson's "previewExtra") is added at the end of
 //     <body>, e.g. a hidden message to find with DevTools.
 export function buildPage(files, extraHtml = "") {
   let html = files["index.html"] ?? "";
+  const fileAt = (path) => files[path.replace(/^\.\//, "")];
+
+  // <link rel="stylesheet" href="style.css"> -> <style>…</style>
+  html = html.replace(/<link\b[^>]*href="([^"]+\.css)"[^>]*>/gi, (tag, path) => {
+    const css = fileAt(path);
+    return typeof css === "string" && !css.startsWith("data:") ? `<style>${css}</style>` : tag;
+  });
+  // src="images/me.png" -> src="data:image/png;base64,…"
+  html = html.replace(/\bsrc="([^"]+)"/gi, (attr, path) => {
+    const file = fileAt(path);
+    return typeof file === "string" && file.startsWith("data:") ? `src="${file}"` : attr;
+  });
+
   const base = `<base href="${window.location.origin}/">`;
   html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (tag) => tag + base) : base + html;
   if (extraHtml) {

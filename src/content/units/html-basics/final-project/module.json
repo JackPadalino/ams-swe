@@ -2,10 +2,11 @@
   "title": "Capstone Project",
   "order": 5,
   "color": "yellow",
-  "icon": "★",
-  "description": "Build your first web page from scratch, using everything from this unit. Opens after you finish every lesson.",
+  "icon": "\u2605",
+  "description": "Build your first web page from scratch using everything from this unit, then build it again in VS Code, a real code editor. Opens after you finish every lesson.",
   "goals": [
     "Plan and build a complete personal page on your own",
-    "Use structure, links, images, styles and DevTools together"
+    "Use structure, links, images, styles and DevTools together",
+    "Set up VS Code and create files and folders in it"
   ]
 }

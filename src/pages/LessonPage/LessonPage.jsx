@@ -12,6 +12,7 @@ import LockedNotice from "../../components/LockedNotice/LockedNotice";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import LessonPanel from "./LessonPanel";
+import UploadLessonView from "./UploadLessonView";
 import WorkPanel from "./WorkPanel";
 import "./LessonPage.css";
 
@@ -42,6 +43,10 @@ export default function LessonPage() {
         <LockedNotice title={lesson.title} remaining={blocking} />
       </div>
     );
+  }
+
+  if (lesson.type === "upload") {
+    return <UploadLessonView key={lesson.id} unit={unit} module={module} lesson={lesson} crumbs={crumbs} />;
   }
 
   return (

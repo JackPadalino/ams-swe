@@ -25,6 +25,12 @@ units/
   every requirement at once, and shows no hints. Instead, each requirement in
   its checks.js can have `review: "module/lesson"`, which links students back
   to the lesson that teaches it.
+- `"type": "upload"`: students build in VS Code and upload their project
+  folder (pictures included). Uploading is the hand-in: there's no checks.js,
+  the lesson counts as done once they upload, and the teacher downloads the
+  folder from the student's work page to check it by hand.
+- `"afterPrevious": true`: stays locked until the lesson before it in the
+  module is passed.
 - `"questions"`: short-answer boxes, e.g. `[{ "id": "secret", "label": "What's the secret word?" }]`.
   Checks read them from `answers`.
 - `"previewExtra"`: HTML added to the bottom of the student's page in the

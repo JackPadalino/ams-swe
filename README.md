@@ -131,7 +131,9 @@ The teacher dashboard (`/teacher`) reads every student's work live: a
 students × lessons grid per module, who's stuck (3+ wrong tries on an item),
 and the checks most students miss on their first try. Clicking a student
 opens their code, preview, checks and answers, with comments below and a
-Reset lesson button.
+Reset lesson button. For the VS Code lesson, where students upload their
+project folder instead of using the editor, it has a **Download their folder**
+button: a zip of exactly what they uploaded, to open and check yourself.
 
 ## Renaming a unit or lesson
 

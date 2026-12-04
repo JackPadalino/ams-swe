@@ -89,6 +89,7 @@ export default function StudentWorkPage() {
             onComment={(text) => addComment(uid, lesson.id, { authorId: user.uid, authorName: profile.displayName, text })}
             onReset={reset}
             lessonLink={<Link to={pathTo(lesson)}>open the lesson</Link>}
+            downloadName={`${student.email.split("@")[0]}-${lesson.slug}`}
           />
         </div>
       </main>

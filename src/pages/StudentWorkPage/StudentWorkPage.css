@@ -44,3 +44,6 @@
 
 .lesson-work-comments h3 { font-size: 16px; }
 .lesson-work-comments > p { margin: 2px 0 12px; font-size: 13px; }
+.lesson-work-files { flex-basis: 100%; font: 600 12px var(--mono); color: var(--text-muted); }
+.lesson-work-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.lesson-work-when { font-size: 12.5px; margin-left: 8px; }
