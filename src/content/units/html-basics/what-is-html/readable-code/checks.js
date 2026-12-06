@@ -4,7 +4,9 @@ import { findSyntaxError } from "@/lib/findSyntaxError";
 // Dev Skills: readable code. Two questions, then checks on how Sam's page is
 // written (lines, indentation, comments), and that nothing on it changed.
 const lines = (html) => html.split("\n");
-const indentOf = (line) => line.match(/^ */)[0].length;
+// How far a line is indented. A tab counts as two spaces, like it looks in
+// the editor, so code indented with tabs (or a mix) passes too.
+const indentOf = (line) => line.match(/^[ \t]*/)[0].replaceAll("\t", "  ").length;
 const lineWith = (html, pattern) => lines(html).find((line) => pattern.test(line));
 const deeper = (html, inner, outer) => {
   const i = lineWith(html, inner);

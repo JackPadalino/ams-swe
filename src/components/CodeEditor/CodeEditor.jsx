@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers } from "@codemirror/view";
-import { defaultKeymap, history, historyKeymap, indentLess, indentMore, insertTab } from "@codemirror/commands";
+import { defaultKeymap, history, historyKeymap, indentLess, indentMore } from "@codemirror/commands";
 import { HighlightStyle, bracketMatching, indentOnInput, indentUnit, syntaxHighlighting } from "@codemirror/language";
 import { html } from "@codemirror/lang-html";
 import { tags as t } from "@lezer/highlight";
@@ -24,6 +24,12 @@ function outsidePasteBlocker(onBlocked) {
     paste: (event) => guard(event.clipboardData?.getData("text/plain"), event),
     drop: (event) => guard(event.dataTransfer?.getData("text/plain"), event),
   });
+}
+
+// Tab key with nothing selected: insert one indent (two spaces), not a tab character.
+function insertIndent(view) {
+  view.dispatch(view.state.update(view.state.replaceSelection(view.state.facet(indentUnit)), { scrollIntoView: true, userEvent: "input" }));
+  return true;
 }
 
 // Highlights the line with an HTML mistake. Cleared as soon as the student types.
@@ -99,7 +105,8 @@ export default function CodeEditor({ docKey, value, onChange, blockPaste = false
         syntaxHighlighting(highlightStyle),
         indentUnit.of("  "),
         EditorState.tabSize.of(2),
-        Prec.highest(keymap.of([{ key: "Tab", run: (view) => (view.state.selection.ranges.some((r) => !r.empty) ? indentMore(view) : insertTab(view)), shift: indentLess }])),
+        // Tab types two spaces (what lessons teach), or indents the selected lines.
+        Prec.highest(keymap.of([{ key: "Tab", run: (view) => (view.state.selection.ranges.some((r) => !r.empty) ? indentMore(view) : insertIndent(view)), shift: indentLess }])),
         keymap.of([...defaultKeymap, ...historyKeymap]),
         blockPaste ? outsidePasteBlocker(() => callbacks.current.onPasteBlocked?.()) : [],
         errorLineField,
