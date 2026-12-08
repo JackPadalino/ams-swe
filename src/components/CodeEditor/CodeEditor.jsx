@@ -63,7 +63,7 @@ const highlightStyle = HighlightStyle.define([
 const editorTheme = EditorView.theme(
   {
     "&": { height: "100%", fontSize: "14px", backgroundColor: "#221c3d", color: "#f3efff" },
-    ".cm-scroller": { fontFamily: "var(--mono)", lineHeight: "1.6" },
+    ".cm-scroller": { fontFamily: "var(--mono)", lineHeight: "1.6", fontVariantLigatures: "none" },
     ".cm-content": { padding: "12px 0", caretColor: "#ffd23f" },
     ".cm-gutters": { backgroundColor: "#221c3d", color: "#6c6688", border: "none" },
     ".cm-lineNumbers .cm-gutterElement": { padding: "0 12px 0 14px" },

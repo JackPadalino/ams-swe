@@ -38,8 +38,8 @@ export function downloadUpload(name, files) {
   downloadZip(name, files);
 }
 
-// The student's own files for a lesson or the capstone, with the README,
-// cheat sheet and avatars.
+// The student's own files for a lesson or the capstone, with the README
+// and avatars.
 export function downloadMyWork(unit, lesson, files) {
   const name = lesson.type === "project" ? "my-project" : lesson.slug;
   downloadZip(`${folderName(unit)}-${name}`, { ...unit.downloads, ...avatars, ...files });

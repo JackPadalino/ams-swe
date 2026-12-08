@@ -10,6 +10,7 @@ import NotFoundPage from "./pages/NotFoundPage/NotFoundPage";
 import ProjectViewPage from "./pages/ProjectViewPage/ProjectViewPage";
 import StudentHomePage from "./pages/StudentHomePage/StudentHomePage";
 import StudentWorkPage from "./pages/StudentWorkPage/StudentWorkPage";
+import StudyGuidePage from "./pages/StudyGuidePage/StudyGuidePage";
 import TeacherDashboardPage from "./pages/TeacherDashboardPage/TeacherDashboardPage";
 import UnitPage from "./pages/UnitPage/UnitPage";
 
@@ -28,6 +29,7 @@ export default function App() {
       <Route path="/learn" element={<StudentHomePage />} />
       <Route path="/learn/:unitId" element={<UnitPage />} />
       <Route path="/learn/:unitId/:moduleSlug" element={<ModulePage />} />
+      <Route path="/learn/:unitId/:moduleSlug/study-guide" element={<StudyGuidePage />} />
       <Route path="/learn/:unitId/:moduleSlug/:lessonSlug" element={<LessonPage />} />
       <Route path="/view/:unitId/:moduleSlug/:lessonSlug" element={<ProjectViewPage />} />
       <Route path="/teacher" element={<RequireRole role="teacher"><TeacherDashboardPage /></RequireRole>} />

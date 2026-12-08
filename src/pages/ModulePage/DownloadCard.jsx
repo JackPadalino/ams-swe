@@ -14,7 +14,7 @@ export default function DownloadCard({ unit }) {
       <div className="download-card-body">
         <h2>Work in VS Code</h2>
         <p className="muted">
-          Take this project to VS Code or any editor. Each download is a .zip with a README explaining how to open it, an HTML cheat sheet, and the avatar pictures.
+          Take this project to VS Code or any editor. Each download is a .zip with a README explaining how to open it and the avatar pictures.
         </p>
       </div>
       <div className="download-card-actions">

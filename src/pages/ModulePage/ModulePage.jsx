@@ -10,6 +10,7 @@ import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import DownloadCard from "./DownloadCard";
 import LessonRow from "./LessonRow";
+import StudyGuideCard from "./StudyGuideCard";
 import "./ModulePage.css";
 
 export default function ModulePage() {
@@ -72,6 +73,8 @@ export default function ModulePage() {
             </Card>
           )}
         </div>
+
+        {module.studyGuide && <StudyGuideCard module={module} unit={unit} />}
 
         {hasCapstone && Object.keys(unit.downloads).length > 0 && (
           <WorkspaceProvider key={unit.capstone.id} lesson={unit.capstone}>

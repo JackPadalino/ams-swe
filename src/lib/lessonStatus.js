@@ -18,6 +18,14 @@ export function moduleBlocking(module, unit, lessonProgress) {
   return earlier.flatMap((m) => m.lessons).filter((l) => !lessonProgress(l.id).passed);
 }
 
+// A module's study guide opens once every lesson in it has passed.
+// Returns the lessons still to do (empty when it's open).
+export function studyGuideBlocking(module, unit, lessonProgress) {
+  return [...moduleBlocking(module, unit, lessonProgress), ...module.lessons.filter((l) => !lessonProgress(l.id).passed)];
+}
+
+export const studyGuidePath = (module) => `/learn/${module.id}/study-guide`;
+
 // A lesson is locked when its module is. A lesson with "afterPrevious": true in
 // its lesson.json also waits for the lesson right before it in the module.
 export function lessonsBlocking(lesson, unit, lessonProgress) {

@@ -4,6 +4,7 @@
 const unitFiles = import.meta.glob("../content/units/*/unit.json", { eager: true, import: "default" });
 const downloadFiles = import.meta.glob("../content/units/*/downloads/*", { eager: true, query: "?raw", import: "default" });
 const moduleFiles = import.meta.glob("../content/units/*/*/module.json", { eager: true, import: "default" });
+const studyGuides = import.meta.glob("../content/units/*/*/study-guide.md", { eager: true, query: "?raw", import: "default" });
 const lessonFiles = import.meta.glob("../content/units/*/*/*/lesson.json", { eager: true, import: "default" });
 const lessonBodies = import.meta.glob("../content/units/*/*/*/lesson.md", { eager: true, query: "?raw", import: "default" });
 const lessonImages = import.meta.glob("../content/units/*/*/*/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
@@ -57,7 +58,9 @@ export function loadCourse() {
     const [unitId, moduleSlug] = partsOf(path);
     const unit = unitsById[unitId];
     if (!unit) continue;
-    const module = { ...data, id: `${unitId}/${moduleSlug}`, slug: moduleSlug, unitId, lessons: [] };
+    // study-guide.md: the module's study guide, which opens once its lessons are done.
+    const studyGuide = studyGuides[path.replace("module.json", "study-guide.md")] ?? null;
+    const module = { ...data, id: `${unitId}/${moduleSlug}`, slug: moduleSlug, unitId, lessons: [], studyGuide };
     unit.modules.push(module);
     modulesById[module.id] = module;
   }

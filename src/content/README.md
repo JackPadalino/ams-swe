@@ -7,9 +7,10 @@ so adding a lesson means adding a folder. There's nothing here yet.
 units/
   unit-2-web-apps/            ← a unit (folder name is its id)
     unit.json                 { "title": "Building Web Apps", "order": 2, "description": "…" }
-    downloads/                files for the "Work in VS Code" download (templates, cheat sheets, README.md)
+    downloads/                files for the "Work in VS Code" download (templates, README.md)
     url-params/               ← a module
       module.json             { "title": "URL Parameters", "order": 3, "color": "violet", "description": "…" }
+      study-guide.md          the module's study guide / cheat sheet (opens once every lesson in the module passes)
       greeting-card/          ← a lesson
         lesson.json           { "title": "Greeting card: two parameters", "order": 3, "minutes": 20 }
         lesson.md             the lesson text students read on the left side
@@ -63,4 +64,24 @@ work shows under the new name, and `npm run migrate:renames` moves it for good
 `order` sets the sort order. Modules open in that order: each one unlocks when
 every lesson in the modules before it has passed. `color` picks a module color: `orange`, `blue`,
 `violet`, `teal`, `pink` or `yellow`.
+
+## Study guides
+
+A module's `study-guide.md` becomes its study guide, for reviewing before
+quizzes. Study materials (cheat sheets, review questions) live only in study
+guides, and the capstone module doesn't have one. Students see a locked card on the module page until they pass every
+lesson in the module; then it opens at `/learn/unit/module/study-guide`. The
+teacher can always open it. Write it like a lesson (Markdown, tables, code),
+and put practice questions in `<details>` so students try before they peek:
+
+```html
+<details>
+<summary>1. What does HTML stand for?</summary>
+
+HyperText Markup Language.
+</details>
+```
+
+Leave a blank line after `</summary>` so the answer is read as Markdown.
+Printing the page shows every answer.
 

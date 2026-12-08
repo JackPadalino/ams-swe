@@ -7,7 +7,6 @@ Your personal web page project from AMS SWE, ready to work on in VS Code.
 | File | What it is |
 | --- | --- |
 | `index.html` | Your page. In the starter download, it's a template full of comments explaining each part. |
-| `cheatsheet.html` | Every tag and style from Unit 1 on one page |
 | `avatars/` | The profile pictures from class |
 
 ## Open it in VS Code

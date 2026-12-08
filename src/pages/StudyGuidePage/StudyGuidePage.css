@@ -1,0 +1,52 @@
+.study-guide { max-width: 860px; }
+.study-guide-head { display: flex; gap: 18px; align-items: center; margin-bottom: 22px; flex-wrap: wrap; }
+.study-guide-head h1 { font-size: 34px; margin: 2px 0 0; }
+.study-guide-icon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 16px;
+  background: var(--mc);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  transform: rotate(-4deg);
+}
+.study-guide-actions { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.study-guide-body { padding: 26px 30px; }
+.study-guide-body h2 { padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.study-guide-body table { width: 100%; }
+
+/* Quiz yourself: click a question to see its answer. */
+.study-guide-body details {
+  margin: 10px 0;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+}
+.study-guide-body summary { padding: 10px 14px; font-weight: 700; cursor: pointer; }
+.study-guide-body summary::marker { color: var(--mc, var(--accent)); }
+.study-guide-body details[open] summary { border-bottom: 2px dashed var(--ink); }
+.study-guide-body details > :not(summary) { margin: 10px 14px; }
+
+@media (max-width: 640px) {
+  .study-guide-head h1 { font-size: 26px; }
+  .study-guide-body { padding: 18px 16px; }
+  .study-guide-actions { margin-left: 0; }
+  /* Wide tables scroll sideways inside the card instead of stretching the page. */
+  .study-guide-body table { display: block; overflow-x: auto; }
+}
+
+/* Printing: just the guide, with every answer showing. */
+@media print {
+  .study-guide-page .topbar, .study-guide-actions { display: none !important; }
+  .study-guide-page, .study-guide-page .page { background: #fff; padding: 0; margin: 0; max-width: none; }
+  .study-guide-body { border: 0; box-shadow: none; padding: 0; }
+  .study-guide-icon { box-shadow: none; }
+  .study-guide-body pre { white-space: pre-wrap; }
+  .study-guide-body details, .study-guide-body table, .study-guide-body pre { break-inside: avoid; }
+  .study-guide-body details { box-shadow: none; }
+}

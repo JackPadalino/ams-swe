@@ -57,7 +57,8 @@ a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
 h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.01em; }
 
-code, pre { font-family: var(--mono); font-size: 0.88em; }
+/* No ligatures: JetBrains Mono would draw <!-- and --> as arrows, and students need to see every character. */
+code, pre { font-family: var(--mono); font-size: 0.88em; font-variant-ligatures: none; }
 :not(pre) > code {
   background: var(--surface-2);
   border: 1.5px solid var(--border);
