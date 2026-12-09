@@ -8,6 +8,9 @@ units/
   unit-2-web-apps/            ← a unit (folder name is its id)
     unit.json                 { "title": "Building Web Apps", "order": 2, "description": "…" }
     downloads/                files for the "Work in VS Code" download (templates, README.md)
+    sandbox/                  the unit's code sandbox (always open, never graded)
+      sandbox.json            {} for now (its being there turns the sandbox on)
+      starter/                what a student's sandbox starts with (HTML Basics: a bare index.html and an empty style.css)
     url-params/               ← a module
       module.json             { "title": "URL Parameters", "order": 3, "color": "violet", "description": "…" }
       study-guide.md          the module's study guide / cheat sheet (opens once every lesson in the module passes)
@@ -85,3 +88,16 @@ HyperText Markup Language.
 Leave a blank line after `</summary>` so the answer is read as Markdown.
 Printing the page shows every answer.
 
+## Sandboxes
+
+A unit with a `sandbox/` folder gets one code sandbox at `/learn/unit/sandbox`,
+linked from the unit page and every module page. It's always open, even while
+modules are locked, and nothing in it is checked or graded.
+
+It's styled like a desktop code editor (dark, with an Explorer, tabs and a
+status bar) so students get used to working in one. In the Explorer they can
+make `.html` and `.css` files (＋), rename them (double-click, ✎ or F2) and
+delete them. **Start over** (next to Stack and Download) puts the open file
+back how it started, after a confirm.
+Each student's sandbox files are saved like a lesson's, under the id
+`unit/sandbox`, and don't count toward progress.

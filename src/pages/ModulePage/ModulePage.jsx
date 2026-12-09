@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import { WorkspaceProvider } from "../../context/WorkspaceContext";
 import Card from "../../components/Card/Card";
 import LockedNotice from "../../components/LockedNotice/LockedNotice";
+import SandboxCard from "../../components/SandboxCard/SandboxCard";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import DownloadCard from "./DownloadCard";
@@ -73,6 +74,8 @@ export default function ModulePage() {
             </Card>
           )}
         </div>
+
+        {unit.sandbox && <SandboxCard unit={unit} />}
 
         {module.studyGuide && <StudyGuideCard module={module} unit={unit} />}
 

@@ -4,7 +4,9 @@
   gap: 6px;
   padding: 10px 12px 0;
   background: var(--ink);
+  overflow-x: auto;
 }
+.file-tab, .file-tabs-status, .file-tabs-actions { flex: none; white-space: nowrap; }
 .file-tab {
   display: flex;
   align-items: center;

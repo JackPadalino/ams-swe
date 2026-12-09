@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useWorkspace } from "../../context/WorkspaceContext";
-import { buildPage } from "../../lib/buildPage";
+import { buildPage, pageToShow } from "../../lib/buildPage";
 import { downloadMyWork } from "../../lib/downloads";
 import Button from "../../components/Button/Button";
 import CodeEditor from "../../components/CodeEditor/CodeEditor";
@@ -10,13 +10,19 @@ import Splitter from "../../components/Splitter/Splitter";
 
 // Right side of a lesson: the student's files and a live preview, side by
 // side or stacked (layout: "side" | "stacked"), with a bar between them to
-// resize. codeSize: the editor's share of the room, 0–100.
-export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntaxError, layout, onToggleLayout, codeSize, onCodeSize, onCodeReset }) {
-  const { files, activeFile, setActiveFile, updateFile } = useWorkspace();
+// resize. codeSize: the editor's share of the room, 0–100. The preview shows
+// the HTML file that's open (lessons only have index.html; the sandbox can
+// have more).
+// onCursor: passed to the editor (the sandbox's status bar uses it).
+// actions: extra buttons for the tab bar, before Stack and Download.
+export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntaxError, layout, onToggleLayout, codeSize, onCodeSize, onCodeReset, onCursor, actions }) {
+  const { files, activeFile, setActiveFile, updateFile, version } = useWorkspace();
   const [notice, setNotice] = useState("");
   const noticeTimer = useRef(null);
 
   useEffect(() => () => clearTimeout(noticeTimer.current), []);
+  const page = pageToShow(files, activeFile);
+  const openUrl = `/view/${lesson.id}${page === "index.html" ? "" : `?file=${encodeURIComponent(page)}`}`;
 
   function showNotice(text) {
     setNotice(text);
@@ -27,6 +33,7 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
   return (
     <section className={`work-panel ${layout}`} style={{ "--code-size": `${codeSize}fr`, "--preview-size": `${Math.round((100 - codeSize) * 10) / 10}fr` }}>
       <FileTabs files={Object.keys(files)} active={activeFile} onSelect={setActiveFile} status={notice || "● Saved"}>
+        {actions}
         <Button
           variant="ghost"
           size="small"
@@ -41,12 +48,13 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
         </Button>
       </FileTabs>
       <CodeEditor
-        docKey={activeFile}
+        docKey={`${version}:${activeFile}`}
         value={files[activeFile]}
         onChange={(text) => updateFile(activeFile, text)}
         blockPaste={blockPaste}
         error={syntaxError}
         onPasteBlocked={() => showNotice("Only text copied inside AMS SWE can be pasted")}
+        onCursor={onCursor}
       />
       <Splitter
         direction={layout === "side" ? "columns" : "rows"}
@@ -55,7 +63,7 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
         onChange={onCodeSize}
         onReset={onCodeReset}
       />
-      <Preview ref={previewRef} html={buildPage(files, lesson.previewExtra)} openUrl={`/view/${lesson.id}`} />
+      <Preview ref={previewRef} html={buildPage(files, lesson.previewExtra, page)} title={page} openUrl={openUrl} />
     </section>
   );
 }

@@ -5,6 +5,8 @@ const unitFiles = import.meta.glob("../content/units/*/unit.json", { eager: true
 const downloadFiles = import.meta.glob("../content/units/*/downloads/*", { eager: true, query: "?raw", import: "default" });
 const moduleFiles = import.meta.glob("../content/units/*/*/module.json", { eager: true, import: "default" });
 const studyGuides = import.meta.glob("../content/units/*/*/study-guide.md", { eager: true, query: "?raw", import: "default" });
+const sandboxFiles = import.meta.glob("../content/units/*/sandbox/sandbox.json", { eager: true, import: "default" });
+const sandboxStarters = import.meta.glob("../content/units/*/sandbox/starter/*", { eager: true, query: "?raw", import: "default" });
 const lessonFiles = import.meta.glob("../content/units/*/*/*/lesson.json", { eager: true, import: "default" });
 const lessonBodies = import.meta.glob("../content/units/*/*/*/lesson.md", { eager: true, query: "?raw", import: "default" });
 const lessonImages = import.meta.glob("../content/units/*/*/*/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
@@ -14,6 +16,34 @@ const lessonChecks = import.meta.glob("../content/units/*/*/*/checks.js", { eage
 // "../content/units/unit-1/structure/module.json" -> ["unit-1", "structure", "module.json"]
 function partsOf(path) {
   return path.replace("../content/units/", "").split("/");
+}
+
+// Files in one folder, by file name: { "index.html": "…" }.
+function filesIn(globbed, folder) {
+  return Object.fromEntries(
+    Object.entries(globbed)
+      .filter(([path]) => path.startsWith(folder))
+      .map(([path, text]) => [path.slice(folder.length), text]),
+  );
+}
+
+// A unit's sandbox (its sandbox/ folder): a place to try code any time,
+// starting from the files in sandbox/starter. It reuses the lesson editor and
+// saves the same way, under the id "<unit id>/sandbox". Nothing is checked.
+function sandboxFor(unitId) {
+  const folder = `../content/units/${unitId}/sandbox/`;
+  const info = sandboxFiles[`${folder}sandbox.json`];
+  if (!info) return null;
+  return {
+    ...info,
+    id: `${unitId}/sandbox`,
+    slug: "sandbox",
+    unitId,
+    type: "sandbox",
+    questions: [],
+    checks: [],
+    starterFiles: filesIn(sandboxStarters, `${folder}starter/`),
+  };
 }
 
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id);
@@ -44,7 +74,7 @@ export function courseRenames(units) {
 export function loadCourse() {
   const units = Object.entries(unitFiles).map(([path, data]) => {
     const [unitId] = partsOf(path);
-    return { ...data, id: unitId, downloads: {}, modules: [], lessons: [], capstone: null };
+    return { ...data, id: unitId, downloads: {}, modules: [], lessons: [], capstone: null, sandbox: sandboxFor(unitId) };
   });
   const unitsById = Object.fromEntries(units.map((u) => [u.id, u]));
 

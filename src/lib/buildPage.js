@@ -4,8 +4,9 @@
 //   - A <base> tag makes other paths, like "avatars/cat.svg", load from this app.
 //   - `extraHtml` (from a lesson's "previewExtra") is added at the end of
 //     <body>, e.g. a hidden message to find with DevTools.
-export function buildPage(files, extraHtml = "") {
-  let html = files["index.html"] ?? "";
+//   - `entry` is the HTML file to show (the sandbox can have several).
+export function buildPage(files, extraHtml = "", entry = "index.html") {
+  let html = files[entry] ?? "";
   const fileAt = (path) => files[path.replace(/^\.\//, "")];
 
   // <link rel="stylesheet" href="style.css"> -> <style>…</style>
@@ -25,4 +26,12 @@ export function buildPage(files, extraHtml = "") {
     html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, extraHtml + "</body>") : html + extraHtml;
   }
   return html;
+}
+
+// Which HTML file the preview shows: the one open in the editor, or else
+// index.html (or the first HTML file) when a CSS file is open.
+export function pageToShow(files, activeFile) {
+  if (activeFile?.endsWith(".html") && files[activeFile] !== undefined) return activeFile;
+  if (files["index.html"] !== undefined) return "index.html";
+  return Object.keys(files).find((name) => name.endsWith(".html")) ?? "index.html";
 }

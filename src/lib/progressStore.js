@@ -53,9 +53,12 @@ export function watchLessons(uid, onChange, onError) {
   return onSnapshot(lessonsOf(uid), (snapshot) => onChange(byLessonId(snapshot)), onError);
 }
 
-// Saves some fields of a student's lesson (nested maps like answers are merged).
+// Saves some fields of a student's lesson. Each field saved replaces what was
+// there (the app always saves whole fields), so a deleted file or a smaller
+// re-upload doesn't leave old files behind. Fields not saved are left alone.
 export function saveLesson(uid, lessonId, fields) {
-  return setDoc(lessonDoc(uid, lessonId), { ...fields, lessonId, updatedAt: serverTimestamp() }, { merge: true });
+  const data = { ...fields, lessonId, updatedAt: serverTimestamp() };
+  return setDoc(lessonDoc(uid, lessonId), data, { mergeFields: Object.keys(data) });
 }
 
 // The teacher's "Reset lesson": the student starts it over from the starter file.

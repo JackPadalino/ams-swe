@@ -26,6 +26,9 @@ export function studyGuideBlocking(module, unit, lessonProgress) {
 
 export const studyGuidePath = (module) => `/learn/${module.id}/study-guide`;
 
+// A unit's sandbox is always open.
+export const sandboxPath = (unit) => `/learn/${unit.id}/sandbox`;
+
 // A lesson is locked when its module is. A lesson with "afterPrevious": true in
 // its lesson.json also waits for the lesson right before it in the module.
 export function lessonsBlocking(lesson, unit, lessonProgress) {

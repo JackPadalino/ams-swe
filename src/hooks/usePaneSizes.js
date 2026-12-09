@@ -9,6 +9,9 @@ const DEFAULTS = {
   side: { lesson: 30, code: 50 },
   stacked: { lesson: 42, code: 50 },
   upload: { lesson: 42, code: 50 },
+  // The sandbox: "lesson" is its Explorer.
+  "ide-side": { lesson: 16, code: 55 },
+  "ide-stacked": { lesson: 16, code: 50 },
 };
 
 function load() {

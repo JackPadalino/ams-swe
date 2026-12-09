@@ -6,6 +6,7 @@ import { useProgress } from "../../context/ProgressContext";
 import { WorkspaceProvider, useWorkspace } from "../../context/WorkspaceContext";
 import { lessonsBlocking, pathTo } from "../../lib/lessonStatus";
 import { useComments } from "../../hooks/useComments";
+import { useLessonLayout } from "../../hooks/useLessonLayout";
 import { usePaneSizes } from "../../hooks/usePaneSizes";
 import { findSyntaxError } from "../../lib/findSyntaxError";
 import { runCheck } from "../../lib/runCheck";
@@ -139,24 +140,3 @@ function LessonView({ unit, module, lesson, crumbs }) {
   );
 }
 
-// "side": lesson, code and preview in three columns (the default).
-// "stacked": code above preview. Remembered in this browser only.
-const LAYOUT_KEY = "ams-swe:lesson-layout";
-function useLessonLayout() {
-  const [layout, setLayout] = useState(() => {
-    try {
-      return localStorage.getItem(LAYOUT_KEY) === "stacked" ? "stacked" : "side";
-    } catch {
-      return "side";
-    }
-  });
-  function save(next) {
-    setLayout(next);
-    try {
-      localStorage.setItem(LAYOUT_KEY, next);
-    } catch {
-      // Private windows can block storage; the layout just won't be remembered.
-    }
-  }
-  return [layout, save];
-}

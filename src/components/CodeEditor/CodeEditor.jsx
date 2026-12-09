@@ -3,6 +3,7 @@ import { EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap, indentLess, indentMore } from "@codemirror/commands";
 import { HighlightStyle, bracketMatching, indentOnInput, indentUnit, syntaxHighlighting } from "@codemirror/language";
+import { css } from "@codemirror/lang-css";
 import { html } from "@codemirror/lang-html";
 import { tags as t } from "@lezer/highlight";
 import { isFromApp } from "../../lib/appClipboard";
@@ -83,12 +84,13 @@ const editorTheme = EditorView.theme(
 // readOnly: show code that can't be edited (the teacher viewing a student's work).
 // error: { line } of an HTML mistake to highlight, or null. Each new error
 // object highlights again, even on the same line.
-export default function CodeEditor({ docKey, value, onChange, blockPaste = false, onPasteBlocked, error = null, readOnly = false }) {
+// onCursor({ line, column }): where the cursor is, for a status bar.
+export default function CodeEditor({ docKey, value, onChange, blockPaste = false, onPasteBlocked, error = null, readOnly = false, onCursor }) {
   const hostRef = useRef(null);
   const viewRef = useRef(null);
   // Keep the latest callbacks without rebuilding the editor.
   const callbacks = useRef({});
-  callbacks.current = { onChange, onPasteBlocked };
+  callbacks.current = { onChange, onPasteBlocked, onCursor };
 
   useEffect(() => {
     const state = EditorState.create({
@@ -101,7 +103,8 @@ export default function CodeEditor({ docKey, value, onChange, blockPaste = false
         highlightActiveLine(),
         bracketMatching(),
         indentOnInput(),
-        html({ autoCloseTags: false }),
+        // .css files (in the sandbox) get CSS colors; everything else is HTML.
+        docKey?.endsWith(".css") ? css() : html({ autoCloseTags: false }),
         syntaxHighlighting(highlightStyle),
         indentUnit.of("  "),
         EditorState.tabSize.of(2),
@@ -116,6 +119,11 @@ export default function CodeEditor({ docKey, value, onChange, blockPaste = false
         EditorView.contentAttributes.of({ spellcheck: "false", autocorrect: "off", autocapitalize: "off" }),
         EditorView.updateListener.of((update) => {
           if (update.docChanged) callbacks.current.onChange?.(update.state.doc.toString());
+          if (update.docChanged || update.selectionSet) {
+            const head = update.state.selection.main.head;
+            const line = update.state.doc.lineAt(head);
+            callbacks.current.onCursor?.({ line: line.number, column: head - line.from + 1 });
+          }
         }),
       ],
     });
