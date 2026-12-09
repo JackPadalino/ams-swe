@@ -11,6 +11,7 @@ units/
     sandbox/                  the unit's code sandbox (always open, never graded)
       sandbox.json            {} for now (its being there turns the sandbox on)
       starter/                what a student's sandbox starts with (HTML Basics: a bare index.html and an empty style.css)
+      images/                 pictures students can use as src="images/tree.svg" (read-only, shown in the Explorer)
     url-params/               ← a module
       module.json             { "title": "URL Parameters", "order": 3, "color": "violet", "description": "…" }
       study-guide.md          the module's study guide / cheat sheet (opens once every lesson in the module passes)
@@ -98,6 +99,8 @@ It's styled like a desktop code editor (dark, with an Explorer, tabs and a
 status bar) so students get used to working in one. In the Explorer they can
 make `.html` and `.css` files (＋), rename them (double-click, ✎ or F2) and
 delete them. **Start over** (next to Stack and Download) puts the open file
-back how it started, after a confirm.
+back how it started, after a confirm. Pictures in `sandbox/images/` show in a read-only
+**images** folder in the Explorer (click one to see it and its path), work
+as `src="images/…"` in the preview, and come along in downloads.
 Each student's sandbox files are saved like a lesson's, under the id
 `unit/sandbox`, and don't count toward progress.

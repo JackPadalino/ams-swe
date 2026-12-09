@@ -7,6 +7,8 @@ const moduleFiles = import.meta.glob("../content/units/*/*/module.json", { eager
 const studyGuides = import.meta.glob("../content/units/*/*/study-guide.md", { eager: true, query: "?raw", import: "default" });
 const sandboxFiles = import.meta.glob("../content/units/*/sandbox/sandbox.json", { eager: true, import: "default" });
 const sandboxStarters = import.meta.glob("../content/units/*/sandbox/starter/*", { eager: true, query: "?raw", import: "default" });
+const sandboxImageUrls = import.meta.glob("../content/units/*/sandbox/images/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
+const sandboxImageText = import.meta.glob("../content/units/*/sandbox/images/*.svg", { eager: true, query: "?raw", import: "default" });
 const lessonFiles = import.meta.glob("../content/units/*/*/*/lesson.json", { eager: true, import: "default" });
 const lessonBodies = import.meta.glob("../content/units/*/*/*/lesson.md", { eager: true, query: "?raw", import: "default" });
 const lessonImages = import.meta.glob("../content/units/*/*/*/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
@@ -30,6 +32,8 @@ function filesIn(globbed, folder) {
 // A unit's sandbox (its sandbox/ folder): a place to try code any time,
 // starting from the files in sandbox/starter. It reuses the lesson editor and
 // saves the same way, under the id "<unit id>/sandbox". Nothing is checked.
+// Pictures in sandbox/images can be used as src="images/tree.svg"; they
+// aren't the student's files, so they can't be changed or deleted.
 function sandboxFor(unitId) {
   const folder = `../content/units/${unitId}/sandbox/`;
   const info = sandboxFiles[`${folder}sandbox.json`];
@@ -43,6 +47,10 @@ function sandboxFor(unitId) {
     questions: [],
     checks: [],
     starterFiles: filesIn(sandboxStarters, `${folder}starter/`),
+    // { "images/tree.svg": url } for the preview.
+    assets: Object.fromEntries(Object.entries(filesIn(sandboxImageUrls, `${folder}images/`)).map(([name, url]) => [`images/${name}`, url])),
+    // { "images/tree.svg": svg text } so downloads include the pictures.
+    downloadExtras: Object.fromEntries(Object.entries(filesIn(sandboxImageText, `${folder}images/`)).map(([name, text]) => [`images/${name}`, text])),
   };
 }
 

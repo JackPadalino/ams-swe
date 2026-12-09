@@ -47,6 +47,15 @@
 .ide-icon-btn { border: 0; background: none; color: var(--ide-dim); border-radius: 4px; width: 22px; height: 22px; display: grid; place-items: center; font-size: 13px; cursor: pointer; }
 .ide-icon-btn:hover { background: var(--ide-hover); color: #fff; }
 
+/* The read-only images folder */
+.ide-subfolder { display: block; width: 100%; border: 0; background: none; color: var(--ide-text); font: 13px var(--sans); text-align: left; padding: 3px 0 3px 20px; cursor: pointer; }
+.ide-subfolder:hover { background: var(--ide-hover); }
+.ide-image { flex-wrap: wrap; padding-left: 34px; }
+.ide-file-icon.icon-image { color: #8ef0c2; font-size: 12px; }
+.ide-image-peek { flex-basis: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 6px 0 10px; }
+.ide-image-peek img { width: 96px; height: 96px; border: 1px solid var(--ide-line); border-radius: 6px; background: #fff; }
+.ide-image-peek code { font-size: 11.5px; color: #8ef0c2; background: none; border: 0; padding: 0; user-select: all; }
+
 .ide-file.editing { padding-right: 8px; }
 .ide-name-input { flex: 1; min-width: 0; position: relative; }
 .ide-name-input input { width: 100%; border: 1px solid var(--accent); background: var(--ide-bg); color: #fff; font: 13px var(--sans); padding: 2px 6px; outline: none; }

@@ -53,7 +53,7 @@ function SandboxIde({ unit }) {
       </header>
 
       <div className="ide-main" style={{ "--explorer-size": `${sizes.lesson}%` }}>
-        <Explorer title="Sandbox" />
+        <Explorer title="Sandbox" assets={unit.sandbox.assets} />
         <Splitter label="Resize the Explorer" value={sizes.lesson} min={10} max={40} onChange={(v) => setSize("lesson", v)} onReset={() => resetSize("lesson")} />
         <WorkPanel
           unit={unit}

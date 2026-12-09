@@ -42,5 +42,5 @@ export function downloadUpload(name, files) {
 // and avatars.
 export function downloadMyWork(unit, lesson, files) {
   const name = lesson.type === "project" ? "my-project" : lesson.slug;
-  downloadZip(`${folderName(unit)}-${name}`, { ...unit.downloads, ...avatars, ...files });
+  downloadZip(`${folderName(unit)}-${name}`, { ...unit.downloads, ...avatars, ...lesson.downloadExtras, ...files });
 }

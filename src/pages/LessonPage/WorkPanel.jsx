@@ -63,7 +63,7 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
         onChange={onCodeSize}
         onReset={onCodeReset}
       />
-      <Preview ref={previewRef} html={buildPage(files, lesson.previewExtra, page)} title={page} openUrl={openUrl} />
+      <Preview ref={previewRef} html={buildPage(files, lesson.previewExtra, page, lesson.assets)} title={page} openUrl={openUrl} />
     </section>
   );
 }

@@ -24,7 +24,7 @@ export default function ProjectViewPage() {
     const files = lessonProgress(lesson.id).files ?? lesson.starterFiles;
     // Replace this whole tab with the student's page.
     document.open();
-    document.write(buildPage(files, lesson.previewExtra, params.get("file") ?? "index.html"));
+    document.write(buildPage(files, lesson.previewExtra, params.get("file") ?? "index.html", lesson.assets));
     document.close();
     // Runs once: after this the app is no longer on the page.
     // eslint-disable-next-line react-hooks/exhaustive-deps

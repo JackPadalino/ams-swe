@@ -5,7 +5,9 @@
 //   - `extraHtml` (from a lesson's "previewExtra") is added at the end of
 //     <body>, e.g. a hidden message to find with DevTools.
 //   - `entry` is the HTML file to show (the sandbox can have several).
-export function buildPage(files, extraHtml = "", entry = "index.html") {
+//   - `assets` maps paths to pictures that come with the app (the sandbox's
+//     images folder), so src="images/tree.svg" finds them.
+export function buildPage(files, extraHtml = "", entry = "index.html", assets = {}) {
   let html = files[entry] ?? "";
   const fileAt = (path) => files[path.replace(/^\.\//, "")];
 
@@ -14,10 +16,12 @@ export function buildPage(files, extraHtml = "", entry = "index.html") {
     const css = fileAt(path);
     return typeof css === "string" && !css.startsWith("data:") ? `<style>${css}</style>` : tag;
   });
-  // src="images/me.png" -> src="data:image/png;base64,…"
+  // src="images/me.png" -> src="data:image/png;base64,…" (or the app's own copy of a sandbox picture)
   html = html.replace(/\bsrc="([^"]+)"/gi, (attr, path) => {
     const file = fileAt(path);
-    return typeof file === "string" && file.startsWith("data:") ? `src="${file}"` : attr;
+    if (typeof file === "string" && file.startsWith("data:")) return `src="${file}"`;
+    const asset = assets[path.replace(/^\.\//, "")];
+    return asset ? `src="${asset}"` : attr;
   });
 
   const base = `<base href="${window.location.origin}/">`;

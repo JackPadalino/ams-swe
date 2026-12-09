@@ -55,9 +55,45 @@ function NameInput({ initial = "", onDone, onCancel, check }) {
   );
 }
 
+// The pictures that come with the sandbox, in a read-only "images" folder.
+// Clicking one shows it and the path to use in src.
+function ImagesFolder({ assets }) {
+  const [open, setOpen] = useState(true);
+  const [showing, setShowing] = useState(null);
+  const paths = Object.keys(assets);
+  if (paths.length === 0) return null;
+
+  return (
+    <>
+      <button type="button" className="ide-subfolder" onClick={() => setOpen(!open)} aria-expanded={open}>
+        {open ? "▾" : "▸"} images
+      </button>
+      {open && (
+        <ul className="ide-files">
+          {paths.map((path) => (
+            <li key={path} className={`ide-file ide-image ${showing === path ? "active" : ""}`}>
+              <button type="button" className="ide-file-name" onClick={() => setShowing(showing === path ? null : path)} aria-expanded={showing === path}>
+                <span className="ide-file-icon icon-image">▣</span>
+                {path.replace("images/", "")}
+              </button>
+              {showing === path && (
+                <div className="ide-image-peek">
+                  <img src={assets[path]} alt="" />
+                  <code>{path}</code>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
 // The sandbox's file list, like an IDE's Explorer: open, make, rename
-// (double-click or F2) and delete files.
-export default function Explorer({ title }) {
+// (double-click or F2) and delete files. `assets` are pictures that come with
+// the sandbox (see ImagesFolder).
+export default function Explorer({ title, assets = {} }) {
   const { files, activeFile, setActiveFile, addFile, removeFile, renameFile } = useWorkspace();
   const [creating, setCreating] = useState(false);
   const [renaming, setRenaming] = useState(null);
@@ -84,6 +120,7 @@ export default function Explorer({ title }) {
         </button>
       </div>
       <div className="ide-folder">▾ {title}</div>
+      <ImagesFolder assets={assets} />
       <ul className="ide-files">
         {names.map((name) =>
           renaming === name ? (
