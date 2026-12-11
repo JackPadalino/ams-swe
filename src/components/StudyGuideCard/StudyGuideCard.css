@@ -1,0 +1,27 @@
+.study-guide-card {
+  margin-top: 28px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  background: var(--mc-soft);
+}
+.study-guide-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--mc);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.study-guide-card h2 { font-size: 19px; }
+.study-guide-card p { margin: 4px 0 0; font-size: 14px; }
+@media (max-width: 760px) {
+  .study-guide-card { grid-template-columns: 44px 1fr; }
+  .study-guide-card-icon { width: 44px; height: 44px; }
+  .study-guide-card .btn { grid-column: 1 / -1; justify-self: start; }
+}

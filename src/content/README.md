@@ -14,7 +14,7 @@ units/
       images/                 pictures students can use as src="images/tree.svg" (read-only, shown in the Explorer)
     url-params/               ← a module
       module.json             { "title": "URL Parameters", "order": 3, "color": "violet", "description": "…" }
-      study-guide.md          the module's study guide / cheat sheet (opens once every lesson in the module passes)
+      study-guide.md          the module's study guide / cheat sheet (always open; a tab on the unit's study guide page)
       greeting-card/          ← a lesson
         lesson.json           { "title": "Greeting card: two parameters", "order": 3, "minutes": 20 }
         lesson.md             the lesson text students read on the left side
@@ -72,11 +72,13 @@ every lesson in the modules before it has passed. `color` picks a module color: 
 ## Study guides
 
 A module's `study-guide.md` becomes its study guide, for reviewing before
-quizzes. Study materials (cheat sheets, review questions) live only in study
-guides, and the capstone module doesn't have one. Students see a locked card on the module page until they pass every
-lesson in the module; then it opens at `/learn/unit/module/study-guide`. The
-teacher can always open it. Write it like a lesson (Markdown, tables, code),
-and put practice questions in `<details>` so students try before they peek:
+quizzes. Each unit has one study guide page, `/learn/unit/study-guide`, with a
+tab for every module that has a guide (`?module=slug` opens one). It's
+always open, and linked from the unit page and each module page. Study
+materials (cheat sheets, review questions) live only in study guides, and the
+capstone module doesn't have one. Write a guide like a lesson (Markdown,
+tables, code), and put practice questions in `<details>` so students try
+before they peek:
 
 ```html
 <details>

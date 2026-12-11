@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import { useProgress } from "./context/ProgressContext";
 import LoadingScreen from "./components/LoadingScreen/LoadingScreen";
@@ -24,20 +25,40 @@ export default function App() {
   if (!progressLoaded) return <LoadingScreen message="Loading your work…" />;
 
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to={isTeacher ? "/teacher" : "/learn"} replace />} />
-      {/* The teacher can open the course too, to try lessons as a student would. */}
-      <Route path="/learn" element={<StudentHomePage />} />
-      <Route path="/learn/:unitId" element={<UnitPage />} />
-      <Route path="/learn/:unitId/sandbox" element={<SandboxPage />} />
-      <Route path="/learn/:unitId/:moduleSlug" element={<ModulePage />} />
-      <Route path="/learn/:unitId/:moduleSlug/study-guide" element={<StudyGuidePage />} />
-      <Route path="/learn/:unitId/:moduleSlug/:lessonSlug" element={<LessonPage />} />
-      <Route path="/view/:unitId/sandbox" element={<ProjectViewPage />} />
-      <Route path="/view/:unitId/:moduleSlug/:lessonSlug" element={<ProjectViewPage />} />
-      <Route path="/teacher" element={<RequireRole role="teacher"><TeacherDashboardPage /></RequireRole>} />
-      <Route path="/teacher/students/:uid" element={<RequireRole role="teacher"><StudentWorkPage /></RequireRole>} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Navigate to={isTeacher ? "/teacher" : "/learn"} replace />} />
+        {/* The teacher can open the course too, to try lessons as a student would. */}
+        <Route path="/learn" element={<StudentHomePage />} />
+        <Route path="/learn/:unitId" element={<UnitPage />} />
+        <Route path="/learn/:unitId/sandbox" element={<SandboxPage />} />
+        <Route path="/learn/:unitId/study-guide" element={<StudyGuidePage />} />
+        <Route path="/learn/:unitId/:moduleSlug" element={<ModulePage />} />
+        {/* Old links to one module's guide open its tab. */}
+        <Route path="/learn/:unitId/:moduleSlug/study-guide" element={<OldStudyGuideLink />} />
+        <Route path="/learn/:unitId/:moduleSlug/:lessonSlug" element={<LessonPage />} />
+        <Route path="/view/:unitId/sandbox" element={<ProjectViewPage />} />
+        <Route path="/view/:unitId/:moduleSlug/:lessonSlug" element={<ProjectViewPage />} />
+        <Route path="/teacher" element={<RequireRole role="teacher"><TeacherDashboardPage /></RequireRole>} />
+        <Route path="/teacher/students/:uid" element={<RequireRole role="teacher"><StudentWorkPage /></RequireRole>} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   );
+}
+
+// A new page starts at the top, not wherever the last page was scrolled to.
+// (Changing only the ?query, like a study guide tab, keeps the spot.)
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function OldStudyGuideLink() {
+  const { unitId, moduleSlug } = useParams();
+  return <Navigate to={`/learn/${unitId}/study-guide?module=${moduleSlug}`} replace />;
 }

@@ -1,64 +1,81 @@
-import { useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { useEffect, useRef } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
-import { useProgress } from "../../context/ProgressContext";
-import { pathTo, studyGuideBlocking } from "../../lib/lessonStatus";
+import { pathTo } from "../../lib/lessonStatus";
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";
 import LessonContent from "../../components/LessonContent/LessonContent";
-import LockedNotice from "../../components/LockedNotice/LockedNotice";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import "./StudyGuidePage.css";
 
-// A module's study guide (study-guide.md in its folder), for reviewing before
-// quizzes. It opens once every lesson in the module has passed. The teacher
-// can always open it.
+// A unit's study guides, one tab per module (each module's study-guide.md),
+// for reviewing before quizzes. Always open. ?module=<slug> picks the tab, so
+// links can open a module's guide and the browser's Back button works.
 export default function StudyGuidePage() {
-  const { unitId, moduleSlug } = useParams();
-  const { getUnit, getModule } = useCourse();
-  const { lessonProgress } = useProgress();
-  const { isTeacher } = useAuth();
+  const { unitId } = useParams();
+  const [params, setParams] = useSearchParams();
+  const { getUnit } = useCourse();
+  const tabRefs = useRef({});
   usePrintWithAnswers();
   const unit = getUnit(unitId);
-  const module = getModule(`${unitId}/${moduleSlug}`);
-  if (!unit || !module?.studyGuide) return <NotFoundPage />;
+  const modules = unit?.modules.filter((m) => m.studyGuide) ?? [];
+  if (!unit || modules.length === 0) return <NotFoundPage />;
 
-  const number = unit.modules.indexOf(module) + 1;
-  const crumbs = [{ label: unit.title, to: pathTo(unit) }, { label: module.title, to: pathTo(module) }, { label: "Study guide" }];
+  const module = modules.find((m) => m.slug === params.get("module")) ?? modules[0];
+  const number = (m) => unit.modules.indexOf(m) + 1;
+  const choose = (m) => setParams({ module: m.slug }, { replace: true });
 
-  const blocking = isTeacher ? [] : studyGuideBlocking(module, unit, lessonProgress);
-  if (blocking.length > 0) {
-    return (
-      <div className={`c-${module.color}`}>
-        <TopBar crumbs={crumbs} />
-        <LockedNotice
-          title={`The ${module.title} study guide`}
-          remaining={blocking}
-          message="Study guides open when you finish every lesson in the module. Finish the lessons below to unlock it."
-        />
-      </div>
-    );
+  // Left and right arrow keys move between tabs, like most tab bars.
+  function onKeyDown(e) {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const next = modules[(modules.indexOf(module) + step + modules.length) % modules.length];
+    choose(next);
+    tabRefs.current[next.id]?.focus();
   }
 
   return (
     <div className={`study-guide-page c-${module.color}`}>
-      <TopBar crumbs={crumbs} />
+      <TopBar crumbs={[{ label: unit.title, to: pathTo(unit) }, { label: "Study guides" }]} />
       <main className="page study-guide">
         <header className="study-guide-head">
           <div className="study-guide-icon">📝</div>
           <div>
-            <div className="eyebrow">Study guide · Module {number} · {unit.title}</div>
-            <h1>{module.title}</h1>
+            <div className="eyebrow">Study guides · {unit.title}</div>
+            <h1>{unit.title} study guide</h1>
           </div>
           <div className="study-guide-actions">
-            <Button onClick={() => window.print()}>🖨 Print</Button>
-            <Button to={pathTo(module)}>Back to the module</Button>
+            <Button onClick={() => window.print()} title="Print this module's guide">🖨 Print</Button>
+            <Button to={pathTo(unit)}>Back to the unit</Button>
           </div>
         </header>
-        <Card className="study-guide-body">
-          <LessonContent markdown={module.studyGuide} />
+
+        <div className="study-guide-tabs" role="tablist" aria-label="Modules" onKeyDown={onKeyDown}>
+          {modules.map((m) => (
+            <button
+              key={m.id}
+              ref={(el) => (tabRefs.current[m.id] = el)}
+              type="button"
+              role="tab"
+              id={`tab-${m.slug}`}
+              aria-selected={m === module}
+              aria-controls="study-guide-panel"
+              tabIndex={m === module ? 0 : -1}
+              className={`study-guide-tab c-${m.color} ${m === module ? "active" : ""}`}
+              onClick={() => choose(m)}
+            >
+              <span className="study-guide-tab-num">{number(m)}</span>
+              {m.title}
+            </button>
+          ))}
+        </div>
+
+        <Card className="study-guide-body" id="study-guide-panel" role="tabpanel" aria-labelledby={`tab-${module.slug}`}>
+          <div className="eyebrow study-guide-module">Module {number(module)}</div>
+          <h2 className="study-guide-module-title">{module.title}</h2>
+          {/* key: a fresh page per tab, so answers opened on one tab don't stay open on the next */}
+          <LessonContent key={module.id} markdown={module.studyGuide} />
         </Card>
       </main>
     </div>

@@ -7,11 +7,11 @@ import { WorkspaceProvider } from "../../context/WorkspaceContext";
 import Card from "../../components/Card/Card";
 import LockedNotice from "../../components/LockedNotice/LockedNotice";
 import SandboxCard from "../../components/SandboxCard/SandboxCard";
+import StudyGuideCard from "../../components/StudyGuideCard/StudyGuideCard";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import DownloadCard from "./DownloadCard";
 import LessonRow from "./LessonRow";
-import StudyGuideCard from "./StudyGuideCard";
 import "./ModulePage.css";
 
 export default function ModulePage() {
@@ -77,7 +77,7 @@ export default function ModulePage() {
 
         {unit.sandbox && <SandboxCard unit={unit} />}
 
-        {module.studyGuide && <StudyGuideCard module={module} unit={unit} />}
+        {module.studyGuide && <StudyGuideCard unit={unit} module={module} />}
 
         {hasCapstone && Object.keys(unit.downloads).length > 0 && (
           <WorkspaceProvider key={unit.capstone.id} lesson={unit.capstone}>

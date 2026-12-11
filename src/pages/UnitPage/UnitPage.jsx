@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import Button from "../../components/Button/Button";
 import ProgressBar from "../../components/ProgressBar/ProgressBar";
 import SandboxCard from "../../components/SandboxCard/SandboxCard";
+import StudyGuideCard from "../../components/StudyGuideCard/StudyGuideCard";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import ModuleCard from "./ModuleCard";
@@ -67,6 +68,7 @@ export default function UnitPage() {
           })}
         </section>
 
+        {unit.modules.some((m) => m.studyGuide) && <StudyGuideCard unit={unit} />}
         {unit.sandbox && <SandboxCard unit={unit} />}
       </main>
     </>
