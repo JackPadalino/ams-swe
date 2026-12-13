@@ -69,7 +69,6 @@ a.progress-cell:hover { transform: translate(-1px, -1px); box-shadow: var(--shad
 /* Quizzes tab of "Who's where" */
 .progress-cell.quiz-returned { background: var(--good); color: #fff; }
 .progress-cell.quiz-graded { background: var(--good-soft); border-style: dashed; }
-.progress-cell.quiz-submitted { background: var(--yellow); }
 .progress-cell.quiz-doing { background: var(--accent-soft); }
 .progress-cell.quiz-todo { border-style: dashed; border-color: var(--text-faint); }
 .progress-grid-legend .progress-cell.quiz-doing { background: var(--accent-soft); color: var(--ink); }

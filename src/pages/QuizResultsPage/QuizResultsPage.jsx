@@ -22,11 +22,11 @@ import GradeQuiz from "./GradeQuiz";
 import "../../pages/QuizPage/QuizQuestions.css";
 import "./QuizResultsPage.css";
 
-// A student's status as a pill: Returned, Submitted, Working or Not started.
-function statusPill(attempt) {
+// A student's status as a pill: Returned, Graded (not returned yet), Started or Not started.
+function statusPill(attempt, grades) {
   if (attempt?.returned) return <Pill tone="yellow">Returned</Pill>;
-  if (attempt?.submitted) return <Pill tone="good">Submitted</Pill>;
-  if (attempt) return <Pill tone="accent">Working</Pill>;
+  if (attempt && gradedCount(grades) > 0) return <Pill tone="good">Graded</Pill>;
+  if (attempt) return <Pill tone="accent">Started</Pill>;
   return <Pill>Not started</Pill>;
 }
 
@@ -44,8 +44,8 @@ export default function QuizResultsPage() {
 
   const quiz = buildQuiz(meta, questions, unit);
   const open = quiz.open === true;
-  const submitted = students.filter((s) => attempts[s.uid]?.submitted).length;
-  const student = students.find((s) => s.uid === params.get("student")) ?? students.find((s) => attempts[s.uid]?.submitted) ?? students[0];
+  const started = students.filter((s) => attempts[s.uid]).length;
+  const student = students.find((s) => s.uid === params.get("student")) ?? students.find((s) => attempts[s.uid]) ?? students[0];
 
   return (
     <>
@@ -55,7 +55,7 @@ export default function QuizResultsPage() {
           <div>
             <div className="eyebrow">Grading · {unit.title}</div>
             <h1>{quiz.title}</h1>
-            <div className="muted">{submitted} of {students.length} submitted · {quiz.maxPoints} points</div>
+            <div className="muted">{started} of {students.length} started · {quiz.maxPoints} points</div>
           </div>
           <div className="quiz-results-actions">
             <Pill tone={open ? "good" : "default"}>{open ? "Open to students" : "🔒 Closed"}</Pill>
@@ -80,7 +80,7 @@ export default function QuizResultsPage() {
                     onClick={() => setParams({ student: s.uid }, { replace: true })}
                   >
                     <span className="quiz-results-name">{s.displayName}</span>
-                    {statusPill(attempts[s.uid])}
+                    {statusPill(attempts[s.uid], grades)}
                     {gradedCount(grades) > 0 && <span className="quiz-results-score">{totalOf(grades)} / {quiz.maxPoints}</span>}
                   </button>
                 );

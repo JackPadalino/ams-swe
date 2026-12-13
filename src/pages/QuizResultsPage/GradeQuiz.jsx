@@ -115,7 +115,7 @@ export default function GradeQuiz({ quiz, student, attempt, review }) {
         <div>
           <h2>{student.displayName}</h2>
           <div className="muted">
-            {attempt?.submitted ? `Submitted ${when(attempt.submittedAt) ?? ""}` : attempt ? "Still working on it (not submitted)" : "Hasn't started"}
+            {attempt ? `Last saved ${when(attempt.updatedAt) ?? ""}` : "Hasn't started"}
             {attempt?.returned && <> · <strong>Returned to student</strong></>}
           </div>
         </div>

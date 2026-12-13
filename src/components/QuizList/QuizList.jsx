@@ -24,8 +24,7 @@ import "./QuizList.css";
 // Where a student is with a quiz, as a pill and a button label.
 function studentStatus(open, attempt) {
   if (attempt?.returned) return { pill: <Pill tone="yellow">✓ Graded</Pill>, action: "See your feedback" };
-  if (attempt?.submitted) return { pill: <Pill tone="good">✓ Submitted</Pill>, action: "See your answers" };
-  if (!open) return { pill: <Pill>🔒 Closed</Pill>, action: null };
+  if (!open) return { pill: <Pill>{attempt ? "🔒 Closed · answers saved" : "🔒 Closed"}</Pill>, action: null };
   if (attempt) return { pill: <Pill tone="accent">In progress</Pill>, action: "Keep going" };
   return { pill: <Pill tone="accent">Open now</Pill>, action: "Start the quiz" };
 }
@@ -59,7 +58,7 @@ function QuizRow({ unit, quiz }) {
             <Button size="small" variant="ghost" to={quizPath(quiz)}>Preview</Button>
           </>
         ) : (
-          action && <Button size="small" variant={attempt?.submitted ? "default" : "primary"} to={quizPath(quiz)}>{action}</Button>
+          action && <Button size="small" variant={attempt?.returned ? "default" : "primary"} to={quizPath(quiz)}>{action}</Button>
         )}
       </div>
     </div>

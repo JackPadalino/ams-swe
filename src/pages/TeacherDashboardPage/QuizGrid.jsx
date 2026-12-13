@@ -9,23 +9,22 @@ import { Link } from "react-router-dom";
 import { quizResultsPath } from "../../lib/lessonStatus";
 import { gradedCount, totalOf } from "../../lib/quizStore";
 
-// Where a student is with one quiz, as a grid cell.
+// Where a student is with one quiz, as a grid cell. (There's no submitting:
+// answers save as students work.)
 //   returned: graded and sent back (shows the score)
 //   graded:   has points, not returned yet (shows the score so far)
-//   submitted: waiting for you to grade it
-//   doing:    started, not submitted
+//   doing:    started, not graded yet
 //   todo:     not started
 function quizCell(attempt, review) {
   if (!attempt) return { status: "todo", text: "" };
-  if (!attempt.submitted) return { status: "doing", text: "…" };
   const points = gradedCount(review?.grades) > 0 ? totalOf(review.grades) : null;
   if (attempt.returned) return { status: "returned", text: points ?? "✓" };
   if (points !== null) return { status: "graded", text: points };
-  return { status: "submitted", text: "✓" };
+  return { status: "doing", text: "…" };
 }
 
 // What each cell state means, for its hover text.
-const LABELS = { returned: "Graded and returned", graded: "Graded, not returned yet", submitted: "Submitted: needs grading", doing: "Working on it", todo: "Not started" };
+const LABELS = { returned: "Graded and returned", graded: "Graded, not returned yet", doing: "Started, not graded yet", todo: "Not started" };
 
 // Students × quizzes, the Quizzes tab of "Who's where". Each square opens
 // that student's quiz on its grading page.
@@ -46,12 +45,12 @@ export default function QuizGrid({ quizzes, students, attempts, reviews }) {
                   Q{i + 1}{quiz.open && <span className="quiz-grid-open" aria-label="open"> ●</span>}
                 </th>
               ))}
-              <th>Submitted</th>
+              <th>Started</th>
             </tr>
           </thead>
           <tbody>
             {students.map((student) => {
-              const submitted = quizzes.filter((q) => attempts[student.uid]?.[q.id]?.submitted).length;
+              const started = quizzes.filter((q) => attempts[student.uid]?.[q.id]).length;
               return (
                 <tr key={student.uid}>
                   <td>
@@ -74,7 +73,7 @@ export default function QuizGrid({ quizzes, students, attempts, reviews }) {
                       </td>
                     );
                   })}
-                  <td className="progress-grid-sum">{submitted} / {quizzes.length}</td>
+                  <td className="progress-grid-sum">{started} / {quizzes.length}</td>
                 </tr>
               );
             })}
@@ -84,8 +83,7 @@ export default function QuizGrid({ quizzes, students, attempts, reviews }) {
       <div className="progress-grid-legend">
         <span><i className="progress-cell quiz-returned">27</i> Returned · points</span>
         <span><i className="progress-cell quiz-graded">27</i> Graded, not returned</span>
-        <span><i className="progress-cell quiz-submitted">✓</i> Needs grading</span>
-        <span><i className="progress-cell quiz-doing">…</i> Working</span>
+        <span><i className="progress-cell quiz-doing">…</i> Started, not graded</span>
         <span><i className="progress-cell todo" /> Not started</span>
         <span><b className="quiz-grid-open">●</b> Quiz is open</span>
       </div>

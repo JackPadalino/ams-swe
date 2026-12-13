@@ -54,13 +54,16 @@ service cloud.firestore {
       }
     }
 
-    // One student's quiz: { answers, files, submitted, returned }.
-    // The student writes it only while the quiz is open and until they submit,
-    // and can't mark it returned. The teacher returns it (or takes that back),
-    // and resets it by deleting it.
+    // One student's quiz: { answers, files, returned }. There's no submitting.
+    // The student writes it while the quiz is open (plus 15 seconds after it
+    // closes, so the last thing they typed still saves) and until the teacher
+    // returns it, and can't mark it returned. The teacher returns it (or takes
+    // that back), and resets it by deleting it.
     match /students/{uid}/quizzes/{quizId} {
       function quizOpen() {
-        return get(/databases/$(database)/documents/quizzes/$(quizId)).data.open == true;
+        let quiz = get(/databases/$(database)/documents/quizzes/$(quizId)).data;
+        return quiz.open == true
+            || (quiz.get('closedAt', null) != null && request.time < quiz.closedAt + duration.value(15, 's'));
       }
       function teacherOnlyFields() {
         return ['returned', 'returnedAt'];
@@ -68,7 +71,7 @@ service cloud.firestore {
 
       allow read: if isSelf(uid) || isTeacher();
       allow create: if isSelf(uid) && quizOpen() && !request.resource.data.keys().hasAny(teacherOnlyFields());
-      allow update: if (isSelf(uid) && quizOpen() && resource.data.get('submitted', false) != true
+      allow update: if (isSelf(uid) && quizOpen() && resource.data.get('returned', false) != true
                         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(teacherOnlyFields()))
                     || (isTeacher() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(teacherOnlyFields()));
       allow delete: if isTeacher();

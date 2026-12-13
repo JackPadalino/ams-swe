@@ -6,14 +6,14 @@
 //   useQuiz(quizId)                  one quiz and its questions, live
 //   useAttempt(uid, quizId)          one student's answers, live
 //   useReview(uid, quizId, enabled)  the teacher's grades on them, live
-//   useQuizSaving(uid, quizId)       { save, submit, status } for taking a quiz
+//   useQuizSaving(uid, quizId)       { save, status } for taking a quiz
 //   useClassQuiz(quizId)             (teacher) every student's answers and grades for one quiz
 //   useClassQuizProgress(students, quizzes)  (teacher) the same for every quiz in a unit
 
 import { useEffect, useRef, useState } from "react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../lib/firebase";
-import { saveAttempt, submitAttempt, watchAttempt, watchQuiz, watchQuizQuestions, watchReview, watchUnitQuizzes } from "../lib/quizStore";
+import { saveAttempt, watchAttempt, watchQuiz, watchQuizQuestions, watchReview, watchUnitQuizzes } from "../lib/quizStore";
 
 // A unit's quizzes (without questions), kept up to date. null while loading.
 export function useUnitQuizzes(unitId) {
@@ -89,8 +89,9 @@ export function useReview(uid, quizId, enabled = true) {
 }
 
 // The student's side of taking a quiz: answers and files save a moment after
-// they stop typing (or right away before submitting). `preview` (the teacher
-// trying it out) saves nothing.
+// they stop typing, and right away when they leave the page (including being
+// sent away because the quiz closed). There's no submitting. `preview` (the
+// teacher trying it out) saves nothing.
 export function useQuizSaving(uid, quizId, { preview = false } = {}) {
   const pending = useRef({});
   const timer = useRef(null);
@@ -119,13 +120,6 @@ export function useQuizSaving(uid, quizId, { preview = false } = {}) {
     timer.current = setTimeout(flush, 800);
   }
 
-  // Hands the quiz in with these final answers and files.
-  async function submit(fields) {
-    clearTimeout(timer.current);
-    pending.current = {};
-    await submitAttempt(uid, quizId, fields);
-  }
-
   // Save anything still waiting when the student leaves the page.
   useEffect(() => {
     // Save when the tab is hidden (switching tabs, closing a laptop).
@@ -140,7 +134,7 @@ export function useQuizSaving(uid, quizId, { preview = false } = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid, quizId]);
 
-  return { save, submit, status };
+  return { save, status };
 }
 
 // For the teacher: every student, and each one's quiz and review, kept up to

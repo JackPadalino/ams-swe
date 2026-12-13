@@ -2,7 +2,7 @@
 //
 // Exports:
 //   Quizzes:   watchUnitQuizzes, watchQuiz, watchQuizQuestions, createQuiz, saveQuiz, deleteQuiz, setQuizOpen
-//   Answers:   watchAttempt, saveAttempt, submitAttempt, resetAttempt
+//   Answers:   watchAttempt, saveAttempt, resetAttempt
 //   Grading:   watchReview, saveGrades, setReturned, totalOf, gradedCount
 
 // Where quizzes live in Firestore (see firestore.rules):
@@ -12,7 +12,8 @@
 //   quizzes/{quizId}/content/questions           { questions: [...] }
 //     Students can only read the questions while the quiz is open (or once they've started it).
 //   students/{uid}/quizzes/{docId}               one student's quiz
-//     { quizId, answers: { questionId: choice index or text }, files, submitted, submittedAt, returned }
+//     { quizId, answers: { questionId: choice index or text }, files, returned, updatedAt }
+//     Saved as the student works; there's no submitting. Returning it locks it.
 //   students/{uid}/quizzes/{docId}/review/teacher
 //     { grades: { questionId: { points, comment } } } (the student sees it once it's returned)
 //
@@ -87,9 +88,10 @@ export function deleteQuiz(quizId) {
   return batch.commit();
 }
 
-// Opens or closes a quiz to students.
+// Opens or closes a quiz to students. Closing records when, so students'
+// last few seconds of typing can still save (see firestore.rules).
 export function setQuizOpen(quizId, open) {
-  return updateDoc(quizDoc(quizId), { open, updatedAt: serverTimestamp() });
+  return updateDoc(quizDoc(quizId), { open, closedAt: open ? null : serverTimestamp(), updatedAt: serverTimestamp() });
 }
 
 // One student's quiz (null if they haven't started it).
@@ -101,11 +103,6 @@ export function watchAttempt(uid, quizId, onChange, onError) {
 export function saveAttempt(uid, quizId, fields) {
   const data = { ...fields, quizId, updatedAt: serverTimestamp() };
   return setDoc(attemptDoc(uid, quizId), data, { mergeFields: Object.keys(data) });
-}
-
-// Hands the quiz in: saves the last answers and marks it submitted (then it locks).
-export function submitAttempt(uid, quizId, fields) {
-  return saveAttempt(uid, quizId, { ...fields, submitted: true, submittedAt: serverTimestamp() });
 }
 
 // The teacher's points and comments (null if there aren't any yet).

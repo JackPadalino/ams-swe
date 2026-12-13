@@ -20,7 +20,7 @@ import Splitter from "../../components/Splitter/Splitter";
 // have more).
 // onCursor: passed to the editor (the sandbox's status bar uses it).
 // actions: extra buttons for the tab bar, before Stack and Download.
-// readOnly: show the code without letting it change (a submitted quiz).
+// readOnly: show the code without letting it change (a returned quiz).
 // status: replaces "● Saved" in the tab bar. noOpenInNewTab: hide that button.
 export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntaxError, layout, onToggleLayout, codeSize, onCodeSize, onCodeReset, onCursor, actions, readOnly = false, status = "● Saved", noOpenInNewTab = false }) {
   const { files, activeFile, setActiveFile, updateFile, version } = useWorkspace();

@@ -10,6 +10,7 @@ import { lessonStatus, moduleBlocking, pathTo } from "../../lib/lessonStatus";
 import { useAuth } from "../../context/AuthContext";
 import QuizList from "../../components/QuizList/QuizList";
 import Button from "../../components/Button/Button";
+import PageNotice from "../../components/PageNotice/PageNotice";
 import ProgressBar from "../../components/ProgressBar/ProgressBar";
 import SandboxCard from "../../components/SandboxCard/SandboxCard";
 import StudyGuideCard from "../../components/StudyGuideCard/StudyGuideCard";
@@ -35,6 +36,7 @@ export default function UnitPage() {
     <>
       <TopBar crumbs={[{ label: "Course", to: "/learn" }, { label: unit.title }]} />
       <main className="page">
+        <PageNotice />
         <section className="unit-hero">
           <div>
             <div className="eyebrow" style={{ color: "var(--pink)" }}>Unit {unit.order}</div>

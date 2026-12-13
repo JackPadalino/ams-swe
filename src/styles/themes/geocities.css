@@ -354,3 +354,4 @@
 :root[data-theme="geocities"] .ide-image.active { background: #e0e0ff; }
 :root[data-theme="geocities"] .ide-image.active .ide-file-name, :root[data-theme="geocities"] .ide-image.active .ide-file-icon { color: #000; }
 :root[data-theme="geocities"] .ide-image-peek code { color: #000080; }
+:root[data-theme="geocities"] .page-notice { border-radius: 0; box-shadow: none; border: 3px solid; border-color: var(--bevel-out); font-family: var(--comic); }

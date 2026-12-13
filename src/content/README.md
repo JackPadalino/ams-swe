@@ -132,8 +132,10 @@ question's `starter`).
 
 Nothing is checked automatically, and there's no answer key in the app. The
 teacher opens and closes each quiz; students can't see its questions until
-it's open. Students answer while it's open and submit once; then their
-answers lock. On the quiz's grading page the teacher gives points and a
-comment for each question, then **Return to student** shows them to the
-student. **Reset quiz** lets a student take it again. Firestore rules enforce
+it's open. There's no submit button: answers save as students work, and the
+teacher grades whatever is there. Closing a quiz sends students back to the
+unit page with a notice; they pick up where they left off if it reopens. On
+the quiz's grading page the teacher gives points and a comment for each
+question, then **Return to student** shows them to the student and locks
+their answers. **Reset quiz** lets a student start over. Firestore rules enforce
 all of this (see firestore.rules).

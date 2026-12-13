@@ -1,17 +1,19 @@
 // QuizPage.jsx: taking a quiz (/learn/:unit/quiz/:quizId).
 //
 // Questions on the left, the building and debugging challenges in the code
-// editor on the right. Students submit once; the teacher grades it. Closed
-// quizzes show a closed notice. The teacher sees a preview that saves nothing.
+// editor on the right. There's no submit button: answers save as students
+// work, and the teacher grades whatever is there. If the quiz is closed,
+// students are sent back to the unit page with a notice, and pick up where
+// they left off when it reopens. The teacher sees a preview that saves nothing.
 //
 // Exports:
 //   QuizPage (default)
 // Helpers in this file:
 //   QuizView    saving, above the code editor's workspace
-//   QuizLayout  the page itself, and Submit quiz
+//   QuizLayout  the page itself
 
 import { useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useCourse } from "../../context/CourseContext";
 import { WorkspaceProvider, useWorkspace } from "../../context/WorkspaceContext";
@@ -20,9 +22,6 @@ import { usePaneSizes } from "../../hooks/usePaneSizes";
 import { buildQuiz, useAttempt, useQuiz, useQuizSaving, useReview } from "../../hooks/useQuizzes";
 import { pathTo } from "../../lib/lessonStatus";
 import Button from "../../components/Button/Button";
-import Card from "../../components/Card/Card";
-import ConfirmModal from "../../components/ConfirmModal/ConfirmModal";
-import EmptyState from "../../components/EmptyState/EmptyState";
 import LoadingScreen from "../../components/LoadingScreen/LoadingScreen";
 import Splitter from "../../components/Splitter/Splitter";
 import TopBar from "../../components/TopBar/TopBar";
@@ -32,17 +31,12 @@ import QuizQuestions, { isAnswered } from "./QuizQuestions";
 import "../LessonPage/LessonPage.css";
 import "./QuizPage.css";
 
-// A Firestore timestamp as "Dec 13, 3:12 PM".
-function when(timestamp) {
-  const date = timestamp?.toDate?.();
-  return date ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "just now";
-}
-
 // A quiz: questions on the left, the building and debugging challenges in the
-// code editor on the right. Nothing is checked: the student submits once and
-// the teacher grades it, then returns it with points and comments.
-// Students can only take it while the teacher has it open. The teacher can
-// open it any time to try it out; nothing they do is saved.
+// code editor on the right. Nothing is checked: answers save as the student
+// works, and the teacher grades them, then returns them with points and comments.
+// Students can only take it while the teacher has it open (or read their
+// feedback once it's returned). The teacher can open it any time to try it
+// out; nothing they do is saved.
 export default function QuizPage() {
   const { unitId, quizId } = useParams();
   const { user, isTeacher } = useAuth();
@@ -55,20 +49,13 @@ export default function QuizPage() {
 
   const crumbs = [{ label: unit.title, to: pathTo(unit) }, { label: meta.title }];
   const open = meta.open === true;
-  if (!isTeacher && !open && !attempt?.submitted) {
-    return (
-      <>
-        <TopBar crumbs={crumbs} />
-        <main className="page">
-          <Card className="quiz-closed">
-            <EmptyState icon="🔒" title={`${meta.title} is closed`}>
-              {attempt ? "Your teacher closed this quiz. Your answers so far were saved." : "Your teacher will open this quiz when it's time to take it."}
-            </EmptyState>
-            <Button to={pathTo(unit)}>← Back to {unit.title}</Button>
-          </Card>
-        </main>
-      </>
-    );
+  // Closed (including closing while the student has it open): back to the
+  // unit page, with a notice. Their answers stay saved for when it reopens.
+  if (!isTeacher && !open && !attempt?.returned) {
+    const notice = attempt
+      ? `Your teacher closed ${meta.title}. Your answers were saved, and you can pick up where you left off when it opens again.`
+      : `${meta.title} isn't open yet. Your teacher will open it when it's time to take it.`;
+    return <Navigate to={pathTo(unit)} replace state={{ notice }} />;
   }
 
   if (questions === undefined) return <LoadingScreen message="Loading your quiz…" />;
@@ -83,7 +70,8 @@ export default function QuizPage() {
 function QuizView({ unit, quiz, crumbs, attempt, open }) {
   const { user, isTeacher } = useAuth();
   const saving = useQuizSaving(user.uid, quiz.id, { preview: isTeacher });
-  const locked = attempt?.submitted === true || (!open && !isTeacher);
+  // Locked once the teacher returns it: the student reads their feedback.
+  const locked = attempt?.returned === true || (!open && !isTeacher);
 
   return (
     <WorkspaceProvider
@@ -96,7 +84,7 @@ function QuizView({ unit, quiz, crumbs, attempt, open }) {
   );
 }
 
-// The quiz page: questions on the left, the code editor on the right, and Submit quiz.
+// The quiz page: questions on the left, the code editor on the right.
 function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
   const { user, isTeacher } = useAuth();
   const { files, setActiveFile } = useWorkspace();
@@ -104,12 +92,9 @@ function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
   const [layout, setLayout] = useLessonLayout();
   const [sizes, setSize, resetSize] = usePaneSizes(`quiz-${layout}`);
   const [answers, setAnswers] = useState(attempt?.answers ?? {});
-  const [confirming, setConfirming] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const { save, submit, status } = saving;
-  const review = useReview(user.uid, quiz.id, !isTeacher && attempt?.returned === true);
-
-  const submitted = attempt?.submitted === true;
+  const { save, status } = saving;
+  const returned = attempt?.returned === true;
+  const review = useReview(user.uid, quiz.id, !isTeacher && returned);
   const answered = quiz.questions.filter((q) => isAnswered(q, answers, files, quiz.starterFiles)).length;
 
   // Saves an answer to a question (unless the quiz is locked).
@@ -118,17 +103,6 @@ function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
     const next = { ...answers, [id]: value };
     setAnswers(next);
     save({ answers: next });
-  }
-
-  // Submits the quiz with the current answers and files.
-  async function handIn() {
-    setSubmitting(true);
-    try {
-      await submit({ answers, files });
-      setConfirming(false);
-    } finally {
-      setSubmitting(false);
-    }
   }
 
   const totalPoints = review?.grades ? Object.values(review.grades).reduce((sum, g) => sum + (Number(g.points) || 0), 0) : null;
@@ -146,18 +120,15 @@ function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
 
           <div className="lesson-panel-body">
             {isTeacher && <p className="quiz-banner preview">👀 Teacher preview. Try it out: nothing you do here is saved.</p>}
-            {submitted && !attempt.returned && (
-              <p className="quiz-banner done">✓ Submitted {when(attempt.submittedAt)}. Your teacher will grade it and send it back.</p>
-            )}
-            {submitted && attempt.returned && (
+            {returned && (
               <p className="quiz-banner graded">
                 🎉 Your teacher graded your quiz{totalPoints !== null && <>: <strong>{totalPoints} / {quiz.maxPoints}</strong></>}. Their comments are under each question.
               </p>
             )}
-            {!submitted && locked && <p className="quiz-banner closed">🔒 Your teacher closed this quiz. Your answers so far were saved.</p>}
             {!locked && (
               <p className="quiz-intro">
-                Answer every question, then click <b>Submit quiz</b>. Nothing is checked as you go, and you can only submit once. Your answers save as you work.
+                Answer every question. Your answers save as you work, and there's nothing to submit: your teacher sees them as they are. Nothing is checked as you go.
+                If the quiz closes, you can pick up where you left off when it opens again.
               </p>
             )}
 
@@ -176,9 +147,6 @@ function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
             <span className="lesson-attempts">{answered}/{quiz.questions.length} answered</span>
             <span className="spacer" />
             <Button to={pathTo(unit)}>← Unit</Button>
-            {!locked && !isTeacher && (
-              <Button variant="primary" className="lesson-check-btn" onClick={() => setConfirming(true)}>Submit quiz</Button>
-            )}
           </footer>
         </section>
 
@@ -199,16 +167,6 @@ function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
           noOpenInNewTab
         />
       </div>
-
-      {confirming && (
-        <ConfirmModal
-          title={`Submit ${quiz.title}?`}
-          message={`You've answered ${answered} of ${quiz.questions.length} questions. Once you submit, you can't change your answers.`}
-          confirmLabel={submitting ? "Submitting…" : "Submit quiz"}
-          onConfirm={handIn}
-          onCancel={() => setConfirming(false)}
-        />
-      )}
     </div>
   );
 }
