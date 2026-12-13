@@ -8,6 +8,9 @@ units/
   unit-2-web-apps/            ← a unit (folder name is its id)
     unit.json                 { "title": "Building Web Apps", "order": 2, "description": "…" }
     downloads/                files for the "Work in VS Code" download (templates, README.md)
+    quiz-templates/quiz-1/    a ready-made quiz the teacher can start a new quiz from (see "Quizzes" below)
+      quiz.json               { "title", "order", "covers": [module slugs], "description", "questions": […] }
+      starter/build.html      starting code for the building and debugging challenges
     sandbox/                  the unit's code sandbox (always open, never graded)
       sandbox.json            {} for now (its being there turns the sandbox on)
       starter/                what a student's sandbox starts with (HTML Basics: a bare index.html and an empty style.css)
@@ -106,3 +109,31 @@ back how it started, after a confirm. Pictures in `sandbox/images/` show in a re
 as `src="images/…"` in the preview, and come along in downloads.
 Each student's sandbox files are saved like a lesson's, under the id
 `unit/sandbox`, and don't count toward progress.
+
+## Quizzes
+
+Quizzes live in Firestore, not in these files, so the teacher can make and
+edit them in the app: **+ New quiz** on the unit page or the dashboard (blank,
+or from one of the unit's `quiz-templates/`), then **Edit** to change the
+title, the modules it covers, and its questions (add, remove, reorder, change
+prompts, points, choices, file names and starting code). Nothing changes for
+students until **Save changes**.
+
+A template's `quiz.json` has questions that are one of:
+
+- `{ "id", "type": "mcq", "prompt", "choices": [...], "points" }`: multiple choice
+- `{ "id", "type": "long", "prompt", "points" }`: a written answer
+- `{ "id", "type": "build", "prompt", "file": "build.html", "points" }`: build a page in that file
+- `{ "id", "type": "debug", "prompt", "file": "debug.html", "points" }`: fix that file, and explain the fixes in a box
+
+Prompts (except multiple choice) are Markdown. A challenge's starting code is
+its file in the template's `starter/` folder (in Firestore it's the
+question's `starter`).
+
+Nothing is checked automatically, and there's no answer key in the app. The
+teacher opens and closes each quiz; students can't see its questions until
+it's open. Students answer while it's open and submit once; then their
+answers lock. On the quiz's grading page the teacher gives points and a
+comment for each question, then **Return to student** shows them to the
+student. **Reset quiz** lets a student take it again. Firestore rules enforce
+all of this (see firestore.rules).

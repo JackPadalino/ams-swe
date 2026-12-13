@@ -9,6 +9,9 @@ import LoginPage from "./pages/LoginPage/LoginPage";
 import ModulePage from "./pages/ModulePage/ModulePage";
 import NotFoundPage from "./pages/NotFoundPage/NotFoundPage";
 import ProjectViewPage from "./pages/ProjectViewPage/ProjectViewPage";
+import QuizPage from "./pages/QuizPage/QuizPage";
+import QuizEditorPage from "./pages/QuizEditorPage/QuizEditorPage";
+import QuizResultsPage from "./pages/QuizResultsPage/QuizResultsPage";
 import StudentHomePage from "./pages/StudentHomePage/StudentHomePage";
 import StudentWorkPage from "./pages/StudentWorkPage/StudentWorkPage";
 import SandboxPage from "./pages/SandboxPage/SandboxPage";
@@ -34,6 +37,7 @@ export default function App() {
         <Route path="/learn/:unitId" element={<UnitPage />} />
         <Route path="/learn/:unitId/sandbox" element={<SandboxPage />} />
         <Route path="/learn/:unitId/study-guide" element={<StudyGuidePage />} />
+        <Route path="/learn/:unitId/quiz/:quizId" element={<QuizPage />} />
         <Route path="/learn/:unitId/:moduleSlug" element={<ModulePage />} />
         {/* Old links to one module's guide open its tab. */}
         <Route path="/learn/:unitId/:moduleSlug/study-guide" element={<OldStudyGuideLink />} />
@@ -42,6 +46,8 @@ export default function App() {
         <Route path="/view/:unitId/:moduleSlug/:lessonSlug" element={<ProjectViewPage />} />
         <Route path="/teacher" element={<RequireRole role="teacher"><TeacherDashboardPage /></RequireRole>} />
         <Route path="/teacher/students/:uid" element={<RequireRole role="teacher"><StudentWorkPage /></RequireRole>} />
+        <Route path="/teacher/quizzes/:unitId/:quizId" element={<RequireRole role="teacher"><QuizResultsPage /></RequireRole>} />
+        <Route path="/teacher/quizzes/:unitId/:quizId/edit" element={<RequireRole role="teacher"><QuizEditorPage /></RequireRole>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>

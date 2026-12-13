@@ -9,6 +9,8 @@ const sandboxFiles = import.meta.glob("../content/units/*/sandbox/sandbox.json",
 const sandboxStarters = import.meta.glob("../content/units/*/sandbox/starter/*", { eager: true, query: "?raw", import: "default" });
 const sandboxImageUrls = import.meta.glob("../content/units/*/sandbox/images/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
 const sandboxImageText = import.meta.glob("../content/units/*/sandbox/images/*.svg", { eager: true, query: "?raw", import: "default" });
+const quizTemplateFiles = import.meta.glob("../content/units/*/quiz-templates/*/quiz.json", { eager: true, import: "default" });
+const quizTemplateStarters = import.meta.glob("../content/units/*/quiz-templates/*/starter/*", { eager: true, query: "?raw", import: "default" });
 const lessonFiles = import.meta.glob("../content/units/*/*/*/lesson.json", { eager: true, import: "default" });
 const lessonBodies = import.meta.glob("../content/units/*/*/*/lesson.md", { eager: true, query: "?raw", import: "default" });
 const lessonImages = import.meta.glob("../content/units/*/*/*/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
@@ -52,6 +54,30 @@ function sandboxFor(unitId) {
     // { "images/tree.svg": svg text } so downloads include the pictures.
     downloadExtras: Object.fromEntries(Object.entries(filesIn(sandboxImageText, `${folder}images/`)).map(([name, text]) => [`images/${name}`, text])),
   };
+}
+
+// Ready-made quizzes the teacher can start a new quiz from
+// (quiz-templates/<slug>/quiz.json, with starter/ files for the building and
+// debugging challenges). Quizzes themselves live in Firestore, so the teacher
+// can make and edit them in the app (see src/lib/quizStore.js).
+function quizTemplatesFor(unitId) {
+  const folder = `../content/units/${unitId}/quiz-templates/`;
+  return Object.entries(quizTemplateFiles)
+    .filter(([path]) => path.startsWith(folder))
+    .map(([path, data]) => {
+      const slug = path.slice(folder.length).split("/")[0];
+      const starters = filesIn(quizTemplateStarters, `${folder}${slug}/starter/`);
+      return {
+        slug,
+        title: data.title,
+        description: data.description ?? "",
+        covers: data.covers ?? [],
+        order: data.order ?? 0,
+        // Each challenge carries its own starter code.
+        questions: data.questions.map((q) => (q.file ? { ...q, starter: starters[q.file] ?? "" } : q)),
+      };
+    })
+    .sort((a, b) => a.order - b.order);
 }
 
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id);
@@ -142,6 +168,7 @@ export function loadCourse() {
     unit.lessons = unit.modules.flatMap((m) => m.lessons);
     // The capstone project (type "project") opens once every other lesson is passed.
     unit.capstone = unit.lessons.find((l) => l.type === "project") ?? null;
+    unit.quizTemplates = quizTemplatesFor(unit.id);
   }
   return units;
 }

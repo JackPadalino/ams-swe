@@ -7,9 +7,11 @@ const WorkspaceContext = createContext(null);
 // own practice files, starting from the lesson's starter/ folder. They're
 // saved with the student's progress in Firestore. Render with key={lesson.id}
 // so switching lessons reloads.
-export function WorkspaceProvider({ lesson, children }) {
+// A quiz saves its files elsewhere: pass its saved `initialFiles` and
+// `onSaveFiles(files)` instead.
+export function WorkspaceProvider({ lesson, children, initialFiles, onSaveFiles }) {
   const { lessonProgress, saveFiles } = useProgress();
-  const [files, setFiles] = useState(() => lessonProgress(lesson.id).files ?? { ...lesson.starterFiles });
+  const [files, setFiles] = useState(() => initialFiles ?? lessonProgress(lesson.id).files ?? { ...lesson.starterFiles });
   const [activeFile, setActiveFile] = useState(() => Object.keys(files)[0] ?? null);
   const filesRef = useRef(files);
   // Goes up when files are added, removed or reset, so the editor reloads a
@@ -19,7 +21,8 @@ export function WorkspaceProvider({ lesson, children }) {
   function save(next) {
     filesRef.current = next;
     setFiles(next);
-    saveFiles(lesson.id, next);
+    if (onSaveFiles) onSaveFiles(next);
+    else saveFiles(lesson.id, next);
   }
 
   function updateFile(name, text) {

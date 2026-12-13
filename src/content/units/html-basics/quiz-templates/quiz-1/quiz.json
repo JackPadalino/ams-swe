@@ -1,0 +1,38 @@
+{
+  "title": "Quiz 1: What is HTML? & Structure",
+  "order": 1,
+  "covers": ["what-is-html", "structure"],
+  "description": "Covers Module 1 (What is HTML?) and Module 2 (Structure & Text): multiple choice, written answers, a building challenge and a debugging challenge.",
+  "questions": [
+    { "id": "mc-html", "type": "mcq", "points": 1, "prompt": "What does HTML stand for?",
+      "choices": ["HyperText Markup Language", "High-Tech Modern Language", "HyperText Machine Logic", "Home Tool Markup Language"] },
+    { "id": "mc-server", "type": "mcq", "points": 1, "prompt": "When you visit a website, what does the server do?",
+      "choices": ["It draws the page on your screen", "It waits for requests and sends back files", "It turns your HTML into CSS", "It stores your browser history"] },
+    { "id": "mc-body", "type": "mcq", "points": 1, "prompt": "Which part of an HTML file holds everything people see on the page?",
+      "choices": ["<head>", "<title>", "<body>", "<!DOCTYPE html>"] },
+    { "id": "mc-title", "type": "mcq", "points": 1, "prompt": "Where does the text inside <title> show up?",
+      "choices": ["As the biggest heading on the page", "On the browser tab", "At the bottom of the page", "Nowhere: the browser skips it"] },
+    { "id": "mc-nesting", "type": "mcq", "points": 1, "prompt": "Which line is nested correctly?",
+      "choices": ["<p>I like <b>pizza</p></b>", "<p>I like <b>pizza</b></p>", "<b><p>I like pizza</b></p>", "<p>I like <b>pizza<p></b>"] },
+    { "id": "mc-empty", "type": "mcq", "points": 1, "prompt": "Which of these is an empty element (it has no closing tag)?",
+      "choices": ["<p>", "<em>", "<li>", "<hr>"] },
+    { "id": "mc-list", "type": "mcq", "points": 1, "prompt": "You're listing the steps of a recipe in order. Which list should you use?",
+      "choices": ["<ul>", "<ol>", "<li>", "<list>"] },
+    { "id": "mc-alt", "type": "mcq", "points": 1, "prompt": "Which attribute describes a picture for people who can't see it?",
+      "choices": ["src", "href", "alt", "title"] },
+    { "id": "mc-link", "type": "mcq", "points": 1, "prompt": "Which link has the best link text?",
+      "choices": ["<a href=\"https://www.nasa.gov\">click here</a>", "<a href=\"https://www.nasa.gov\">link</a>", "<a href=\"https://www.nasa.gov\">NASA's website</a>", "<a href=\"https://www.nasa.gov\">https://www.nasa.gov</a>"] },
+    { "id": "mc-search", "type": "mcq", "points": 1, "prompt": "Which is the best search question?",
+      "choices": ["highlight", "How do I highlight text in HTML?", "how do i use the mark tag", "html help"] },
+
+    { "id": "long-request", "type": "long", "points": 3,
+      "prompt": "In your own words, explain what happens between your browser and a server when you type a website's address and press Enter. Use the words **request**, **response**, **client** and **server**." },
+    { "id": "long-readable", "type": "long", "points": 3,
+      "prompt": "Describe two habits of writing readable HTML. For each one, explain why it helps the people who read your code." },
+
+    { "id": "build", "type": "build", "points": 10, "file": "build.html",
+      "prompt": "In **build.html**, build a page about your favorite things. It must have:\n\n1. A `<title>`\n2. One `<h1>` with a title for your page\n3. A paragraph that uses both `<b>` and `<em>`\n4. Two sections, each with an `<h2>`: one with a bulleted list of 3 or more things, and one with a numbered list of 3 or more things\n5. A picture with alt text (use `images/tree.svg`, `images/pizza.svg`, or an avatar like `avatars/cat.svg`)\n6. A link to a website, with link text that says where it goes\n7. An `<hr>` somewhere on the page\n8. At least two comments labeling parts of your page\n\nWrite readable code: one element per line, indented." },
+    { "id": "debug", "type": "debug", "points": 5, "file": "debug.html",
+      "prompt": "**debug.html** is Riley's page, and it has **5 bugs**. Here's Riley's bug report:\n\n- 🐛 \"After my first paragraph, EVERYTHING turned bold.\"\n- 🐛 \"My title at the top is the same size as my section headings. It should be the biggest.\"\n- 🐛 \"One of my snacks is sitting outside my list.\"\n- 🐛 \"My picture is broken.\"\n- 🐛 \"My link doesn't go to NASA.\"\n\nFix all 5 bugs in **debug.html**. Then, in the box below, list each bug you found and how you fixed it." }
+  ]
+}

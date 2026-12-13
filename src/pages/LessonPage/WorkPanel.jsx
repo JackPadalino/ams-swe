@@ -15,7 +15,9 @@ import Splitter from "../../components/Splitter/Splitter";
 // have more).
 // onCursor: passed to the editor (the sandbox's status bar uses it).
 // actions: extra buttons for the tab bar, before Stack and Download.
-export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntaxError, layout, onToggleLayout, codeSize, onCodeSize, onCodeReset, onCursor, actions }) {
+// readOnly: show the code without letting it change (a submitted quiz).
+// status: replaces "● Saved" in the tab bar. noOpenInNewTab: hide that button.
+export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntaxError, layout, onToggleLayout, codeSize, onCodeSize, onCodeReset, onCursor, actions, readOnly = false, status = "● Saved", noOpenInNewTab = false }) {
   const { files, activeFile, setActiveFile, updateFile, version } = useWorkspace();
   const [notice, setNotice] = useState("");
   const noticeTimer = useRef(null);
@@ -32,7 +34,7 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
 
   return (
     <section className={`work-panel ${layout}`} style={{ "--code-size": `${codeSize}fr`, "--preview-size": `${Math.round((100 - codeSize) * 10) / 10}fr` }}>
-      <FileTabs files={Object.keys(files)} active={activeFile} onSelect={setActiveFile} status={notice || "● Saved"}>
+      <FileTabs files={Object.keys(files)} active={activeFile} onSelect={setActiveFile} status={notice || status}>
         {actions}
         <Button
           variant="ghost"
@@ -55,6 +57,7 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
         error={syntaxError}
         onPasteBlocked={() => showNotice("Only text copied inside AMS SWE can be pasted")}
         onCursor={onCursor}
+        readOnly={readOnly}
       />
       <Splitter
         direction={layout === "side" ? "columns" : "rows"}
@@ -63,7 +66,7 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
         onChange={onCodeSize}
         onReset={onCodeReset}
       />
-      <Preview ref={previewRef} html={buildPage(files, lesson.previewExtra, page, lesson.assets)} title={page} openUrl={openUrl} />
+      <Preview ref={previewRef} html={buildPage(files, lesson.previewExtra, page, lesson.assets)} title={page} openUrl={noOpenInNewTab ? null : openUrl} />
     </section>
   );
 }

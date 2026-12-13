@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useCourse } from "../../context/CourseContext";
 import { HELP_PROMPT_AFTER_ATTEMPTS } from "../../context/ProgressContext";
 import { useClassProgress } from "../../hooks/useClassProgress";
+import QuizList from "../../components/QuizList/QuizList";
 import { hardestChecks, shareDone, stuckList } from "../../lib/classStats";
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";
@@ -46,6 +47,8 @@ export default function TeacherDashboardPage() {
         </header>
 
         {error && <p className="teacher-dashboard-error">Couldn't load your class: {error.message}</p>}
+
+        {unit && <QuizList unit={unit} />}
 
         <section className="teacher-dashboard-stats">
           <StatTile value={new Set(stuck.map((s) => s.student.uid)).size} label="Students stuck" color="red" />

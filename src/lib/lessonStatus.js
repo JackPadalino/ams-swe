@@ -22,6 +22,11 @@ export function moduleBlocking(module, unit, lessonProgress) {
 // open its tab.
 export const studyGuidePath = (unit, module) => `/learn/${unit.id}/study-guide${module ? `?module=${module.slug}` : ""}`;
 
+// A unit's quizzes: students take them here, and the teacher grades them on the results page.
+export const quizPath = (quiz) => `/learn/${quiz.unitId}/quiz/${quiz.id}`;
+export const quizResultsPath = (quiz) => `/teacher/quizzes/${quiz.unitId}/${quiz.id}`;
+export const quizEditPath = (quiz) => `/teacher/quizzes/${quiz.unitId}/${quiz.id}/edit`;
+
 // A unit's sandbox is always open.
 export const sandboxPath = (unit) => `/learn/${unit.id}/sandbox`;
 

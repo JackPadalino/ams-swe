@@ -61,3 +61,4 @@ a.progress-cell:hover { transform: translate(-1px, -1px); box-shadow: var(--shad
 .hardest-list .progress-bar > span { background: var(--bad); }
 .hardest-count { font-size: 12px; margin-top: 3px; }
 .hardest-note { font-size: 12.5px; margin: 8px 0 0; }
+.teacher-dashboard .quiz-list { margin: 0 0 24px; }

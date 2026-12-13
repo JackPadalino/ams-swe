@@ -3,6 +3,7 @@ import { useCourse } from "../../context/CourseContext";
 import { useProgress } from "../../context/ProgressContext";
 import { lessonStatus, moduleBlocking, pathTo } from "../../lib/lessonStatus";
 import { useAuth } from "../../context/AuthContext";
+import QuizList from "../../components/QuizList/QuizList";
 import Button from "../../components/Button/Button";
 import ProgressBar from "../../components/ProgressBar/ProgressBar";
 import SandboxCard from "../../components/SandboxCard/SandboxCard";
@@ -68,6 +69,7 @@ export default function UnitPage() {
           })}
         </section>
 
+        <QuizList unit={unit} />
         {unit.modules.some((m) => m.studyGuide) && <StudyGuideCard unit={unit} />}
         {unit.sandbox && <SandboxCard unit={unit} />}
       </main>

@@ -55,7 +55,13 @@ export function AuthProvider({ children }) {
     loading,
     isTeacher: profile?.role === "teacher",
     login,
-    logout: () => signOut(auth),
+    // Reload after signing out: Firestore keeps what it read in memory, and on
+    // a shared classroom computer the next person to sign in in this tab
+    // shouldn't get even a glimpse of it (another student's answers, grades).
+    logout: async () => {
+      await signOut(auth);
+      window.location.assign("/");
+    },
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

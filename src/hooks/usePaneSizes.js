@@ -12,6 +12,9 @@ const DEFAULTS = {
   // The sandbox: "lesson" is its Explorer.
   "ide-side": { lesson: 16, code: 55 },
   "ide-stacked": { lesson: 16, code: 50 },
+  // Quizzes: "lesson" is the questions, which need more room than a lesson.
+  "quiz-side": { lesson: 42, code: 50 },
+  "quiz-stacked": { lesson: 45, code: 50 },
 };
 
 function load() {

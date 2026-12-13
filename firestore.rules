@@ -38,5 +38,48 @@ service cloud.firestore {
         allow update, delete: if isTeacher() && resource.data.authorId == request.auth.uid;
       }
     }
+
+    // Quizzes: { unitId, title, open, … }. Only the teacher makes, edits, opens and closes them.
+    // Everyone can see that a quiz exists, but its questions stay hidden from
+    // students until it's open (or once they've started it, to see their answers).
+    match /quizzes/{quizId} {
+      allow read: if signedIn();
+      allow write: if isTeacher();
+
+      match /content/{docId} {
+        allow read: if isTeacher()
+                    || get(/databases/$(database)/documents/quizzes/$(quizId)).data.open == true
+                    || exists(/databases/$(database)/documents/students/$(request.auth.uid)/quizzes/$(quizId));
+        allow write: if isTeacher();
+      }
+    }
+
+    // One student's quiz: { answers, files, submitted, returned }.
+    // The student writes it only while the quiz is open and until they submit,
+    // and can't mark it returned. The teacher returns it (or takes that back),
+    // and resets it by deleting it.
+    match /students/{uid}/quizzes/{quizId} {
+      function quizOpen() {
+        return get(/databases/$(database)/documents/quizzes/$(quizId)).data.open == true;
+      }
+      function teacherOnlyFields() {
+        return ['returned', 'returnedAt'];
+      }
+
+      allow read: if isSelf(uid) || isTeacher();
+      allow create: if isSelf(uid) && quizOpen() && !request.resource.data.keys().hasAny(teacherOnlyFields());
+      allow update: if (isSelf(uid) && quizOpen() && resource.data.get('submitted', false) != true
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(teacherOnlyFields()))
+                    || (isTeacher() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(teacherOnlyFields()));
+      allow delete: if isTeacher();
+
+      // The teacher's points and comments: { grades: { questionId: { points, comment } } }.
+      // The student sees it once the teacher has returned the quiz.
+      match /review/{docId} {
+        allow read: if isTeacher()
+                    || (isSelf(uid) && get(/databases/$(database)/documents/students/$(uid)/quizzes/$(quizId)).data.get('returned', false) == true);
+        allow write: if isTeacher();
+      }
+    }
   }
 }
