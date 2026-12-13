@@ -47,7 +47,7 @@ export default function LessonPanel({ blockPaste, unit, lesson, number, progress
       </header>
 
       <div className="lesson-panel-body">
-        <LessonContent markdown={lesson.body} images={lesson.images} />
+        <LessonContent markdown={lesson.body} images={lesson.images} imageText={lesson.imageText} />
 
         {isProject && lesson.checks.length > 0 && (
           <div className="lesson-challenge">

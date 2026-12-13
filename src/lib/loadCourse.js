@@ -14,6 +14,7 @@ const quizTemplateStarters = import.meta.glob("../content/units/*/quiz-templates
 const lessonFiles = import.meta.glob("../content/units/*/*/*/lesson.json", { eager: true, import: "default" });
 const lessonBodies = import.meta.glob("../content/units/*/*/*/lesson.md", { eager: true, query: "?raw", import: "default" });
 const lessonImages = import.meta.glob("../content/units/*/*/*/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
+const lessonSvgText = import.meta.glob("../content/units/*/*/*/*.svg", { eager: true, query: "?raw", import: "default" });
 const lessonStarters = import.meta.glob("../content/units/*/*/*/starter/*", { eager: true, query: "?raw", import: "default" });
 const lessonChecks = import.meta.glob("../content/units/*/*/*/checks.js", { eager: true, import: "default" });
 
@@ -155,6 +156,8 @@ export function loadCourse() {
       moduleId: module.id,
       body: lessonBodies[`${folder}lesson.md`] ?? "",
       images,
+      // The SVG pictures' code, so the 90s theme can show square-cornered copies.
+      imageText: filesIn(lessonSvgText, folder),
       starterFiles,
       checks: lessonChecks[`${folder}checks.js`] ?? [],
     });

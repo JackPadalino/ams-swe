@@ -55,3 +55,6 @@
   .topbar-crumbs > :not(.here), .topbar-name { display: none; }
   .topbar-crumbs .here::before { display: none; }
 }
+.topbar-theme { background: transparent; color: #d8d3ea; border: 1px solid #4c4470; border-radius: 6px; padding: 3px 6px; font: 600 12px var(--mono); cursor: pointer; }
+.topbar-theme option { color: var(--ink); }
+@media (max-width: 700px) { .topbar-theme { max-width: 90px; } }

@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
-import { EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
+import { Compartment, EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap, indentLess, indentMore } from "@codemirror/commands";
 import { HighlightStyle, bracketMatching, indentOnInput, indentUnit, syntaxHighlighting } from "@codemirror/language";
 import { css } from "@codemirror/lang-css";
 import { html } from "@codemirror/lang-html";
 import { tags as t } from "@lezer/highlight";
+import { useTheme } from "../../context/ThemeContext";
 import { isFromApp } from "../../lib/appClipboard";
 import "./CodeEditor.css";
 
@@ -79,6 +80,40 @@ const editorTheme = EditorView.theme(
   { dark: true },
 );
 
+// The 90s GeoCities theme: a late-90s HTML editor. A white page, Courier New,
+// a gray gutter, navy tags, maroon attributes and blue values.
+const ninetiesHighlightStyle = HighlightStyle.define([
+  { tag: [t.tagName, t.angleBracket], color: "#000080", fontWeight: "bold" },
+  { tag: t.attributeName, color: "#800000" },
+  { tag: [t.attributeValue, t.string], color: "#0000ff" },
+  { tag: t.comment, color: "#008000", fontStyle: "italic" },
+  { tag: [t.propertyName], color: "#800080" },
+  { tag: [t.number, t.color, t.unit], color: "#ff0000" },
+  { tag: t.documentMeta, color: "#808080" },
+  { tag: t.invalid, color: "#ff0000", textDecoration: "underline wavy" },
+]);
+
+const ninetiesTheme = EditorView.theme({
+  "&": { height: "100%", fontSize: "14px", backgroundColor: "#ffffff", color: "#000000" },
+  ".cm-scroller": { fontFamily: '"Courier New", Courier, monospace', lineHeight: "1.5", fontVariantLigatures: "none" },
+  ".cm-content": { padding: "8px 0", caretColor: "#000000" },
+  ".cm-gutters": { backgroundColor: "#c0c0c0", color: "#404040", borderRight: "2px solid #808080" },
+  ".cm-lineNumbers .cm-gutterElement": { padding: "0 8px 0 10px" },
+  ".cm-activeLine": { backgroundColor: "#ffffcc" },
+  ".cm-error-line": { backgroundColor: "rgba(255,0,0,0.25)" },
+  ".cm-activeLineGutter": { backgroundColor: "#a0a0a0", color: "#000000" },
+  ".cm-cursor": { borderLeftColor: "#000000", borderLeftWidth: "2px" },
+  "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "#a6caf0" },
+  "&.cm-focused .cm-matchingBracket": { backgroundColor: "#ffff00", outline: "1px solid #000000" },
+  "&.cm-focused": { outline: "none" },
+});
+
+// The editor's colors for each app theme (see context/ThemeContext.jsx).
+const looks = {
+  modern: [editorTheme, syntaxHighlighting(highlightStyle)],
+  geocities: [ninetiesTheme, syntaxHighlighting(ninetiesHighlightStyle)],
+};
+
 // docKey: change it to load a different file (resets undo history).
 // blockPaste: stop pasting from outside the app (on for students).
 // readOnly: show code that can't be edited (the teacher viewing a student's work).
@@ -91,6 +126,12 @@ export default function CodeEditor({ docKey, value, onChange, blockPaste = false
   // Keep the latest callbacks without rebuilding the editor.
   const callbacks = useRef({});
   callbacks.current = { onChange, onPasteBlocked, onCursor };
+  // The app theme's colors can change without rebuilding the editor (which
+  // would lose undo history and the cursor).
+  const { theme } = useTheme();
+  const look = useRef(new Compartment());
+  const themeNow = useRef(theme);
+  themeNow.current = theme;
 
   useEffect(() => {
     const state = EditorState.create({
@@ -105,7 +146,7 @@ export default function CodeEditor({ docKey, value, onChange, blockPaste = false
         indentOnInput(),
         // .css files (in the sandbox) get CSS colors; everything else is HTML.
         docKey?.endsWith(".css") ? css() : html({ autoCloseTags: false }),
-        syntaxHighlighting(highlightStyle),
+        look.current.of(looks[themeNow.current] ?? looks.modern),
         indentUnit.of("  "),
         EditorState.tabSize.of(2),
         // Tab types two spaces (what lessons teach), or indents the selected lines.
@@ -114,7 +155,6 @@ export default function CodeEditor({ docKey, value, onChange, blockPaste = false
         blockPaste ? outsidePasteBlocker(() => callbacks.current.onPasteBlocked?.()) : [],
         errorLineField,
         readOnly ? [EditorState.readOnly.of(true), EditorView.editable.of(false)] : [],
-        editorTheme,
         EditorView.lineWrapping,
         EditorView.contentAttributes.of({ spellcheck: "false", autocorrect: "off", autocapitalize: "off" }),
         EditorView.updateListener.of((update) => {
@@ -133,6 +173,10 @@ export default function CodeEditor({ docKey, value, onChange, blockPaste = false
     // Rebuilt only when a different file is opened; typing flows out through onChange.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [docKey, blockPaste, readOnly]);
+
+  useEffect(() => {
+    viewRef.current?.dispatch({ effects: look.current.reconfigure(looks[theme] ?? looks.modern) });
+  }, [theme]);
 
   useEffect(() => {
     const view = viewRef.current;

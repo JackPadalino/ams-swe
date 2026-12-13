@@ -4,6 +4,7 @@ import { useAuth } from "./context/AuthContext";
 import { useProgress } from "./context/ProgressContext";
 import LoadingScreen from "./components/LoadingScreen/LoadingScreen";
 import RequireRole from "./components/RequireRole/RequireRole";
+import { GeoFilters, GeoFooter } from "./components/NinetiesExtras/NinetiesExtras";
 import LessonPage from "./pages/LessonPage/LessonPage";
 import LoginPage from "./pages/LoginPage/LoginPage";
 import ModulePage from "./pages/ModulePage/ModulePage";
@@ -50,8 +51,18 @@ export default function App() {
         <Route path="/teacher/quizzes/:unitId/:quizId/edit" element={<RequireRole role="teacher"><QuizEditorPage /></RequireRole>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <PageFooter />
+      <GeoFilters />
     </>
   );
+}
+
+// The 90s theme's footer, on every page except the full-screen editors
+// (lessons, quizzes and the sandbox), where it would push the editor around.
+function PageFooter() {
+  const { pathname } = useLocation();
+  const fullScreen = /^\/learn\/[^/]+\/(sandbox|quiz\/[^/]+|(?!study-guide)[^/]+\/(?!study-guide)[^/]+)$/.test(pathname);
+  return fullScreen ? null : <GeoFooter />;
 }
 
 // A new page starts at the top, not wherever the last page was scrolled to.

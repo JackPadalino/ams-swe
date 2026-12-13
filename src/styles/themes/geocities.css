@@ -1,0 +1,351 @@
+/* The 90s GeoCities theme: a personal home page from 1998. A starfield
+   background, Comic Sans headings, neon text, Windows 95 gray windows and
+   beveled buttons, and blue underlined links. Turned on with
+   <html data-theme="geocities"> (see context/ThemeContext.jsx); everything
+   here is scoped to it, so the modern theme is untouched. */
+
+:root[data-theme="geocities"] {
+  --ink: #000;
+  --bg: #000;
+  --surface: #d4d0c8;
+  --surface-2: #ece9e2;
+  --border: #808080;
+  --text: #000;
+  --text-muted: #303030;
+  --text-faint: #6a6a6a;
+  --accent: #0000ee;
+  --accent-hover: #0000aa;
+  --accent-soft: #c8c8ff;
+  --good: #008000;
+  --good-soft: #c0ffc0;
+  --warn: #a05000;
+  --warn-soft: #ffff99;
+  --bad: #ff0000;
+  --bad-soft: #ffc8c8;
+  --yellow: #ffff00;
+  --pink: #ff00ff;
+  --shadow: none;
+  --shadow-sm: none;
+  --sans: "Times New Roman", Times, serif;
+  --mono: "Courier New", Courier, monospace;
+  --comic: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
+  --system: Tahoma, "MS Sans Serif", Geneva, Verdana, sans-serif;
+  --bevel-out: #ffffff #404040 #404040 #ffffff;
+  --bevel-in: #404040 #ffffff #ffffff #404040;
+  scrollbar-color: #c0c0c0 #e0e0e0;
+}
+
+/* Brighter, web-safe module colors */
+:root[data-theme="geocities"] .c-orange { --mc: #ff6600; --mc-soft: #ffe0c0; --mc-text: #000; }
+:root[data-theme="geocities"] .c-blue   { --mc: #0000ff; --mc-soft: #c8d8ff; --mc-text: #fff; }
+:root[data-theme="geocities"] .c-violet { --mc: #8000ff; --mc-soft: #e0c8ff; --mc-text: #fff; }
+:root[data-theme="geocities"] .c-teal   { --mc: #008080; --mc-soft: #c0f0f0; --mc-text: #fff; }
+:root[data-theme="geocities"] .c-pink   { --mc: #ff00ff; --mc-soft: #ffd0ff; --mc-text: #000; }
+:root[data-theme="geocities"] .c-yellow { --mc: #ffff00; --mc-soft: #ffffc0; --mc-text: #000; }
+
+/* A tiled starfield, like every space-themed home page */
+:root[data-theme="geocities"] body {
+  background-color: #000010;
+  background-image:
+    radial-gradient(1px 1px at 18px 24px, #fff, transparent),
+    radial-gradient(1px 1px at 62px 88px, #ffffcc, transparent),
+    radial-gradient(1.5px 1.5px at 104px 36px, #fff, transparent),
+    radial-gradient(1px 1px at 146px 132px, #ccccff, transparent),
+    radial-gradient(1px 1px at 38px 164px, #fff, transparent),
+    radial-gradient(2px 2px at 172px 74px, #ffffff, transparent),
+    radial-gradient(1px 1px at 88px 186px, #ffcccc, transparent);
+  background-size: 200px 200px;
+  -webkit-font-smoothing: auto;
+}
+:root[data-theme="geocities"] ::selection { background: #000080; color: #fff; }
+
+/* Links: blue, underlined, purple once visited */
+:root[data-theme="geocities"] a { color: #0000ee; font-weight: 400; text-decoration: underline; }
+:root[data-theme="geocities"] a:visited { color: #551a8b; }
+:root[data-theme="geocities"] a:hover { color: #ff0000; text-decoration-thickness: 1px; }
+
+:root[data-theme="geocities"] h1,
+:root[data-theme="geocities"] h2,
+:root[data-theme="geocities"] h3 { font-family: var(--comic); letter-spacing: 0; }
+
+/* Headings that sit right on the starfield glow */
+:root[data-theme="geocities"] :is(.unit-hero, .module-head, .student-home-header, .teacher-dashboard-header, .study-guide-head, .quiz-results-head, .quiz-editor-head, .student-work-header) h1 {
+  color: #ffff00;
+  text-shadow: 3px 3px 0 #ff00ff;
+}
+:root[data-theme="geocities"] :is(.unit-hero, .module-head, .student-home-header, .teacher-dashboard-header, .study-guide-head, .quiz-results-head, .quiz-editor-head, .student-work-header) :is(p, .muted) { color: #00ff00; }
+:root[data-theme="geocities"] :is(.unit-hero, .module-head, .student-home-header, .teacher-dashboard-header, .study-guide-head, .quiz-results-head, .quiz-editor-head, .student-work-header) .eyebrow { color: #00ffff !important; }
+:root[data-theme="geocities"] .eyebrow { font-family: var(--mono); }
+
+/* Panels that sit on the starfield become small gray windows */
+:root[data-theme="geocities"] :is(.unit-hero-progress, .student-work-summary) {
+  background: var(--surface);
+  color: #000;
+  padding: 10px 12px;
+  border: 3px solid;
+  border-color: var(--bevel-out);
+}
+:root[data-theme="geocities"] :is(.unit-hero-progress, .student-work-summary) .muted { color: #303030; }
+
+/* Cards are Windows 95 windows */
+:root[data-theme="geocities"] .card {
+  border-radius: 0;
+  border: 3px solid;
+  border-color: var(--bevel-out);
+  box-shadow: 1px 1px 0 #000;
+}
+
+/* Beveled gray buttons that press in */
+:root[data-theme="geocities"] .btn {
+  font: 13px var(--system);
+  color: #000;
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: var(--bevel-out);
+  border-radius: 0;
+  box-shadow: none;
+  transition: none;
+}
+:root[data-theme="geocities"] .btn:hover:not(:disabled) { transform: none; box-shadow: none; text-decoration: underline !important; }
+:root[data-theme="geocities"] .btn:active:not(:disabled) { transform: none; border-color: var(--bevel-in); padding-top: 8px; padding-bottom: 6px; }
+:root[data-theme="geocities"] .btn-small:active:not(:disabled) { padding-top: 5px; padding-bottom: 3px; }
+:root[data-theme="geocities"] .btn-primary { background: #000080; color: #fff; border-color: #6a6aff #000040 #000040 #6a6aff; }
+:root[data-theme="geocities"] .btn-yellow { background: #ffff00; border-color: #ffffa0 #808000 #808000 #ffffa0; }
+:root[data-theme="geocities"] .btn-ghost { background: transparent; border-color: transparent; color: inherit; }
+:root[data-theme="geocities"] .btn:disabled { color: #808080; text-shadow: 1px 1px 0 #fff; opacity: 1; }
+
+:root[data-theme="geocities"] .pill { border-radius: 0; border-width: 1px; font-family: var(--mono); }
+
+/* Form fields are sunken white boxes */
+:root[data-theme="geocities"] :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  border-radius: 0 !important;
+  border: 2px solid !important;
+  border-color: var(--bevel-in) !important;
+  background: #fff;
+  font-family: var(--sans);
+}
+
+:root[data-theme="geocities"] :not(pre) > code { background: #ffffcc; border: 1px dashed #808080; border-radius: 0; color: #a00000; }
+:root[data-theme="geocities"] .lesson-content pre { background: #000; color: #00ff00; border-radius: 0; border: 3px solid; border-color: var(--bevel-in); }
+:root[data-theme="geocities"] .lesson-content blockquote { border-radius: 0; box-shadow: none; border: 2px dashed #000; }
+:root[data-theme="geocities"] .lesson-content table { border: 3px ridge #c0c0c0; }
+:root[data-theme="geocities"] .lesson-content :is(th, td) { border: 1px solid #808080; }
+:root[data-theme="geocities"] .lesson-content th { background: #000080; color: #fff; }
+:root[data-theme="geocities"] .lesson-figure img { border-radius: 0; box-shadow: none; }
+:root[data-theme="geocities"] hr {
+  border: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #f00, #f80, #ff0, #0f0, #0ff, #00f, #f0f);
+}
+
+/* The top bar is a Windows 95 title bar */
+:root[data-theme="geocities"] .topbar {
+  height: 44px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  font-family: var(--system);
+}
+:root[data-theme="geocities"] .topbar-brand { font: 700 16px var(--system); text-decoration: none; }
+:root[data-theme="geocities"] .topbar-logo { border-radius: 0; transform: none; width: 26px; height: 26px; font-size: 10px; border: 2px solid; border-color: var(--bevel-out); }
+:root[data-theme="geocities"] .topbar-avatar { border-radius: 0; background: #ff00ff; font-family: var(--system); }
+:root[data-theme="geocities"] .topbar-crumbs a { color: #fff; text-decoration: underline; }
+:root[data-theme="geocities"] .topbar-user, :root[data-theme="geocities"] .topbar-user .btn { color: #fff; font-family: var(--system); }
+:root[data-theme="geocities"] .topbar .pill { background: #ffff00; color: #000; border-color: #000; }
+
+/* Progress bars: chunky blue blocks */
+:root[data-theme="geocities"] .progress-bar { border-radius: 0; border: 2px solid; border-color: var(--bevel-in); background: #fff; height: 16px; }
+:root[data-theme="geocities"] .progress-bar > span { background: repeating-linear-gradient(90deg, #000080 0 10px, transparent 10px 12px); }
+
+/* Lessons and the quiz: panel heads look like window title bars */
+:root[data-theme="geocities"] .lesson-panel-head { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; }
+:root[data-theme="geocities"] .lesson-panel-head h1 { color: #fff; }
+:root[data-theme="geocities"] .lesson-panel { background: var(--surface-2); }
+:root[data-theme="geocities"] .lesson-challenge, :root[data-theme="geocities"] .quiz-question, :root[data-theme="geocities"] .lesson-result {
+  border-radius: 0;
+  box-shadow: none;
+  border: 3px solid;
+  border-color: var(--bevel-out);
+}
+:root[data-theme="geocities"] .modal { border-radius: 0; border: 3px solid; border-color: var(--bevel-out); box-shadow: 4px 4px 0 #000; }
+
+/* Little round things become square, like the rest of 1998 */
+:root[data-theme="geocities"] :is(.module-head-icon, .module-card-icon, .study-guide-icon, .sandbox-card-icon, .study-guide-card-icon, .quiz-row-icon, .lesson-row-num, .progress-cell, .quiz-question-num, .quiz-choice-letter) {
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---- 90s extras (components/NinetiesExtras) ---- */
+
+.geo-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #000;
+  border-bottom: 2px solid #ff00ff;
+  color: #ffff00;
+  font: 700 15px var(--comic);
+  padding: 4px 0;
+}
+.geo-marquee span { display: inline-block; padding-left: 100%; animation: geo-scroll 22s linear infinite; }
+@keyframes geo-scroll { to { transform: translateX(-100%); } }
+
+.geo-footer { margin: 0 auto; max-width: 1140px; padding: 8px 20px 40px; text-align: center; color: #fff; font-family: var(--sans); }
+.geo-construction {
+  display: inline-block;
+  margin: 18px 0 14px;
+  padding: 6px 18px;
+  font: 700 16px var(--comic);
+  color: #000;
+  background: repeating-linear-gradient(-45deg, #ffcc00 0 14px, #000 14px 28px);
+  border: 3px solid #000;
+}
+.geo-construction b { background: #ffcc00; padding: 2px 8px; }
+.geo-counter { margin: 6px 0 14px; font-size: 14px; }
+.geo-counter-digits { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: middle; }
+.geo-counter-digits i { font: 700 18px var(--mono); font-style: normal; color: #00ff00; background: #000; border: 1px solid #555; padding: 0 3px; }
+.geo-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.geo-badge {
+  width: 88px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  font: 700 9px/1.05 var(--system);
+  text-align: center;
+  border: 2px solid;
+  border-color: var(--bevel-out);
+  color: #fff;
+  overflow: hidden;
+}
+.geo-blink { animation: geo-blink 1s steps(1) infinite; color: #ff0000; font-weight: 700; }
+@keyframes geo-blink { 50% { visibility: hidden; } }
+.geo-email { display: inline-block; margin-top: 14px; color: #00ffff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .geo-marquee span { animation: none; padding-left: 16px; }
+  .geo-blink { animation: none; }
+}
+
+/* Title bar text stays white, not link blue */
+:root[data-theme="geocities"] .topbar-brand, :root[data-theme="geocities"] .topbar-brand:visited { color: #fff; }
+:root[data-theme="geocities"] .topbar-theme { color: #000; font: 12px var(--system); padding: 1px 4px; }
+
+/* Card and row titles in Comic Sans too */
+:root[data-theme="geocities"] :is(.module-card-title, .lesson-row-title, .unit-card h2, .quiz-row-title, .sandbox-card h2, .study-guide-card h2) { font-family: var(--comic); }
+/* Cards whose color comes from a module are see-through on the unit page; give them a window color. */
+:root[data-theme="geocities"] .study-guide-card { background: var(--mc-soft, var(--surface)); }
+
+/* ---- The code editor's surroundings (the editor's own colors are in CodeEditor.jsx) ---- */
+:root[data-theme="geocities"] .code-editor { background: #fff; }
+:root[data-theme="geocities"] .file-tabs { background: #c0c0c0; border-bottom: 2px solid #808080; padding: 6px 8px 0; }
+:root[data-theme="geocities"] .file-tab { color: #000; font-family: var(--system); border-radius: 0; border: 2px solid; border-color: #fff #404040 transparent #fff; background: #c0c0c0; margin-bottom: -2px; }
+:root[data-theme="geocities"] .file-tab.active { background: #fff; color: #000; border-color: #fff #404040 #fff #fff; }
+:root[data-theme="geocities"] .file-ext { border-radius: 0; }
+:root[data-theme="geocities"] .file-tabs-status { color: #008000; font-family: var(--system); }
+:root[data-theme="geocities"] .file-tabs-actions .btn { color: #000; }
+:root[data-theme="geocities"] .splitter { background: #c0c0c0; border: 1px solid; border-color: #fff #808080 #808080 #fff; }
+:root[data-theme="geocities"] .splitter::after { background: #808080; }
+
+/* ---- The sandbox IDE, Windows 95 style ---- */
+:root[data-theme="geocities"] .ide {
+  --ide-bg: #c0c0c0;
+  --ide-panel: #ffffff;
+  --ide-line: #808080;
+  --ide-text: #000000;
+  --ide-dim: #404040;
+  --ide-hover: #e0e0ff;
+  --ide-active: #000080;
+  font-family: var(--system);
+}
+:root[data-theme="geocities"] .ide-titlebar { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; border-bottom: 2px solid #404040; }
+:root[data-theme="geocities"] .ide-back, :root[data-theme="geocities"] .ide-back:visited { color: #fff; text-decoration: none; font-weight: 700; }
+:root[data-theme="geocities"] .ide-title { color: #fff; font-family: var(--system); }
+:root[data-theme="geocities"] .ide-logo { border-radius: 0; border: 2px solid; border-color: var(--bevel-out); }
+:root[data-theme="geocities"] .ide-explorer { border: 2px solid; border-color: var(--bevel-in); }
+:root[data-theme="geocities"] .ide-explorer-head { background: #c0c0c0; color: #000; }
+:root[data-theme="geocities"] .ide-folder, :root[data-theme="geocities"] .ide-subfolder { color: #000; }
+:root[data-theme="geocities"] .ide-file.active .ide-file-name { color: #fff; }
+:root[data-theme="geocities"] .ide-file-name { color: #000; font-family: var(--system); }
+:root[data-theme="geocities"] .ide-file-icon { color: #000080; }
+:root[data-theme="geocities"] .ide-file-icon.icon-css { color: #008080; }
+:root[data-theme="geocities"] .ide-file.active .ide-file-icon { color: #ffff00; }
+:root[data-theme="geocities"] .ide-icon-btn { color: #000; }
+:root[data-theme="geocities"] .ide-file.active .ide-icon-btn { color: #fff; }
+:root[data-theme="geocities"] .ide-image-peek code { color: #008000; }
+:root[data-theme="geocities"] .ide-name-input input { background: #fff; color: #000; border-color: #000080 !important; }
+:root[data-theme="geocities"] .ide-explorer-tip { color: #404040; }
+:root[data-theme="geocities"] .ide .preview-bar { background: #c0c0c0; border-color: #808080; }
+:root[data-theme="geocities"] .ide .preview-address { background: #fff; color: #000; border: 2px solid; border-color: var(--bevel-in); border-radius: 0; }
+:root[data-theme="geocities"] .ide .preview-bar .btn { color: #000; background: #c0c0c0; border: 3px solid; border-color: var(--bevel-out); }
+:root[data-theme="geocities"] .ide .file-tabs { background: #c0c0c0; }
+:root[data-theme="geocities"] .ide .file-tab { border-radius: 0; border: 2px solid; border-color: #fff #404040 transparent #fff; padding: 6px 12px; }
+:root[data-theme="geocities"] .ide .file-tab.active { background: #fff; border-color: #fff #404040 #fff #fff; padding-top: 6px; }
+:root[data-theme="geocities"] .ide-statusbar { background: #c0c0c0; color: #000; border-top: 2px solid #fff; gap: 4px; padding: 2px 4px; }
+:root[data-theme="geocities"] .ide-statusbar > span:not(.ide-statusbar-spacer) { border: 1px solid; border-color: #808080 #fff #fff #808080; padding: 0 8px; }
+:root[data-theme="geocities"] .ide-main .splitter:hover { background: #000080; }
+
+/* ---- Pictures: web-safe colors in a beveled window, like a 1998 GIF ---- */
+:root[data-theme="geocities"] :is(.lesson-figure img, .ide-image-peek img, .login-logo, .loading-logo) { filter: url(#geo-websafe); }
+:root[data-theme="geocities"] .lesson-figure {
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: var(--bevel-out);
+  padding: 0 4px 6px;
+}
+:root[data-theme="geocities"] .lesson-figure::before {
+  content: "🖼 IMAGE.GIF";
+  display: block;
+  margin: 0 -4px 4px;
+  padding: 2px 6px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font: 700 12px var(--system);
+}
+:root[data-theme="geocities"] .lesson-figure img { border: 2px solid; border-color: var(--bevel-in); border-radius: 0; }
+:root[data-theme="geocities"] .lesson-figure figcaption { font: italic 14px var(--sans); color: #000; }
+:root[data-theme="geocities"] .ide-image-peek img { border-radius: 0; border: 2px solid; border-color: var(--bevel-in); }
+
+/* ---- Animations, 90s versions ---- */
+
+/* Nothing slides or tilts on hover in 1998 */
+:root[data-theme="geocities"] :is(.card, .module-card, .unit-card, .lesson-row):hover { transform: none; }
+
+/* A feedback box blinks through loud colors when it changes */
+:root[data-theme="geocities"] .challenge-box { border-radius: 0; animation: geo-flash 0.9s steps(1); }
+@keyframes geo-flash {
+  0% { background: #ffff00; }
+  33% { background: #ff00ff; }
+  66% { background: #00ffff; }
+}
+
+/* Loading: a Windows hourglass that flips over */
+:root[data-theme="geocities"] .loading-screen { color: #ffff00; font-family: var(--comic); }
+:root[data-theme="geocities"] .loading-logo {
+  border-radius: 0;
+  box-shadow: none;
+  border: 3px solid;
+  border-color: var(--bevel-out);
+  background: #c0c0c0;
+  font-size: 0;
+  animation: geo-hourglass 1.2s steps(2) infinite;
+}
+:root[data-theme="geocities"] .loading-logo::after { content: "⌛"; font-size: 28px; }
+@keyframes geo-hourglass { to { transform: rotate(360deg); } }
+
+/* Finishing something gets a scrolling rainbow */
+:root[data-theme="geocities"] .lesson-result.win {
+  border-radius: 0;
+  color: #fff;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  font-family: var(--comic);
+  background: linear-gradient(90deg, #f00, #f80, #ff0, #0c0, #0cf, #00f, #c0f, #f00);
+  background-size: 200% 100%;
+  animation: geo-rainbow 3s linear infinite;
+}
+@keyframes geo-rainbow { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="geocities"] :is(.challenge-box, .loading-logo, .lesson-result.win) { animation: none; }
+}
+/* An open picture in the Explorer: a light highlight, so its path stays readable */
+:root[data-theme="geocities"] .ide-image.active { background: #e0e0ff; }
+:root[data-theme="geocities"] .ide-image.active .ide-file-name, :root[data-theme="geocities"] .ide-image.active .ide-file-icon { color: #000; }
+:root[data-theme="geocities"] .ide-image-peek code { color: #000080; }
