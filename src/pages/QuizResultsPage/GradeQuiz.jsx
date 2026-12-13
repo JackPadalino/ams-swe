@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildPage } from "../../lib/buildPage";
-import { resetAttempt, saveGrades, setReturned } from "../../lib/quizStore";
+import { gradedCount, resetAttempt, saveGrades, setReturned, totalOf } from "../../lib/quizStore";
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";
 import CodeEditor from "../../components/CodeEditor/CodeEditor";
@@ -13,8 +13,6 @@ function when(timestamp) {
   return date ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : null;
 }
 
-export const totalOf = (grades) => Object.values(grades ?? {}).reduce((sum, g) => sum + (Number(g?.points) || 0), 0);
-export const gradedCount = (grades) => Object.values(grades ?? {}).filter((g) => g?.points !== undefined && g?.points !== null && g?.points !== "").length;
 
 // What the student answered for one question.
 function StudentAnswer({ quiz, question, attempt }) {

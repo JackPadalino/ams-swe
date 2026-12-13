@@ -156,3 +156,26 @@ export function useClassQuiz(quizId) {
 
   return { students: students ?? [], attempts, reviews, loading: students === null };
 }
+
+// For the teacher dashboard: every student's quizzes in a unit, and the
+// grades on each one, kept up to date.
+// Returns { attempts: { uid: { quizId: attempt } }, reviews: { uid: { quizId: review } } }.
+export function useClassQuizProgress(students, quizzes) {
+  const [attempts, setAttempts] = useState({});
+  const [reviews, setReviews] = useState({});
+  const uids = students.map((s) => s.uid).join();
+  const quizIds = (quizzes ?? []).map((q) => q.id).join();
+
+  useEffect(() => {
+    if (!uids || !quizIds) return;
+    const stops = uids.split(",").flatMap((uid) =>
+      quizIds.split(",").flatMap((quizId) => [
+        watchAttempt(uid, quizId, (a) => setAttempts((prev) => ({ ...prev, [uid]: { ...prev[uid], [quizId]: a } })), () => {}),
+        watchReview(uid, quizId, (r) => setReviews((prev) => ({ ...prev, [uid]: { ...prev[uid], [quizId]: r } })), () => {}),
+      ]),
+    );
+    return () => stops.forEach((stop) => stop());
+  }, [uids, quizIds]);
+
+  return { attempts, reviews };
+}

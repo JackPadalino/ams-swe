@@ -2,7 +2,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
 import { buildQuiz, useClassQuiz, useQuiz } from "../../hooks/useQuizzes";
 import { quizEditPath, quizPath } from "../../lib/lessonStatus";
-import { setQuizOpen } from "../../lib/quizStore";
+import { gradedCount, setQuizOpen, totalOf } from "../../lib/quizStore";
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";
 import EmptyState from "../../components/EmptyState/EmptyState";
@@ -10,7 +10,7 @@ import LoadingScreen from "../../components/LoadingScreen/LoadingScreen";
 import Pill from "../../components/Pill/Pill";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
-import GradeQuiz, { gradedCount, totalOf } from "./GradeQuiz";
+import GradeQuiz from "./GradeQuiz";
 import "../../pages/QuizPage/QuizQuestions.css";
 import "./QuizResultsPage.css";
 

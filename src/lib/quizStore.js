@@ -112,3 +112,7 @@ export async function resetAttempt(uid, quizId) {
   await deleteDoc(reviewDoc(uid, quizId));
   await deleteDoc(attemptDoc(uid, quizId));
 }
+
+// A student's total points so far, and how many questions have points.
+export const totalOf = (grades) => Object.values(grades ?? {}).reduce((sum, g) => sum + (Number(g?.points) || 0), 0);
+export const gradedCount = (grades) => Object.values(grades ?? {}).filter((g) => g?.points !== undefined && g?.points !== null && g?.points !== "").length;

@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
 import { HELP_PROMPT_AFTER_ATTEMPTS } from "../../context/ProgressContext";
 import { useClassProgress } from "../../hooks/useClassProgress";
+import { useClassQuizProgress, useUnitQuizzes } from "../../hooks/useQuizzes";
 import QuizList from "../../components/QuizList/QuizList";
 import { hardestChecks, shareDone, stuckList } from "../../lib/classStats";
 import Button from "../../components/Button/Button";
@@ -11,7 +13,7 @@ import LoadingScreen from "../../components/LoadingScreen/LoadingScreen";
 import StatTile from "../../components/StatTile/StatTile";
 import TopBar from "../../components/TopBar/TopBar";
 import HardestChecks from "./HardestChecks";
-import ProgressGrid from "./ProgressGrid";
+import ProgressGrid, { QUIZZES_TAB } from "./ProgressGrid";
 import StuckList from "./StuckList";
 import "./TeacherDashboardPage.css";
 
@@ -20,12 +22,18 @@ export default function TeacherDashboardPage() {
   const { students, work, loading, error } = useClassProgress();
   const [unitId, setUnitId] = useState(units[0]?.id);
   const unit = units.find((u) => u.id === unitId) ?? units[0];
-  const [moduleId, setModuleId] = useState(null);
+  // The open tab of "Who's where" is in the address (?tab=…), so coming
+  // back from a student's work lands on the same tab.
+  const [params, setParams] = useSearchParams();
+  const moduleId = params.get("tab");
+  const setModuleId = (id) => setParams(id ? { tab: id } : {}, { replace: true });
+  const quizzes = useUnitQuizzes(unit?.id);
+  const { attempts: quizAttempts, reviews: quizReviews } = useClassQuizProgress(students, quizzes);
 
   if (loading && !error) return <LoadingScreen message="Loading your class…" />;
 
   const lessons = unit?.lessons ?? [];
-  const module = unit?.modules.find((m) => m.id === moduleId) ?? unit?.modules[0];
+  const module = moduleId === QUIZZES_TAB ? QUIZZES_TAB : unit?.modules.find((m) => m.id === moduleId) ?? unit?.modules[0];
   const stuck = stuckList(students, work, lessons);
   const hardest = hardestChecks(students, work, lessons);
   const average = students.length ? students.reduce((sum, s) => sum + shareDone(work[s.uid], lessons), 0) / students.length : 0;
@@ -65,7 +73,14 @@ export default function TeacherDashboardPage() {
           </Card>
         ) : (
           <div className="teacher-dashboard-layout">
-            <ProgressGrid unit={unit} module={module} onModule={setModuleId} students={students} work={work} />
+            <ProgressGrid
+              unit={unit}
+              module={module}
+              onModule={setModuleId}
+              students={students}
+              work={work}
+              quizProgress={{ quizzes: quizzes ?? [], attempts: quizAttempts, reviews: quizReviews }}
+            />
 
             <div className="teacher-dashboard-side">
               <Card className="teacher-panel">

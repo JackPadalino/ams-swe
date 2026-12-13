@@ -62,3 +62,13 @@ a.progress-cell:hover { transform: translate(-1px, -1px); box-shadow: var(--shad
 .hardest-count { font-size: 12px; margin-top: 3px; }
 .hardest-note { font-size: 12.5px; margin: 8px 0 0; }
 .teacher-dashboard .quiz-list { margin: 0 0 24px; }
+
+/* Quizzes tab of "Who's where" */
+.progress-cell.quiz-returned { background: var(--good); color: #fff; }
+.progress-cell.quiz-graded { background: var(--good-soft); border-style: dashed; }
+.progress-cell.quiz-submitted { background: var(--yellow); }
+.progress-cell.quiz-doing { background: var(--accent-soft); }
+.progress-cell.quiz-todo { border-style: dashed; border-color: var(--text-faint); }
+.progress-grid-legend .progress-cell.quiz-doing { background: var(--accent-soft); color: var(--ink); }
+.quiz-grid-open { color: var(--good); }
+.progress-grid-empty { padding: 24px 16px; margin: 0; text-align: center; }
