@@ -1,3 +1,5 @@
+/* TopBar.css: styles for the top bar: logo, breadcrumbs, user, Theme menu. */
+
 .topbar {
   height: 60px;
   background: var(--ink);

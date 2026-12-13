@@ -1,3 +1,16 @@
+// CodeEditor.jsx: the code editor (CodeMirror 6) used in lessons, quizzes, the sandbox and teacher views.
+//
+// No autocomplete and no auto-closing tags, so students type every tag
+// themselves. Pasting from outside the app can be blocked.
+//
+// Exports:
+//   CodeEditor (default)  see the comment above it for props
+// Variables:
+//   highlightStyle, editorTheme                   the Modern look (dark)
+//   ninetiesHighlightStyle, ninetiesTheme         the Retro look (a late-90s HTML editor)
+//   looks                                         { themeId: those extensions }
+//   setErrorLine, errorLineField                  highlight the line with an HTML mistake
+
 import { useEffect, useRef } from "react";
 import { Compartment, EditorState, Prec, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers } from "@codemirror/view";
@@ -16,6 +29,7 @@ import "./CodeEditor.css";
 // Blocks pasting or dropping text from outside the app. Text copied inside
 // the app (lessons, hints, the student's own code) is still allowed.
 function outsidePasteBlocker(onBlocked) {
+  // Lets the editor handle text copied inside the app; blocks anything else.
   const guard = (text, event) => {
     if (isFromApp(text)) return false; // let the editor handle it normally
     event.preventDefault();

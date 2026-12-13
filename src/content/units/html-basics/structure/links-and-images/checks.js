@@ -1,6 +1,14 @@
+// checks.js for "Links and images" (Structure & Text).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { inYourTurn, tagCounts, textOf } from "@/lib/checkHelpers";
 
 // Only the YOUR TURN part counts, so the example link and picture can't pass these.
+
+// Link text that doesn't say where the link goes.
 const VAGUE = ["click here", "here", "link", "this", "click"];
 
 export default [

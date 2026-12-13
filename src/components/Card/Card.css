@@ -1,3 +1,5 @@
+/* Card.css: styles for Card: an outlined box with a hard shadow. */
+
 .card {
   background: var(--surface);
   border: 2px solid var(--ink);

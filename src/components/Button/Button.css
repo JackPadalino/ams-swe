@@ -1,3 +1,6 @@
+/* Button.css: styles for Button: the chunky outlined button and its variants
+   (primary, yellow, ghost) and small size. */
+
 .btn {
   display: inline-flex;
   align-items: center;

@@ -1,3 +1,9 @@
+// buildPage.js: turns a student's files into the HTML the preview shows.
+//
+// Exports:
+//   buildPage(files, extraHtml, entry, assets)  one HTML document ready for an iframe
+//   pageToShow(files, activeFile)               which HTML file the preview should show
+
 // Turns the student's files into one HTML document for the preview.
 //   - Pictures and CSS files from the student's own folder (an upload) are
 //     put right into the page, so src="images/me.png" shows their picture.
@@ -9,6 +15,7 @@
 //     images folder), so src="images/tree.svg" finds them.
 export function buildPage(files, extraHtml = "", entry = "index.html", assets = {}) {
   let html = files[entry] ?? "";
+  // The student's file at a path ("./" at the start is ignored).
   const fileAt = (path) => files[path.replace(/^\.\//, "")];
 
   // <link rel="stylesheet" href="style.css"> -> <style>…</style>

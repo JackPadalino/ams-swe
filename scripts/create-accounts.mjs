@@ -26,7 +26,9 @@ import { getAuth } from "firebase-admin/auth";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 
 const args = process.argv.slice(2);
+// Whether a command-line flag (like --dry-run) was given.
 const flag = (name) => args.includes(name);
+// The value after a command-line option (like --project <id>).
 const option = (name) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;

@@ -1,3 +1,11 @@
+// StudentWorkPage.jsx: (teacher) one student's work (/teacher/students/:uid?lesson=…).
+//
+// A list of the unit's lessons on the left; the chosen lesson's work, with
+// comments and Reset lesson, on the right.
+//
+// Exports:
+//   StudentWorkPage (default)
+
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useCourse } from "../../context/CourseContext";
@@ -35,6 +43,7 @@ export default function StudentWorkPage() {
 
   const unit = units.find((u) => u.id === lesson.unitId);
 
+  // Deletes the student's work on this lesson after asking, so they start over.
   async function reset() {
     const ok = window.confirm(
       `Reset "${lesson.title}" for ${student.displayName}? Their code, answers and checks for this lesson are deleted and they start over from the starter file. This can't be undone.`,

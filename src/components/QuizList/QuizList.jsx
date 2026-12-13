@@ -1,3 +1,15 @@
+// QuizList.jsx: a unit's quizzes, on the unit page and the teacher dashboard.
+//
+// Students see each quiz's status and a button to take or review it. The
+// teacher can make (+ New quiz), open, close, edit, preview and grade them.
+//
+// Exports:
+//   QuizList (default)  props: unit
+// Helpers in this file:
+//   studentStatus  a student's status pill and button label for one quiz
+//   QuizRow        one quiz in the list
+//   NewQuizButton  the teacher's + New quiz menu
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -18,6 +30,7 @@ function studentStatus(open, attempt) {
   return { pill: <Pill tone="accent">Open now</Pill>, action: "Start the quiz" };
 }
 
+// One quiz: its title, status, and the buttons for a student or the teacher.
 function QuizRow({ unit, quiz }) {
   const { user, isTeacher } = useAuth();
   const open = quiz.open === true;
@@ -60,6 +73,7 @@ function NewQuizButton({ unit, quizzes }) {
   const [choosing, setChoosing] = useState(false);
   const [making, setMaking] = useState(false);
 
+  // Makes a new quiz (blank, or from a template) and opens it in the editor.
   async function make(template) {
     setMaking(true);
     try {

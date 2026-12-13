@@ -1,3 +1,11 @@
+// AuthContext.jsx: who is signed in, and signing in and out.
+//
+// Exports:
+//   AuthProvider  wraps the app (main.jsx); listens to Firebase Auth and loads the user's profile
+//   useAuth()     { user, profile, loading, isTeacher, login(username, password), logout() }
+// Variables:
+//   EMAIL_DOMAIN  students sign in with just their username; this is added to make the email
+
 import { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
@@ -43,6 +51,8 @@ export function AuthProvider({ children }) {
     );
   }, [user]);
 
+  // Signs in with a username (or full email) and password. Returns a promise that
+  // rejects with a Firebase error if they don't match.
   const login = (username, password) => {
     const trimmed = username.trim().toLowerCase();
     const email = trimmed.includes("@") ? trimmed : `${trimmed}@${EMAIL_DOMAIN}`;
@@ -67,6 +77,7 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+// The signed-in user. Use inside <AuthProvider>.
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth must be used inside <AuthProvider>");

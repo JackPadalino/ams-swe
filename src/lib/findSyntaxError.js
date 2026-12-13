@@ -1,9 +1,14 @@
-// Finds the first HTML mistake in a student's file. Browsers quietly guess
-// their way past broken HTML, so without this a page can look fine (and pass
-// checks) while the code is wrong.
+// findSyntaxError.js: finds the first HTML mistake in a student's file.
 //
-// Returns null if the HTML is fine, or { line, message } for the first problem.
-// It's strict on purpose: every non-empty element must be closed, in order.
+// Browsers quietly guess their way past broken HTML, so without this a page can
+// look fine (and pass checks) while the code is wrong. It's strict on purpose:
+// every non-empty element must be closed, in order.
+//
+// Exports:
+//   findSyntaxError(html)  null if the HTML is fine, or { line, message } for the first problem
+// Variables:
+//   VOID    elements that never have a closing tag (<hr>, <img>, …)
+//   KNOWN   real HTML tags; anything else is probably a typo
 
 // Elements that never have a closing tag.
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
@@ -22,7 +27,10 @@ const KNOWN = new Set([
   "center", "font", "marquee",
 ]);
 
+// Walks through every tag in order, keeping a stack of open elements, and
+// reports the first one that's misspelled, unclosed or closed out of order.
 export function findSyntaxError(html) {
+  // The line number of a position in the file.
   const lineAt = (index) => html.slice(0, index).split("\n").length;
   const open = []; // [{ name, line }]
   let i = 0;

@@ -1,3 +1,5 @@
+/* UnitPage.css: styles for a unit page: its header, progress and module cards. */
+
 .unit-hero { display: flex; gap: 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; }
 .unit-hero h1 { font-size: 44px; margin: 4px 0 6px; }
 .unit-hero p { margin: 0; max-width: 560px; }

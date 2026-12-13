@@ -1,3 +1,11 @@
+// QuizResultsPage.jsx: (teacher) grading a quiz (/teacher/quizzes/:unit/:quizId).
+//
+// A list of students with their status and score; pick one to grade with
+// GradeQuiz. Also opens and closes the quiz. ?student=<uid> picks who's open.
+//
+// Exports:
+//   QuizResultsPage (default)
+
 import { useParams, useSearchParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
 import { buildQuiz, useClassQuiz, useQuiz } from "../../hooks/useQuizzes";
@@ -14,6 +22,7 @@ import GradeQuiz from "./GradeQuiz";
 import "../../pages/QuizPage/QuizQuestions.css";
 import "./QuizResultsPage.css";
 
+// A student's status as a pill: Returned, Submitted, Working or Not started.
 function statusPill(attempt) {
   if (attempt?.returned) return <Pill tone="yellow">Returned</Pill>;
   if (attempt?.submitted) return <Pill tone="good">Submitted</Pill>;

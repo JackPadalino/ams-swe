@@ -1,3 +1,5 @@
+/* StudentHomePage.css: styles for the course home page and its unit cards. */
+
 .student-home-header { margin-bottom: 28px; }
 .student-home-header h1 { font-size: 44px; margin-top: 4px; }
 @media (max-width: 700px) { .student-home-header h1 { font-size: 34px; } }

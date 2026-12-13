@@ -1,3 +1,10 @@
+// LessonWork.jsx: (teacher) one student's work on one lesson: checks, answers, code, preview, comments.
+//
+// Exports:
+//   LessonWork (default)  see the comment above it for props
+// Variables:
+//   STATUS  the status pill for each state
+
 import { useMemo } from "react";
 import { HELP_PROMPT_AFTER_ATTEMPTS } from "../../context/ProgressContext";
 import { buildPage } from "../../lib/buildPage";
@@ -10,6 +17,7 @@ import CommentList from "../../components/CommentList/CommentList";
 import Pill from "../../components/Pill/Pill";
 import Preview from "../../components/Preview/Preview";
 
+// The status pill shown for each state of a lesson.
 const STATUS = {
   uploaded: <Pill tone="good">✓ Uploaded</Pill>,
   done: <Pill tone="good">✓ Finished</Pill>,
@@ -18,6 +26,7 @@ const STATUS = {
   todo: <Pill>Not started</Pill>,
 };
 
+// A timestamp as "Dec 4, 3:12 PM" (null if not set).
 function when(timestamp) {
   const date = timestamp?.toDate?.() ?? (timestamp instanceof Date ? timestamp : null);
   return date ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : null;

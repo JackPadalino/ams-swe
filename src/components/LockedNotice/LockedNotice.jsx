@@ -1,3 +1,8 @@
+// LockedNotice.jsx: shown instead of a locked module or lesson.
+//
+// Exports:
+//   LockedNotice (default)  props: title, remaining (lessons to finish first), message
+
 import { Link } from "react-router-dom";
 import { pathTo } from "../../lib/lessonStatus";
 import Card from "../Card/Card";

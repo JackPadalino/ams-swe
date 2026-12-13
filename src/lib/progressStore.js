@@ -1,3 +1,10 @@
+// progressStore.js: reads and writes students' lesson work and the teacher's comments in Firestore.
+//
+// Exports: loadLessons, watchLessons, saveLesson, deleteLesson,
+// watchComments, addComment, updateComment, deleteComment.
+// Variables:
+//   renames   old lesson ids -> current ones, so work saved before a rename still shows
+
 // Where student work lives in Firestore (see firestore.rules):
 //
 //   students/{uid}/lessons/{docId}            one student's work on one lesson
@@ -27,11 +34,17 @@ import { courseRenames, loadCourse } from "./loadCourse";
 // scripts/migrate-renamed-lessons.mjs moves it (and its comments) for good.
 const renames = courseRenames(loadCourse());
 
+// A lesson id as a Firestore document id (slashes become "~").
 const docIdFor = (lessonId) => lessonId.replaceAll("/", "~");
+// A student's lessons collection.
 const lessonsOf = (uid) => collection(db, "students", uid, "lessons");
+// One student's work on one lesson.
 const lessonDoc = (uid, lessonId) => doc(db, "students", uid, "lessons", docIdFor(lessonId));
+// The teacher's comments on that work.
 const commentsOf = (uid, lessonId) => collection(lessonDoc(uid, lessonId), "comments");
 
+// Turns a snapshot of lesson docs into { lessonId: data }, moving work
+// saved under an old (renamed) id to the current one.
 function byLessonId(snapshot) {
   const lessons = {};
   // Docs already under a current id go last, so they win over leftovers under an old id.
@@ -66,6 +79,7 @@ export function deleteLesson(uid, lessonId) {
   return deleteDoc(lessonDoc(uid, lessonId));
 }
 
+// The teacher's comments on one lesson, oldest first, kept up to date.
 export function watchComments(uid, lessonId, onChange, onError) {
   return onSnapshot(
     query(commentsOf(uid, lessonId), orderBy("createdAt")),
@@ -74,6 +88,7 @@ export function watchComments(uid, lessonId, onChange, onError) {
   );
 }
 
+// Adds a comment from the teacher.
 export function addComment(uid, lessonId, { authorId, authorName, text }) {
   return addDoc(commentsOf(uid, lessonId), { authorId, authorName, text, createdAt: serverTimestamp() });
 }
@@ -83,6 +98,7 @@ export function updateComment(uid, lessonId, commentId, text) {
   return updateDoc(doc(commentsOf(uid, lessonId), commentId), { text, editedAt: serverTimestamp() });
 }
 
+// Deletes one of the teacher's comments.
 export function deleteComment(uid, lessonId, commentId) {
   return deleteDoc(doc(commentsOf(uid, lessonId), commentId));
 }

@@ -1,7 +1,17 @@
-// Turns students' saved lesson work into what the teacher dashboard shows.
+// classStats.js: turns students' saved lesson work into what the teacher dashboard shows.
 // `work` is { [uid]: { [lessonId]: data } } from useClassProgress.
+//
+// Exports:
+//   checkOf(data, index)             one check's progress, with defaults filled in
+//   stuckChecks(data, lesson)        checks a student is stuck on
+//   cellFor(data, lesson)            one square in the progress grid
+//   stuckList(students, work, lessons)      every stuck check in the class
+//   hardestChecks(students, work, lessons)  checks the class keeps failing
+//   shareDone(data, lessons)         share of lessons a student has passed
+
 import { EMPTY_CHECK, HELP_PROMPT_AFTER_ATTEMPTS } from "../context/ProgressContext";
 
+// One check's progress for a student ({ fails, passed, last, first }), with defaults when they haven't reached it.
 export const checkOf = (data, index) => ({ ...EMPTY_CHECK, ...data?.checks?.[index] });
 
 // Checks a student is stuck on: wrong HELP_PROMPT_AFTER_ATTEMPTS+ times and not passed yet.

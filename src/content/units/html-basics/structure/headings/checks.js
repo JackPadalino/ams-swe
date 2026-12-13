@@ -1,3 +1,9 @@
+// checks.js for "Headings and sections" (Structure & Text).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { inYourTurn, textOf, wordCount } from "@/lib/checkHelpers";
 
 // Only the YOUR TURN part counts (except the one-<h1> rule, which is for the whole page).

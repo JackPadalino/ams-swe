@@ -4,6 +4,8 @@
 //   node scripts/seed-emulators.mjs
 //
 // Sign in as "teacher" or "asmith2029" with password test123.
+
+// The emulators' fake project, their addresses, and the test password.
 const PROJECT = "demo-ams-swe";
 const AUTH = "http://127.0.0.1:9199/identitytoolkit.googleapis.com/v1";
 const FIRESTORE = `http://127.0.0.1:8180/v1/projects/${PROJECT}/databases/(default)/documents`;
@@ -14,6 +16,7 @@ const accounts = [
   { username: "asmith2029", displayName: "Ava Smith", role: "student" },
 ];
 
+// POSTs JSON to an emulator and returns the reply.
 async function post(url, body) {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   return { ok: res.ok, data: await res.json() };

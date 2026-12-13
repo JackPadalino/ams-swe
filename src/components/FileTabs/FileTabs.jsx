@@ -1,3 +1,8 @@
+// FileTabs.jsx: the tabs above the code editor, one per file, plus a status and buttons.
+//
+// Exports:
+//   FileTabs (default)  props: files, active, onSelect(name), status, children (buttons)
+
 import "./FileTabs.css";
 
 // Tabs across the top of the editor, one per file. `status` and any

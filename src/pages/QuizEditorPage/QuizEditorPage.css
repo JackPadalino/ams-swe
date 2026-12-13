@@ -1,3 +1,6 @@
+/* QuizEditorPage.css: styles for the quiz editor: details, question cards,
+   choices, starter code and the sticky Save bar. */
+
 .quiz-editor { max-width: 900px; padding-bottom: 100px; }
 .quiz-editor-head { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
 .quiz-editor-head h1 { font-size: 32px; margin: 2px 0 4px; }

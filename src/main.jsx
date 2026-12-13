@@ -1,3 +1,9 @@
+// main.jsx: the app's starting point.
+//
+// Loads the global styles (theme.css and the Retro theme), starts tracking
+// copies for the paste rule, and renders <App> inside the router and the
+// providers every page needs: theme, auth, course content and progress.
+
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";

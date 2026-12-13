@@ -1,13 +1,23 @@
+// checks.js for "Dev Skills: Writing Readable Code" (What is HTML?).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { textOf } from "@/lib/checkHelpers";
 import { findSyntaxError } from "@/lib/findSyntaxError";
 
 // Dev Skills: readable code. Two questions, then checks on how Sam's page is
 // written (lines, indentation, comments), and that nothing on it changed.
+
+// The file's lines.
 const lines = (html) => html.split("\n");
 // How far a line is indented. A tab counts as two spaces, like it looks in
 // the editor, so code indented with tabs (or a mix) passes too.
 const indentOf = (line) => line.match(/^[ \t]*/)[0].replaceAll("\t", "  ").length;
+// The first line matching a pattern.
 const lineWith = (html, pattern) => lines(html).find((line) => pattern.test(line));
+// Whether the line with `inner` is indented more than the line with `outer`.
 const deeper = (html, inner, outer) => {
   const i = lineWith(html, inner);
   const o = lineWith(html, outer);

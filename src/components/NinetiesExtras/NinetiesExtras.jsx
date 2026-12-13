@@ -1,3 +1,14 @@
+// NinetiesExtras.jsx: bits of a 1998 home page, shown only in the Retro theme.
+//
+// Exports:
+//   Marquee     a scrolling banner under the top bar
+//   GeoFilters  a hidden SVG filter that limits pictures to the 216 web-safe colors
+//   GeoFooter   an under-construction sign, a visit counter and 88x31 badges
+// Variables:
+//   VISITS_KEY       where this browser's visit count is kept
+//   visitsThisLoad   the count for this page load (so it only goes up once)
+//   BADGES           the 88x31 badges' text and colors
+
 import { useState } from "react";
 import { useTheme } from "../../context/ThemeContext";
 

@@ -1,3 +1,8 @@
+// useClassProgress.js: (teacher) every student and all of their lesson work, live.
+//
+// Exports:
+//   useClassProgress()  { students, work, loading, error }
+
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../lib/firebase";

@@ -1,3 +1,15 @@
+// Explorer.jsx: the sandbox's file list, like a code editor's Explorer.
+//
+// Make (+), rename (double-click, the pencil or F2) and delete files; see the
+// sandbox's pictures.
+//
+// Exports:
+//   Explorer (default)  props: title, assets
+// Helpers in this file:
+//   cleanName, NameInput, ImagesFolder
+// Variables:
+//   NAME_RULE  what a file name may look like (letters, numbers, dashes; .html or .css)
+
 import { useRef, useState } from "react";
 import { useWorkspace } from "../../context/WorkspaceContext";
 
@@ -15,6 +27,7 @@ function cleanName(typed) {
 // What a brand-new file starts with: empty, like a real editor.
 const newFileText = () => "";
 
+// A file name's extension ("html", "css").
 const extOf = (name) => name.split(".").pop();
 
 // A box for typing a file name, like VS Code's: Enter saves (or keeps the
@@ -25,6 +38,7 @@ function NameInput({ initial = "", onDone, onCancel, check }) {
   const error = typed.trim() ? check(typed) : null;
   const done = useRef(false); // Enter or Escape already finished; ignore the blur that follows
 
+  // Ends editing: saves the name, cancels, or (Enter with a bad name) stays open.
   function finish(keep, fromEnter = false) {
     if (done.current) return;
     if (keep && fromEnter && (error || !typed.trim())) return; // stay open: the error says what to fix
@@ -107,6 +121,7 @@ export default function Explorer({ title, assets = {} }) {
     return null;
   };
 
+  // Deletes a file after asking.
   function remove(name) {
     if (window.confirm(`Delete ${name}? This can't be undone.`)) removeFile(name);
   }

@@ -1,3 +1,8 @@
+// SandboxCard.jsx: the card linking to a unit's code sandbox (unit and module pages).
+//
+// Exports:
+//   SandboxCard (default)  props: unit
+
 import { sandboxPath } from "../../lib/lessonStatus";
 import Button from "../Button/Button";
 import Card from "../Card/Card";

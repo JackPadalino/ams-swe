@@ -1,3 +1,9 @@
+// checks.js for "Fonts and text" (Style It Inline).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { brokenStyles, inlineStyle, inYourTurn } from "@/lib/checkHelpers";
 
 // Except for <body>, only the YOUR TURN part counts, so the examples can't pass these.

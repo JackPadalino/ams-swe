@@ -1,9 +1,20 @@
+// QuizQuestions.jsx: a quiz's questions, with answer boxes and (once returned) the teacher's feedback.
+//
+// Exports:
+//   QuizQuestions (default)  see the comment above it for props
+//   isAnswered(...)          whether a question has an answer yet
+// Helpers in this file:
+//   Choice, Feedback
+// Variables:
+//   TYPE_LABELS  how each question type is named
+
 import { useState } from "react";
 import { isFromApp } from "../../lib/appClipboard";
 import Button from "../../components/Button/Button";
 import LessonContent from "../../components/LessonContent/LessonContent";
 import "./QuizQuestions.css";
 
+// How each question type is named above it.
 const TYPE_LABELS = { mcq: "Multiple choice", long: "Written answer", build: "Building challenge", debug: "Debugging challenge" };
 
 // Choices that are code (like "<hr>") show in the code font.
@@ -38,12 +49,14 @@ function Feedback({ question, grade }) {
 export default function QuizQuestions({ quiz, answers, onAnswer, locked, blockPaste, openFile, grades }) {
   const [pasteBlocked, setPasteBlocked] = useState(null);
 
+  // Blocks pasting text from outside the app (students only).
   function guardPaste(e, id) {
     if (!blockPaste || isFromApp(e.clipboardData.getData("text/plain"))) return;
     e.preventDefault();
     setPasteBlocked(id);
   }
 
+  // A written-answer box for a question (read-only once locked).
   const textBox = (q, placeholder) => (
     <>
       <textarea

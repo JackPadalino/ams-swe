@@ -1,3 +1,8 @@
+// RequirementList.jsx: the capstone's requirements, each marked done or not.
+//
+// Exports:
+//   RequirementList (default)  props: checks, progress, reviewLesson
+
 import { Link } from "react-router-dom";
 import "./RequirementList.css";
 

@@ -1,3 +1,8 @@
+// ProgressBar.jsx: a thin bar showing how much is done.
+//
+// Exports:
+//   ProgressBar (default)  props: value, max, label (for screen readers)
+
 import "./ProgressBar.css";
 
 // Outlined progress bar. Fills with the module color when inside a .c-* element.

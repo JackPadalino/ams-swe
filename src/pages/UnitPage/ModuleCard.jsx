@@ -1,3 +1,8 @@
+// ModuleCard.jsx: one module on the unit page: title, progress, and Open (or Locked).
+//
+// Exports:
+//   ModuleCard (default)  see the comment above it for props
+
 import { pathTo } from "../../lib/lessonStatus";
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";

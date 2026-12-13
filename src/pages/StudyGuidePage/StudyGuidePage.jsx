@@ -1,3 +1,10 @@
+// StudyGuidePage.jsx: a unit's study guides (/learn/:unit/study-guide), one tab per module.
+//
+// Exports:
+//   StudyGuidePage (default)
+// Helpers in this file:
+//   usePrintWithAnswers  opens every answer while printing
+
 import { useEffect, useRef } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
@@ -23,7 +30,9 @@ export default function StudyGuidePage() {
   if (!unit || modules.length === 0) return <NotFoundPage />;
 
   const module = modules.find((m) => m.slug === params.get("module")) ?? modules[0];
+  // A module's number in the unit (1, 2, …).
   const number = (m) => unit.modules.indexOf(m) + 1;
+  // Opens a module's tab (kept in the URL).
   const choose = (m) => setParams({ module: m.slug }, { replace: true });
 
   // Left and right arrow keys move between tabs, like most tab bars.
@@ -87,10 +96,12 @@ export default function StudyGuidePage() {
 function usePrintWithAnswers() {
   useEffect(() => {
     let opened = [];
+    // Before printing: open every closed answer, remembering which.
     const before = () => {
       opened = [...document.querySelectorAll(".study-guide-body details:not([open])")];
       opened.forEach((d) => (d.open = true));
     };
+    // After printing: close them again.
     const after = () => opened.forEach((d) => (d.open = false));
     window.addEventListener("beforeprint", before);
     window.addEventListener("afterprint", after);

@@ -1,3 +1,6 @@
+/* StudyGuidePage.css: styles for the study guide page: tabs, practice
+   question boxes, and printing (every answer showing, no buttons). */
+
 .study-guide { max-width: 860px; }
 .study-guide-head { display: flex; gap: 18px; align-items: center; margin-bottom: 22px; flex-wrap: wrap; }
 .study-guide-head h1 { font-size: 34px; margin: 2px 0 0; }

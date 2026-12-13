@@ -1,3 +1,8 @@
+// StudentHomePage.jsx: the course home (/learn): every unit with its progress.
+//
+// Exports:
+//   StudentHomePage (default)
+
 import { useAuth } from "../../context/AuthContext";
 import { useCourse } from "../../context/CourseContext";
 import { useProgress } from "../../context/ProgressContext";
@@ -9,6 +14,7 @@ import ProgressBar from "../../components/ProgressBar/ProgressBar";
 import TopBar from "../../components/TopBar/TopBar";
 import "./StudentHomePage.css";
 
+// Lists the units, each with its modules and how much is done.
 export default function StudentHomePage() {
   const { profile } = useAuth();
   const { units } = useCourse();

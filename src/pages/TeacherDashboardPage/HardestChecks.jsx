@@ -1,3 +1,8 @@
+// HardestChecks.jsx: (teacher) "Checks the class keeps failing" on the dashboard.
+//
+// Exports:
+//   HardestChecks (default)  props: rows from classStats.hardestChecks
+
 import ProgressBar from "../../components/ProgressBar/ProgressBar";
 
 // The checks most students got wrong on their first try.

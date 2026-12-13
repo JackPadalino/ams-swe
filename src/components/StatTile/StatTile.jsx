@@ -1,3 +1,8 @@
+// StatTile.jsx: a big number with a label (teacher dashboard).
+//
+// Exports:
+//   StatTile (default)  props: value, label, color
+
 import Card from "../Card/Card";
 import "./StatTile.css";
 

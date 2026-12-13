@@ -1,8 +1,13 @@
-/* The 90s GeoCities theme: a personal home page from 1998. A starfield
-   background, Comic Sans headings, neon text, Windows 95 gray windows and
-   beveled buttons, and blue underlined links. Turned on with
-   <html data-theme="geocities"> (see context/ThemeContext.jsx); everything
-   here is scoped to it, so the modern theme is untouched. */
+/* geocities.css: the Retro theme, a personal home page from 1998.
+
+   A starfield background, Comic Sans headings, neon text, Windows 95 gray
+   windows and beveled buttons, and blue underlined links. Turned on with
+   <html data-theme="geocities"> (see context/ThemeContext.jsx, where it's
+   labeled "Retro"). Everything here is scoped to it, so Modern is untouched.
+
+   Sections: tokens, page and text, cards and buttons, forms and code, the top
+   bar, lessons, the code editor's surroundings, the sandbox IDE, pictures,
+   animations, and the 90s extras (components/NinetiesExtras). */
 
 :root[data-theme="geocities"] {
   --ink: #000;

@@ -1,3 +1,17 @@
+// QuizEditorPage.jsx: (teacher) edit a quiz: title, modules covered, and its questions.
+//
+// Add, remove, reorder and edit questions; nothing changes for students until
+// Save changes. Saving is blocked until problems (blank questions, duplicate
+// file names…) are fixed.
+//
+// Exports:
+//   QuizEditorPage (default)  /teacher/quizzes/:unit/:quizId/edit
+// Helpers in this file:
+//   freeFile, blankQuestion, validateQuiz  see their comments
+//   QuizEditor  the editor itself
+// Variables:
+//   FILE_RULE  what a challenge's file name may look like
+
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
@@ -15,6 +29,7 @@ import QuestionEditor, { TYPE_LABELS } from "./QuestionEditor";
 import "../QuizPage/QuizQuestions.css";
 import "./QuizEditorPage.css";
 
+// A short random id for a new question.
 const newId = () => `q-${Math.random().toString(36).slice(2, 8)}`;
 const FILE_RULE = /^[a-z0-9][a-z0-9_-]*\.html$/;
 
@@ -27,6 +42,7 @@ function freeFile(questions, base) {
   return `${base}-${n}.html`;
 }
 
+// A new, empty question of a type, with sensible points and starter code.
 function blankQuestion(type, questions) {
   const base = { id: newId(), type, prompt: "", points: type === "mcq" ? 1 : type === "long" ? 3 : 5 };
   if (type === "mcq") return { ...base, choices: ["", "", "", ""] };
@@ -38,6 +54,7 @@ function blankQuestion(type, questions) {
 // What's wrong with the quiz: { quiz: [messages], [questionId]: [messages] }.
 function validateQuiz(draft) {
   const problems = {};
+  // Records a problem for the quiz ("quiz") or for one question (its id).
   const add = (key, message) => (problems[key] = [...(problems[key] ?? []), message]);
   if (!draft.title.trim()) add("quiz", "Give the quiz a title.");
   const files = {};
@@ -69,6 +86,7 @@ export default function QuizEditorPage() {
   return <QuizEditor key={quizId} unit={unit} meta={meta} savedQuestions={questions ?? []} />;
 }
 
+// The editor: a draft of the quiz that's only saved on Save changes.
 function QuizEditor({ unit, meta, savedQuestions }) {
   const navigate = useNavigate();
   const [draft, setDraft] = useState(() => ({
@@ -87,17 +105,21 @@ function QuizEditor({ unit, meta, savedQuestions }) {
   // Warn before closing the tab with unsaved changes.
   useEffect(() => {
     if (!dirty) return;
+    // Makes the browser ask before closing the tab.
     const warn = (e) => e.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
+  // Changes part of the draft and marks it unsaved.
   function change(fields) {
     setDraft((d) => ({ ...d, ...fields }));
     setDirty(true);
   }
+  // Changes the list of questions (fn gets the current list).
   const setQuestions = (fn) => change({ questions: fn(draft.questions) });
 
+  // Moves a question up (-1) or down (+1).
   function move(index, step) {
     setQuestions((qs) => {
       const next = [...qs];
@@ -106,12 +128,14 @@ function QuizEditor({ unit, meta, savedQuestions }) {
     });
   }
 
+  // Adds a blank question at the end and scrolls to it.
   function addQuestion(type) {
     const q = blankQuestion(type, draft.questions);
     setQuestions((qs) => [...qs, q]);
     setTimeout(() => document.getElementById(`qe-${q.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   }
 
+  // Checks the draft for problems, then saves it.
   async function save() {
     const found = validateQuiz(draft);
     setProblems(found);
@@ -131,6 +155,7 @@ function QuizEditor({ unit, meta, savedQuestions }) {
     }
   }
 
+  // Goes to another page, asking first if there are unsaved changes.
   function leave(to) {
     if (dirty) setConfirm({ kind: "leave", to });
     else navigate(to);

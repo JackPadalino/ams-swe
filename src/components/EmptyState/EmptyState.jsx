@@ -1,3 +1,8 @@
+// EmptyState.jsx: a friendly placeholder for something with nothing in it yet.
+//
+// Exports:
+//   EmptyState (default)  props: icon, title, children (the explanation)
+
 import "./EmptyState.css";
 
 // Friendly placeholder for a list or panel with nothing in it yet.

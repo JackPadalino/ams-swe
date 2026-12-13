@@ -1,3 +1,6 @@
+/* ConfirmModal.css: styles for the "are you sure?" dialog, plus a dark
+   version for the sandbox. */
+
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgba(23, 19, 43, 0.55); }
 .modal { width: min(420px, 100%); background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--shadow); padding: 20px 22px; }
 .modal h2 { font-size: 19px; margin: 0 0 8px; }

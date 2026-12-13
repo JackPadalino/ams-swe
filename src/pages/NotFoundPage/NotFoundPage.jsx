@@ -1,8 +1,14 @@
+// NotFoundPage.jsx: the 404 page.
+//
+// Exports:
+//   NotFoundPage (default)
+
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";
 import EmptyState from "../../components/EmptyState/EmptyState";
 import TopBar from "../../components/TopBar/TopBar";
 
+// Shown for any URL that isn't a page.
 export default function NotFoundPage() {
   return (
     <>

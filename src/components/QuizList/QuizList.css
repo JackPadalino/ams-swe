@@ -1,3 +1,5 @@
+/* QuizList.css: styles for the Quizzes card: quiz rows and the + New quiz menu. */
+
 .quiz-list { margin-top: 28px; padding: 18px 20px 8px; }
 .quiz-list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
 .quiz-list h2 { font-size: 19px; }

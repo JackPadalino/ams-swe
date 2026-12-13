@@ -1,6 +1,15 @@
-// Builds the course tree from the files in src/content/units (see the README
-// there). Vite reads every file at build time, so adding a lesson is just
-// adding a folder.
+// loadCourse.js: builds the course tree from the files in src/content/units.
+//
+// Vite reads every content file at build time (import.meta.glob), so adding a
+// lesson is just adding a folder (see src/content/README.md).
+//
+// Exports:
+//   loadCourse()          [units], each with its modules, lessons, capstone,
+//                         downloads, sandbox and quiz templates
+//   courseRenames(units)  { oldId: currentId } for renamed units and lessons
+// Variables:
+//   unitFiles, moduleFiles, lessonFiles, …  every content file, keyed by path
+
 const unitFiles = import.meta.glob("../content/units/*/unit.json", { eager: true, import: "default" });
 const downloadFiles = import.meta.glob("../content/units/*/downloads/*", { eager: true, query: "?raw", import: "default" });
 const moduleFiles = import.meta.glob("../content/units/*/*/module.json", { eager: true, import: "default" });
@@ -81,6 +90,7 @@ function quizTemplatesFor(unitId) {
     .sort((a, b) => a.order - b.order);
 }
 
+// Sorts by each item's "order", then by id.
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.id.localeCompare(b.id);
 
 // Units and lessons can be renamed: unit.json lists "previousIds" and
@@ -106,6 +116,8 @@ export function courseRenames(units) {
   return renames;
 }
 
+// Reads every content file into [units], each with its modules, lessons,
+// capstone, downloads, sandbox and quiz templates, sorted by "order".
 export function loadCourse() {
   const units = Object.entries(unitFiles).map(([path, data]) => {
     const [unitId] = partsOf(path);

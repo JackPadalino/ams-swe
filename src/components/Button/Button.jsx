@@ -1,3 +1,8 @@
+// Button.jsx: the app's button (or a link styled like one).
+//
+// Exports:
+//   Button (default)  props: variant, size, to (makes it a router link), and any <button> props
+
 import { Link } from "react-router-dom";
 import "./Button.css";
 

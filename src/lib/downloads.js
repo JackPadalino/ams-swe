@@ -1,9 +1,19 @@
+// downloads.js: .zip downloads for working in VS Code.
+//
+// Exports:
+//   downloadStarter(unit)              the unit's starter templates and avatars
+//   downloadUpload(name, files)        (teacher) exactly what a student uploaded
+//   downloadMyWork(unit, lesson, files)  a student's files for a lesson, with the README and avatars
+// Variables:
+//   avatars   { "avatars/cat.svg": svg text } for every avatar in public/avatars
+
 import { strToU8, zipSync } from "fflate";
 
 // Every avatar in public/avatars, so downloaded projects work offline.
 const avatarFiles = import.meta.glob("../../public/avatars/*.svg", { eager: true, query: "?raw", import: "default" });
 const avatars = Object.fromEntries(Object.entries(avatarFiles).map(([path, text]) => [`avatars/${path.split("/").pop()}`, text]));
 
+// Makes the browser download a blob as a file.
 function saveFile(fileName, blob) {
   const url = URL.createObjectURL(blob);
   const link = Object.assign(document.createElement("a"), { href: url, download: fileName });
@@ -25,6 +35,7 @@ function downloadZip(folder, files) {
   saveFile(`${folder}.zip`, new Blob([zipSync(entries)], { type: "application/zip" }));
 }
 
+// The folder (and zip) name for a unit's downloads.
 const folderName = (unit) => unit.id;
 
 // The unit's starter templates (src/content/units/<unit>/downloads) plus the avatars.

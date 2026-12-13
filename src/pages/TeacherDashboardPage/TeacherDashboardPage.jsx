@@ -1,3 +1,12 @@
+// TeacherDashboardPage.jsx: (teacher) the class dashboard (/teacher).
+//
+// Quizzes, class stats, "Who's where" (with a Quizzes tab), stuck students and
+// the checks the class keeps failing, all updating live. ?tab=… keeps the
+// open tab of "Who's where".
+//
+// Exports:
+//   TeacherDashboardPage (default)
+
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
@@ -17,6 +26,7 @@ import ProgressGrid, { QUIZZES_TAB } from "./ProgressGrid";
 import StuckList from "./StuckList";
 import "./TeacherDashboardPage.css";
 
+// Loads the class's work and quizzes and shows the dashboard for the chosen unit.
 export default function TeacherDashboardPage() {
   const { units } = useCourse();
   const { students, work, loading, error } = useClassProgress();
@@ -26,6 +36,7 @@ export default function TeacherDashboardPage() {
   // back from a student's work lands on the same tab.
   const [params, setParams] = useSearchParams();
   const moduleId = params.get("tab");
+  // Opens a tab of "Who's where" (kept in the URL).
   const setModuleId = (id) => setParams(id ? { tab: id } : {}, { replace: true });
   const quizzes = useUnitQuizzes(unit?.id);
   const { attempts: quizAttempts, reviews: quizReviews } = useClassQuizProgress(students, quizzes);

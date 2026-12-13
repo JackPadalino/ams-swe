@@ -1,3 +1,6 @@
+/* LessonContent.css: styles for lesson Markdown: headings, code, tables,
+   quote boxes, "look it up" boxes and figures. */
+
 .lesson-content { font-size: 15.5px; }
 .lesson-content > :first-child { margin-top: 0; }
 .lesson-content p, .lesson-content ul, .lesson-content ol { margin: 0 0 12px; }

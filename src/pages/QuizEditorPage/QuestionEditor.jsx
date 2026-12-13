@@ -1,14 +1,25 @@
+// QuestionEditor.jsx: one question in the quiz editor (prompt, points, choices, file, starting code).
+//
+// Exports:
+//   QuestionEditor (default)  see the comment above it for props
+//   TYPE_LABELS               how each question type is named
+// Variables:
+//   MIN_CHOICES, MAX_CHOICES  how many choices a multiple choice question can have
+
 import Button from "../../components/Button/Button";
 import CodeEditor from "../../components/CodeEditor/CodeEditor";
 
 export const TYPE_LABELS = { mcq: "Multiple choice", long: "Written answer", build: "Building challenge", debug: "Debugging challenge" };
+// How many choices a multiple choice question can have.
 const MIN_CHOICES = 2;
 const MAX_CHOICES = 6;
 
 // One question in the quiz editor. onChange(question) replaces it.
 // problems: what's wrong with it (shown under it), from validateQuiz.
 export default function QuestionEditor({ question: q, number, total, onChange, onMove, onRemove, problems = [] }) {
+  // Changes some of the question's fields.
   const set = (fields) => onChange({ ...q, ...fields });
+  // Changes the text of one choice.
   const setChoice = (i, text) => set({ choices: q.choices.map((c, j) => (j === i ? text : c)) });
 
   return (

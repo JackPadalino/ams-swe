@@ -1,3 +1,15 @@
+// App.jsx: the app shell and every route (URL -> page).
+//
+// Shows the loading screen, then the sign-in page, then the right page for
+// the URL. Teacher pages are wrapped in <RequireRole role="teacher">.
+//
+// Exports:
+//   App (default)  the routes
+// Helpers in this file:
+//   PageFooter         the Retro theme's footer, except on full-screen editors
+//   ScrollToTop        new pages start at the top
+//   OldStudyGuideLink  redirects old per-module study guide links
+
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
@@ -20,6 +32,7 @@ import StudyGuidePage from "./pages/StudyGuidePage/StudyGuidePage";
 import TeacherDashboardPage from "./pages/TeacherDashboardPage/TeacherDashboardPage";
 import UnitPage from "./pages/UnitPage/UnitPage";
 
+// Waits for sign-in and progress to load, then shows the page for the URL.
 export default function App() {
   const { user, profile, loading, isTeacher } = useAuth();
   const { loaded: progressLoaded } = useProgress();
@@ -75,6 +88,7 @@ function ScrollToTop() {
   return null;
 }
 
+// Old per-module study guide links open that module's tab on the unit's study guide page.
 function OldStudyGuideLink() {
   const { unitId, moduleSlug } = useParams();
   return <Navigate to={`/learn/${unitId}/study-guide?module=${moduleSlug}`} replace />;

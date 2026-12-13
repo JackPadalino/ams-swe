@@ -1,3 +1,12 @@
+// ThemeContext.jsx: the app's look (Modern or Retro) and the switch between them.
+//
+// Exports:
+//   THEMES         { themeId: label } shown in the top bar's Theme menu
+//   ThemeProvider  wraps the app (main.jsx); sets <html data-theme> and remembers the choice
+//   useTheme()     { theme, setTheme(themeId) }
+// Variables:
+//   KEY   where the choice is remembered in localStorage
+
 import { createContext, useContext, useEffect, useState } from "react";
 
 // The look of the whole app: "modern" (the default) or "geocities" (a 1990s
@@ -9,6 +18,7 @@ const KEY = "ams-swe:theme";
 
 const ThemeContext = createContext(null);
 
+// The theme this browser picked last time, or "modern".
 function savedTheme() {
   try {
     const theme = localStorage.getItem(KEY);
@@ -18,6 +28,7 @@ function savedTheme() {
   }
 }
 
+// Provides the current theme and keeps <html data-theme> and localStorage in sync.
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(savedTheme);
 
@@ -33,6 +44,7 @@ export function ThemeProvider({ children }) {
   return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
 }
 
+// The current theme. Use inside <ThemeProvider>.
 export function useTheme() {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error("useTheme must be used inside <ThemeProvider>");

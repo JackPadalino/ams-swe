@@ -1,3 +1,8 @@
+// ProjectViewPage.jsx: a student's page full-size in its own tab ("Open in new tab").
+//
+// Exports:
+//   ProjectViewPage (default)  /view/:unit/:module/:lesson, or /view/:unit/sandbox?file=…
+
 import { useEffect } from "react";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";

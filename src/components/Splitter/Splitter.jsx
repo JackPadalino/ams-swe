@@ -1,5 +1,11 @@
+// Splitter.jsx: a bar between two panes that resizes them (drag, arrow keys, or double-click to reset).
+//
+// Exports:
+//   Splitter (default)  see the comment above it for props
+
 import "./Splitter.css";
 
+// Keeps n between min and max.
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
 // A bar to drag between two panes to resize them. Sits between the two panes
@@ -11,6 +17,7 @@ const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 export default function Splitter({ direction = "columns", value, onChange, onReset, min = 15, max = 85, label }) {
   const horizontal = direction === "columns";
 
+  // Starts a drag: measures the two panes, then follows the pointer until it's let go.
   function startDrag(e) {
     if (e.button !== 0) return;
     e.preventDefault();
@@ -23,10 +30,12 @@ export default function Splitter({ direction = "columns", value, onChange, onRes
     // The preview is an iframe, which would swallow the mouse while dragging over it.
     document.body.classList.add("is-resizing", horizontal ? "resizing-columns" : "resizing-rows");
 
+    // Turns the pointer's position into the first pane's share.
     function move(ev) {
       const at = (horizontal ? ev.clientX : ev.clientY) - from;
       onChange(Math.round(clamp((at / size) * 100, min, max) * 10) / 10);
     }
+    // Ends the drag and cleans up.
     function stop() {
       bar.removeEventListener("pointermove", move);
       bar.removeEventListener("pointerup", stop);
@@ -38,6 +47,7 @@ export default function Splitter({ direction = "columns", value, onChange, onRes
     bar.addEventListener("pointercancel", stop);
   }
 
+  // Arrow keys move the bar 2% at a time.
   function onKeyDown(e) {
     const back = horizontal ? "ArrowLeft" : "ArrowUp";
     const forward = horizontal ? "ArrowRight" : "ArrowDown";

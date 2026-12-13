@@ -1,16 +1,28 @@
+// checks.js for "My first web page" (Capstone Project).
+//
+// Exports (default): the capstone's requirements, all checked at once (no hints; each links back to a lesson to review).
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { brokenStyles, elementsWithStyle, inlineStyle, tagCounts, textOf, wordCount } from "@/lib/checkHelpers";
 
 // Capstone requirements. There are no hints: `review` is the lesson (inside
 // this unit) a student can go back to if they need a refresher.
 
+// Link text that doesn't say where the link goes.
 const VAGUE = ["click here", "here", "link", "this", "click"];
+// How many <li> are directly inside a list.
 const itemsIn = (list) => [...list.children].filter((el) => el.tagName === "LI").length;
+// The first <h2> whose text includes a word.
 const h2With = (doc, word) => [...doc.querySelectorAll("h2")].find((h) => textOf(h).toLowerCase().includes(word));
+// A link to a real website with text that describes it.
 const goodLink = (a) => {
   const text = textOf(a).toLowerCase();
   return /^https?:\/\//i.test(a.getAttribute("href").trim()) && text.length >= 3 && !VAGUE.includes(text) && !/^https?:|^www\./.test(text);
 };
+// Whether an element has a border, or a background color.
 const hasBorder = (el) => !["", "none"].includes(inlineStyle(el, "border-top-style"));
+// Whether an element has a background color.
 const hasBackground = (el) => inlineStyle(el, "background-color") !== "" || inlineStyle(el, "background") !== "";
 
 export default [

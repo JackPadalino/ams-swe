@@ -1,9 +1,15 @@
+// LoginPage.jsx: sign in with a school username and password.
+//
+// Exports:
+//   LoginPage (default)  shown whenever nobody is signed in
+
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import Button from "../../components/Button/Button";
 import Card from "../../components/Card/Card";
 import "./LoginPage.css";
 
+// The sign-in form. Shows a friendly message if the password is wrong.
 export default function LoginPage() {
   const { user, login, logout } = useAuth();
   const [username, setUsername] = useState("");
@@ -11,6 +17,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // Signs in, or shows what went wrong.
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");

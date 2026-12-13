@@ -1,3 +1,8 @@
+// UnitPage.jsx: a unit (/learn/:unit): its modules, quizzes, study guides and sandbox.
+//
+// Exports:
+//   UnitPage (default)
+
 import { Navigate, useParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
 import { useProgress } from "../../context/ProgressContext";
@@ -13,6 +18,7 @@ import NotFoundPage from "../NotFoundPage/NotFoundPage";
 import ModuleCard from "./ModuleCard";
 import "./UnitPage.css";
 
+// Shows the unit's progress, a Continue button, and its modules (locked ones marked).
 export default function UnitPage() {
   const { unitId } = useParams();
   const { getUnit, movedTo } = useCourse();

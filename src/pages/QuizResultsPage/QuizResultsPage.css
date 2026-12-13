@@ -1,3 +1,6 @@
+/* QuizResultsPage.css: styles for the grading page: the student list,
+   each student's answers, code previews and the points/comment boxes. */
+
 .quiz-results-head { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 22px; }
 .quiz-results-head h1 { font-size: 34px; margin: 2px 0 4px; }
 .quiz-results-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

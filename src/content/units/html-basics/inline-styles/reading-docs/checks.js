@@ -1,7 +1,15 @@
+// checks.js for "Dev Skills: Reading Documentation" (Style It Inline).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { brokenStyles, inlineStyle, inYourTurn, normalize, textOf } from "@/lib/checkHelpers";
 
 // Dev Skills: reading documentation. Questions answered from MDN, then the
 // two properties used below YOUR TURN.
+
+// Whether a letter-spacing value is real CSS (the browser checks it).
 const validSpacing = (value = "") => typeof CSS !== "undefined" && value.trim() !== "" && CSS.supports("letter-spacing", value.trim());
 
 export default [

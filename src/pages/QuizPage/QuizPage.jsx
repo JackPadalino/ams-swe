@@ -1,3 +1,15 @@
+// QuizPage.jsx: taking a quiz (/learn/:unit/quiz/:quizId).
+//
+// Questions on the left, the building and debugging challenges in the code
+// editor on the right. Students submit once; the teacher grades it. Closed
+// quizzes show a closed notice. The teacher sees a preview that saves nothing.
+//
+// Exports:
+//   QuizPage (default)
+// Helpers in this file:
+//   QuizView    saving, above the code editor's workspace
+//   QuizLayout  the page itself, and Submit quiz
+
 import { useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -20,6 +32,7 @@ import QuizQuestions, { isAnswered } from "./QuizQuestions";
 import "../LessonPage/LessonPage.css";
 import "./QuizPage.css";
 
+// A Firestore timestamp as "Dec 13, 3:12 PM".
 function when(timestamp) {
   const date = timestamp?.toDate?.();
   return date ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "just now";
@@ -83,6 +96,7 @@ function QuizView({ unit, quiz, crumbs, attempt, open }) {
   );
 }
 
+// The quiz page: questions on the left, the code editor on the right, and Submit quiz.
 function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
   const { user, isTeacher } = useAuth();
   const { files, setActiveFile } = useWorkspace();
@@ -98,6 +112,7 @@ function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
   const submitted = attempt?.submitted === true;
   const answered = quiz.questions.filter((q) => isAnswered(q, answers, files, quiz.starterFiles)).length;
 
+  // Saves an answer to a question (unless the quiz is locked).
   function answer(id, value) {
     if (locked) return;
     const next = { ...answers, [id]: value };
@@ -105,6 +120,7 @@ function QuizLayout({ unit, quiz, crumbs, attempt, locked, saving }) {
     save({ answers: next });
   }
 
+  // Submits the quiz with the current answers and files.
   async function handIn() {
     setSubmitting(true);
     try {

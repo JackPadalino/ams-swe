@@ -1,3 +1,14 @@
+// LessonPage.jsx: a lesson (/learn/:unit/:module/:lesson).
+//
+// The lesson text and challenge on the left, the student's code and live
+// preview on the right. Handles locked lessons, renamed lessons, upload
+// lessons (UploadLessonView) and Check my work.
+//
+// Exports:
+//   LessonPage (default)  picks what to show for the URL
+// Helpers in this file:
+//   LessonView  the lesson itself, with Check my work
+
 import { useRef, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -19,6 +30,7 @@ import UploadLessonView from "./UploadLessonView";
 import WorkPanel from "./WorkPanel";
 import "./LessonPage.css";
 
+// Finds the lesson for the URL and shows it, or a locked notice, a redirect or 404.
 export default function LessonPage() {
   const { unitId, moduleSlug, lessonSlug } = useParams();
   const { isTeacher } = useAuth();
@@ -60,6 +72,7 @@ export default function LessonPage() {
   );
 }
 
+// A lesson with its challenge, code editor and preview.
 function LessonView({ unit, module, lesson, crumbs }) {
   const { user, isTeacher } = useAuth();
   const comments = useComments(user.uid, lesson.id);

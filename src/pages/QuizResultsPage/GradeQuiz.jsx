@@ -1,3 +1,10 @@
+// GradeQuiz.jsx: (teacher) one student's quiz, with points and a comment for each question.
+//
+// Exports:
+//   GradeQuiz (default)  props: quiz, student, attempt, review
+// Helpers in this file:
+//   StudentAnswer  what the student answered for one question
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { buildPage } from "../../lib/buildPage";
 import { gradedCount, resetAttempt, saveGrades, setReturned, totalOf } from "../../lib/quizStore";
@@ -8,6 +15,7 @@ import ConfirmModal from "../../components/ConfirmModal/ConfirmModal";
 import LessonContent from "../../components/LessonContent/LessonContent";
 import Preview from "../../components/Preview/Preview";
 
+// A Firestore timestamp as "Dec 13, 3:12 PM" (null if not set).
 function when(timestamp) {
   const date = timestamp?.toDate?.();
   return date ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : null;
@@ -84,6 +92,7 @@ export default function GradeQuiz({ quiz, student, attempt, review }) {
     }
   }, [attempt, review]);
 
+  // Changes a question's points or comment, and saves after a short pause.
   function grade(questionId, field, value) {
     const next = { ...latest.current, [questionId]: { ...latest.current[questionId], [field]: value } };
     latest.current = next;

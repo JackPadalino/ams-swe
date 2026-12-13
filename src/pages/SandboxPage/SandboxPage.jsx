@@ -1,3 +1,12 @@
+// SandboxPage.jsx: a unit's code sandbox (/learn/:unit/sandbox), styled like a desktop code editor.
+//
+// Exports:
+//   SandboxPage (default)
+// Helpers in this file:
+//   SandboxIde  the title bar, Explorer, editor, preview and status bar
+// Variables:
+//   LANGUAGES  the language name shown in the status bar for each file type
+
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -34,6 +43,7 @@ export default function SandboxPage() {
 
 const LANGUAGES = { html: "HTML", css: "CSS" };
 
+// The sandbox's editor window. Start over resets the open file after a confirm.
 function SandboxIde({ unit }) {
   const { isTeacher } = useAuth();
   const { files, activeFile, resetFile } = useWorkspace();

@@ -1,3 +1,5 @@
+/* FileTabs.css: styles for the file tabs above the code editor. */
+
 .file-tabs {
   display: flex;
   align-items: flex-end;

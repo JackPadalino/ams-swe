@@ -1,3 +1,7 @@
+/* LessonPage.css: styles for lesson pages: the split layout, the lesson panel,
+   the code and preview panes, upload lessons and "Fix your HTML first".
+   (Also used by the quiz and sandbox pages.) */
+
 .lesson-page { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 /* lesson | splitter | work. --lesson-size is set by dragging the splitter. */
 .lesson-split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, var(--lesson-size, 42%)) auto minmax(0, 1fr); }

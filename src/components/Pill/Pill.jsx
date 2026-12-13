@@ -1,3 +1,8 @@
+// Pill.jsx: a small rounded label, like "Done" or "Open".
+//
+// Exports:
+//   Pill (default)  props: tone, className, children
+
 import "./Pill.css";
 
 // Small rounded label. tone: "default" | "good" | "warn" | "bad" | "accent" | "yellow"

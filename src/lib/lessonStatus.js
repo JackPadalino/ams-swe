@@ -1,3 +1,12 @@
+// lessonStatus.js: lesson and module status, locking rules, and the app's URLs.
+//
+// Exports:
+//   lessonStatus(progress)       "done" | "doing" | "todo" for one lesson
+//   moduleBlocking(...)          lessons still to do before a module opens
+//   lessonsBlocking(...)         lessons still to do before a lesson opens
+//   pathTo, studyGuidePath, quizPath, quizResultsPath, quizEditPath, sandboxPath
+//                                build the URL for a unit, module, lesson, quiz or sandbox
+
 // "done" once every check in a lesson has passed, "doing" once the student has
 // checked or answered anything, otherwise "todo".
 export function lessonStatus(progress) {
@@ -24,7 +33,9 @@ export const studyGuidePath = (unit, module) => `/learn/${unit.id}/study-guide${
 
 // A unit's quizzes: students take them here, and the teacher grades them on the results page.
 export const quizPath = (quiz) => `/learn/${quiz.unitId}/quiz/${quiz.id}`;
+// A quiz's grading page.
 export const quizResultsPath = (quiz) => `/teacher/quizzes/${quiz.unitId}/${quiz.id}`;
+// A quiz's editor page.
 export const quizEditPath = (quiz) => `/teacher/quizzes/${quiz.unitId}/${quiz.id}/edit`;
 
 // A unit's sandbox is always open.

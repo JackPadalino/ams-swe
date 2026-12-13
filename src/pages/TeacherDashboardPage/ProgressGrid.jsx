@@ -1,3 +1,9 @@
+// ProgressGrid.jsx: (teacher) "Who's where" on the dashboard: students × lessons, or × quizzes.
+//
+// Exports:
+//   ProgressGrid (default)  see the comment above it for props
+//   QUIZZES_TAB             the tab id for the Quizzes tab
+
 import { Link } from "react-router-dom";
 import { cellFor } from "../../lib/classStats";
 import Card from "../../components/Card/Card";
@@ -9,6 +15,7 @@ export const QUIZZES_TAB = "quizzes";
 // The last tab (module === QUIZZES_TAB) shows the unit's quizzes instead.
 // quizProgress: { quizzes, attempts, reviews } for that tab.
 export default function ProgressGrid({ unit, module, onModule, students, work, quizProgress }) {
+  // A student's work on one lesson.
   const studentPath = (student, lesson) => `/teacher/students/${student.uid}?lesson=${encodeURIComponent(lesson.id)}`;
 
   return (

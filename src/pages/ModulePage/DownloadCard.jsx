@@ -1,3 +1,8 @@
+// DownloadCard.jsx: "Work in VS Code" downloads on the capstone module page.
+//
+// Exports:
+//   DownloadCard (default)  props: unit (render inside a WorkspaceProvider for the capstone)
+
 import { useWorkspace } from "../../context/WorkspaceContext";
 import { downloadMyWork, downloadStarter } from "../../lib/downloads";
 import Button from "../../components/Button/Button";

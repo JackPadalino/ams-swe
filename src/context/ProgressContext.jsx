@@ -1,3 +1,16 @@
+// ProgressContext.jsx: the signed-in student's lesson progress, answers and files.
+//
+// Loaded from Firestore once at sign-in; after that this page's copy is the one
+// that counts, and every change is saved as it happens (typing waits for a
+// pause). See lib/progressStore.js for where it's stored.
+//
+// Exports:
+//   ProgressProvider  wraps the app (main.jsx)
+//   useProgress()     { loaded, lessonProgress(id), checkProgress(id, i), recordCheckRun,
+//                       setAnswer, saveFiles, saveUpload, flushPending }
+//   HINT_AFTER_ATTEMPTS, HELP_PROMPT_AFTER_ATTEMPTS  when hints and "ask for help" show
+//   EMPTY_LESSON, EMPTY_CHECK                        defaults for work not started yet
+
 import { createContext, useContext, useEffect, useReducer, useRef } from "react";
 import { useAuth } from "./AuthContext";
 import { loadLessons, saveLesson } from "../lib/progressStore";
@@ -11,6 +24,7 @@ export const HELP_PROMPT_AFTER_ATTEMPTS = 3;
 
 const ProgressContext = createContext(null);
 
+// What a lesson's (or one check's) progress looks like before the student starts it.
 const EMPTY_LESSON = { passed: false, answers: {}, checks: {}, files: null, notSaved: [] };
 const EMPTY_CHECK = { fails: 0, passed: false, last: null, first: null };
 
@@ -30,6 +44,7 @@ const EMPTY_CHECK = { fails: 0, passed: false, last: null, first: null };
 // } }
 function progressReducer(state, action) {
   const prev = { ...EMPTY_LESSON, ...state.lessons[action.lessonId] };
+  // The state with one lesson's progress replaced.
   const withLesson = (lesson) => ({ ...state, lessons: { ...state.lessons, [action.lessonId]: lesson } });
   switch (action.type) {
     case "load":
@@ -102,6 +117,7 @@ export function ProgressProvider({ children }) {
 
   // Save anything still waiting when the student leaves the page or switches tabs.
   useEffect(() => {
+    // Save when the tab is hidden (switching tabs, closing a laptop).
     const onHide = () => document.visibilityState === "hidden" && flushPending();
     window.addEventListener("pagehide", flushPending);
     document.addEventListener("visibilitychange", onHide);
@@ -119,6 +135,7 @@ export function ProgressProvider({ children }) {
     const next = progressReducer(stateRef.current, action);
     stateRef.current = next;
     dispatch(action);
+    // Saves the touched fields of this lesson to Firestore.
     const run = () => {
       const lesson = stateRef.current.lessons[action.lessonId];
       const fields = Object.fromEntries(fieldsToSave.map((f) => [f, lesson[f]]));
@@ -135,6 +152,7 @@ export function ProgressProvider({ children }) {
     }
   }
 
+  // One lesson's progress, with defaults when it hasn't been started.
   const lessonProgress = (lessonId) => ({ ...EMPTY_LESSON, ...state.lessons[lessonId] });
 
   const value = {
@@ -151,6 +169,7 @@ export function ProgressProvider({ children }) {
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
 
+// The signed-in student's progress. Use inside <ProgressProvider>.
 export function useProgress() {
   const ctx = useContext(ProgressContext);
   if (!ctx) throw new Error("useProgress must be used inside <ProgressProvider>");

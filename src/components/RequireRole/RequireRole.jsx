@@ -1,3 +1,8 @@
+// RequireRole.jsx: keeps a page to one role (the teacher pages).
+//
+// Exports:
+//   RequireRole (default)  props: role, children
+
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 

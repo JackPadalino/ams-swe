@@ -1,3 +1,9 @@
+// checks.js for "What's inside an HTML file?" (What is HTML?).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { normalize, textOf } from "@/lib/checkHelpers";
 
 export default [

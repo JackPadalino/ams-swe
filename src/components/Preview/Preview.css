@@ -1,3 +1,5 @@
+/* Preview.css: styles for the live preview's fake browser window. */
+
 .preview { display: flex; flex-direction: column; min-height: 0; background: #fff; }
 .preview-bar {
   display: flex;

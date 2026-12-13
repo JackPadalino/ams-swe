@@ -1,3 +1,11 @@
+// ModulePage.jsx: a module (/learn/:unit/:module): its lessons, goals and cards.
+//
+// Shows the lesson list, the sandbox and study guide cards, and on the capstone
+// module the VS Code downloads. Locked modules show a locked notice.
+//
+// Exports:
+//   ModulePage (default)
+
 import { Navigate, useParams } from "react-router-dom";
 import { useCourse } from "../../context/CourseContext";
 import { useProgress } from "../../context/ProgressContext";
@@ -14,6 +22,7 @@ import DownloadCard from "./DownloadCard";
 import LessonRow from "./LessonRow";
 import "./ModulePage.css";
 
+// Finds the module for the URL and shows it, or a locked notice, a redirect or 404.
 export default function ModulePage() {
   const { unitId, moduleSlug } = useParams();
   const { getUnit, getModule, movedTo } = useCourse();

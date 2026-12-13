@@ -1,3 +1,6 @@
+/* QuizQuestions.css: styles for quiz questions: choices, answer boxes and
+   the teacher's feedback. (Also used on the grading page.) */
+
 .quiz-questions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .quiz-question { padding: 14px 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: var(--shadow-sm); }
 .quiz-question.quiz-build, .quiz-question.quiz-debug { background: var(--mc-soft, var(--surface-2)); }

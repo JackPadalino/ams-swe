@@ -1,3 +1,11 @@
+// UploadLessonView.jsx: an upload lesson (Dev Skills: Setting Up VS Code).
+//
+// The student uploads the folder they made in VS Code; uploading is the
+// hand-in, and the teacher checks it by hand.
+//
+// Exports:
+//   UploadLessonView (default)  props: unit, module, lesson, crumbs
+
 import { useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useProgress } from "../../context/ProgressContext";

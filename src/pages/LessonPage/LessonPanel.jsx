@@ -1,3 +1,12 @@
+// LessonPanel.jsx: the left side of a lesson: text, challenge or requirements, comments, and buttons.
+//
+// Exports:
+//   LessonPanel (default)  see the comment above it for props
+// Helpers in this file:
+//   SyntaxErrorBox  "Fix your HTML first"
+// Variables:
+//   TYPE_LABELS  how each lesson type is named in the header
+
 import Button from "../../components/Button/Button";
 import ChallengeList from "../../components/ChallengeList/ChallengeList";
 import CommentList from "../../components/CommentList/CommentList";
@@ -16,6 +25,7 @@ function SyntaxErrorBox({ error }) {
   );
 }
 
+// How each lesson type is named in the panel's header.
 const TYPE_LABELS = { reading: "Reading + questions", challenge: "Challenge", project: "Project", upload: "VS Code" };
 
 // Left side of a lesson: the reading, then either the challenge (lessons) or

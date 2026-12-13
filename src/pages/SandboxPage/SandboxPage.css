@@ -1,4 +1,10 @@
-/* The sandbox looks like a desktop code editor, not the rest of the app. */
+/* SandboxPage.css: styles for the code sandbox, which looks like a desktop
+   code editor instead of the rest of the app: title bar, Explorer (file list,
+   name boxes, images folder), tabs, preview and status bar.
+
+   Variables (on .ide): --ide-bg, --ide-panel, --ide-line, --ide-text,
+   --ide-dim, --ide-hover, --ide-active (the editor window's colors). */
+
 .ide {
   --ide-bg: #17132b;
   --ide-panel: #1d1836;

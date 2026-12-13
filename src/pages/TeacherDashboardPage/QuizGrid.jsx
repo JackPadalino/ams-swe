@@ -1,3 +1,10 @@
+// QuizGrid.jsx: (teacher) the Quizzes tab of "Who's where": students × quizzes, with status and points.
+//
+// Exports:
+//   QuizGrid (default)  props: quizzes, students, attempts, reviews
+// Variables:
+//   LABELS  what each cell state means (for hover text)
+
 import { Link } from "react-router-dom";
 import { quizResultsPath } from "../../lib/lessonStatus";
 import { gradedCount, totalOf } from "../../lib/quizStore";
@@ -17,6 +24,7 @@ function quizCell(attempt, review) {
   return { status: "submitted", text: "✓" };
 }
 
+// What each cell state means, for its hover text.
 const LABELS = { returned: "Graded and returned", graded: "Graded, not returned yet", submitted: "Submitted: needs grading", doing: "Working on it", todo: "Not started" };
 
 // Students × quizzes, the Quizzes tab of "Who's where". Each square opens

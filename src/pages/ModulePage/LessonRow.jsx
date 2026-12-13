@@ -1,3 +1,11 @@
+// LessonRow.jsx: one lesson in a module's list: number, title, type, time and status.
+//
+// Exports:
+//   LessonRow (default)  props: lesson, number, status, isCurrent
+// Variables:
+//   TYPE_LABELS   how each lesson type is named
+//   STATUS_PILLS  the pill for done, in progress and not started
+
 import { Link } from "react-router-dom";
 import { pathTo } from "../../lib/lessonStatus";
 import Pill from "../../components/Pill/Pill";
@@ -9,6 +17,7 @@ const STATUS_PILLS = {
   todo: <Pill>Not started</Pill>,
 };
 
+// A link to the lesson, highlighted if it's the one to do next.
 export default function LessonRow({ lesson, number, status, isCurrent }) {
   return (
     <Link to={pathTo(lesson)} className={`lesson-row ${isCurrent ? "current" : ""} ${lesson.type === "project" ? "project" : ""} ${lesson.devSkills ? "dev-skills" : ""}`}>

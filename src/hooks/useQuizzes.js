@@ -1,3 +1,15 @@
+// useQuizzes.js: React hooks for quizzes (see lib/quizStore.js for the data).
+//
+// Exports:
+//   useUnitQuizzes(unitId)           a unit's quizzes (no questions), live
+//   buildQuiz(meta, questions, unit) a quiz shaped like a lesson, for the code editor
+//   useQuiz(quizId)                  one quiz and its questions, live
+//   useAttempt(uid, quizId)          one student's answers, live
+//   useReview(uid, quizId, enabled)  the teacher's grades on them, live
+//   useQuizSaving(uid, quizId)       { save, submit, status } for taking a quiz
+//   useClassQuiz(quizId)             (teacher) every student's answers and grades for one quiz
+//   useClassQuizProgress(students, quizzes)  (teacher) the same for every quiz in a unit
+
 import { useEffect, useRef, useState } from "react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../lib/firebase";
@@ -84,6 +96,7 @@ export function useQuizSaving(uid, quizId, { preview = false } = {}) {
   const timer = useRef(null);
   const [status, setStatus] = useState("saved"); // "saved" | "saving" | "error"
 
+  // Saves everything waiting to be saved, right now.
   async function flush() {
     clearTimeout(timer.current);
     const fields = pending.current;
@@ -97,6 +110,7 @@ export function useQuizSaving(uid, quizId, { preview = false } = {}) {
     }
   }
 
+  // Queues fields to save once the student pauses (800 ms).
   function save(fields) {
     pending.current = { ...pending.current, ...fields };
     if (preview) return;
@@ -105,6 +119,7 @@ export function useQuizSaving(uid, quizId, { preview = false } = {}) {
     timer.current = setTimeout(flush, 800);
   }
 
+  // Hands the quiz in with these final answers and files.
   async function submit(fields) {
     clearTimeout(timer.current);
     pending.current = {};
@@ -113,6 +128,7 @@ export function useQuizSaving(uid, quizId, { preview = false } = {}) {
 
   // Save anything still waiting when the student leaves the page.
   useEffect(() => {
+    // Save when the tab is hidden (switching tabs, closing a laptop).
     const onHide = () => document.visibilityState === "hidden" && flush();
     window.addEventListener("pagehide", flush);
     document.addEventListener("visibilitychange", onHide);

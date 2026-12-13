@@ -1,6 +1,16 @@
-/* Theme tokens and base element styles. Component styles live next to each
-   component (components/Name/Name.css). The look: cream paper, ink outlines,
-   hard shadows, and one bright color per module. */
+/* theme.css: the Modern theme's tokens and base element styles, loaded on every page.
+
+   The look: cream paper, ink outlines, hard shadows, and one bright color per
+   module. Component styles live next to each component
+   (components/Name/Name.css); the Retro theme is in themes/geocities.css.
+
+   Variables (on :root):
+     --ink, --bg, --surface, --text…   colors used everywhere
+     --accent, --good, --warn, --bad   colors for actions and statuses (with -soft versions)
+     --shadow, --shadow-sm             the hard drop shadows
+     --sans, --mono                    fonts
+   Module colors: .c-orange, .c-blue… set --mc (the color), --mc-soft and --mc-text. */
+
 @import "@fontsource/space-grotesk/400.css";
 @import "@fontsource/space-grotesk/500.css";
 @import "@fontsource/space-grotesk/700.css";

@@ -1,3 +1,12 @@
+// readFolder.js: reads a VS Code project folder a student uploads.
+//
+// Exports:
+//   readFolder(fileList)  { files, skipped, error } from an <input webkitdirectory>
+//   filesToSave(files)    which files fit in Firestore's 1 MB limit, and which pictures don't
+// Variables:
+//   MAX_IMAGE_BYTES     pictures bigger than this are skipped
+//   SAVED_IMAGE_BUDGET  how much room saved pictures share
+
 // Reads a folder a student picked (from <input type="file" webkitdirectory>)
 // into { "index.html": text, "images/me.png": "data:image/png;base64,…" }.
 // Paths are relative to the folder they picked, the same paths their HTML uses.
@@ -8,6 +17,7 @@ const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // bigger pictures are skipped
 // Firestore documents max out at 1 MB, so saved pictures share this budget.
 const SAVED_IMAGE_BUDGET = 700 * 1024;
 
+// Reads a File as text or as a data URL (how: "text" | "dataURL").
 const readAs = (file, how) =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();

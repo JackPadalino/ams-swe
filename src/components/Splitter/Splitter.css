@@ -1,3 +1,5 @@
+/* Splitter.css: styles for the bars that resize panes, and the cursor while dragging. */
+
 .splitter { position: relative; background: var(--ink); touch-action: none; z-index: 1; }
 .splitter-columns { width: 8px; cursor: col-resize; }
 .splitter-rows { height: 8px; cursor: row-resize; }

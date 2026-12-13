@@ -1,3 +1,8 @@
+// Preview.jsx: the live preview of a student's page, in a fake browser window.
+//
+// Exports:
+//   Preview (default)  props: html, openUrl, title, delay. Ref: render()
+
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import Button from "../Button/Button";
 import "./Preview.css";
@@ -11,6 +16,8 @@ const Preview = forwardRef(function Preview({ html, openUrl, title = "my-page.ht
   const latestHtml = useRef(html);
   latestHtml.current = html;
 
+  // Shows the latest HTML now, and resolves with the page's Document once it
+  // (and its pictures) have loaded. Used when checking work.
   function render() {
     return new Promise((resolve) => {
       const frame = frameRef.current;

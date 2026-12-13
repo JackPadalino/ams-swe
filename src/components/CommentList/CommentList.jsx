@@ -1,7 +1,13 @@
+// CommentList.jsx: the teacher's comments on a student's lesson, and the box to write one.
+//
+// Exports:
+//   CommentList (default)  props: comments, onAdd, onEdit, onDelete, myUid, emptyText
+
 import { useState } from "react";
 import Button from "../Button/Button";
 import "./CommentList.css";
 
+// A Firestore timestamp as "Dec 4, 3:12 PM" (or "just now" before it's saved).
 function when(timestamp) {
   const date = timestamp?.toDate?.();
   return date ? date.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "just now";
@@ -13,6 +19,7 @@ function Comment({ comment, onSave, onDelete }) {
   const [draft, setDraft] = useState(null); // the text being edited, or null
   const [busy, setBusy] = useState(false);
 
+  // Saves the edited comment.
   async function save(e) {
     e.preventDefault();
     if (!draft.trim()) return;
@@ -25,6 +32,7 @@ function Comment({ comment, onSave, onDelete }) {
     }
   }
 
+  // Deletes the comment after asking.
   async function remove() {
     if (!window.confirm("Delete this comment? The student won't see it anymore. This can't be undone.")) return;
     setBusy(true);
@@ -72,6 +80,7 @@ export default function CommentList({ comments, onAdd, onEdit, onDelete, myUid, 
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
 
+  // Posts a new comment and clears the box.
   async function send(e) {
     e.preventDefault();
     if (!text.trim()) return;

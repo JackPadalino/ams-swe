@@ -1,3 +1,6 @@
+/* ModulePage.css: styles for a module page: its header, lesson rows, goals
+   and the VS Code downloads card. */
+
 .module-head { display: flex; gap: 20px; align-items: center; margin-bottom: 28px; }
 .module-head-icon {
   width: 84px;

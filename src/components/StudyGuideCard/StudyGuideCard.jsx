@@ -1,3 +1,8 @@
+// StudyGuideCard.jsx: the card linking to the study guides (unit and module pages).
+//
+// Exports:
+//   StudyGuideCard (default)  props: unit, module (opens that module's tab)
+
 import { studyGuidePath } from "../../lib/lessonStatus";
 import Button from "../Button/Button";
 import Card from "../Card/Card";

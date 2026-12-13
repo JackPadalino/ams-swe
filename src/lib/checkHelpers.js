@@ -1,3 +1,10 @@
+// checkHelpers.js: small helpers for writing lesson checks (checks.js files).
+//
+// Exports: textOf, wordCount, inlineStyle, elementsWithStyle, brokenStyles,
+// tagCounts, normalize, namesTag, numberNear, yourTurn, inYourTurn,
+// searchQuestionTip. Each is described above its definition, and the format
+// of a checks.js file is described just below.
+
 // Small helpers for writing lesson checks (checks.js in each lesson folder).
 //
 // A lesson's checks.js exports a list of checks:
@@ -37,6 +44,7 @@ export function textOf(el) {
   return (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 }
 
+// How many words are in an element's text.
 export function wordCount(el) {
   const text = textOf(el);
   return text ? text.split(" ").length : 0;

@@ -1,3 +1,11 @@
+// TopBar.jsx: the bar across the top of most pages.
+//
+// Shows the logo, breadcrumbs, who's signed in, the Theme menu and Sign out.
+// In the Retro theme, the scrolling Marquee shows under it.
+//
+// Exports:
+//   TopBar (default)  props: crumbs [{ label, to? }]
+
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { THEMES, useTheme } from "../../context/ThemeContext";
@@ -6,6 +14,7 @@ import Button from "../Button/Button";
 import Pill from "../Pill/Pill";
 import "./TopBar.css";
 
+// Up to two initials for the avatar circle, like "AS" for Ava Smith.
 function initials(name = "") {
   return name.split(/\s+/).filter(Boolean).map((part) => part[0]).join("").slice(0, 2).toUpperCase() || "?";
 }

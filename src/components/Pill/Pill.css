@@ -1,3 +1,5 @@
+/* Pill.css: styles for Pill labels and their tones (good, warn, bad, accent, yellow). */
+
 .pill {
   display: inline-flex;
   align-items: center;

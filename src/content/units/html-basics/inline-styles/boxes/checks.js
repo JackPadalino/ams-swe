@@ -1,6 +1,14 @@
+// checks.js for "Boxes, borders and cards" (Style It Inline).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { brokenStyles, inlineStyle, inYourTurn } from "@/lib/checkHelpers";
 
 // Only the YOUR TURN part counts, so the example card and picture can't pass these.
+
+// The student's card: the <div> in YOUR TURN that has a picture in it.
 const cardOf = (doc) => inYourTurn(doc, "div").find((div) => div.querySelector("img"));
 
 export default [

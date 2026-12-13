@@ -1,7 +1,13 @@
-// Firebase setup. Config comes from the VITE_FIREBASE_* variables in .env
-// (the ticketapp project, so students sign in with their ticketapp accounts).
-// `npm run dev:emulators` loads .env.emulators instead and talks to the local
-// emulators, so nothing touches real data.
+// firebase.js: connects the app to Firebase (Auth and Firestore).
+//
+// Config comes from the VITE_FIREBASE_* variables in .env (the ams-swe
+// Firebase project). `npm run dev:emulators` loads .env.emulators instead and
+// talks to the local emulators, so nothing touches real data.
+//
+// Exports:
+//   auth  Firebase Auth, for signing in
+//   db    Firestore, where progress, comments and quizzes are saved
+
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth } from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";

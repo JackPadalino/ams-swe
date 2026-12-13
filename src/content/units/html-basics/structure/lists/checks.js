@@ -1,6 +1,14 @@
+// checks.js for "Lists" (Structure & Text).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { inYourTurn, tagCounts, textOf } from "@/lib/checkHelpers";
 
 // Only the YOUR TURN part counts, so the example lists can't pass these.
+
+// How many <li> are directly inside a list.
 const itemsIn = (list) => [...list.children].filter((el) => el.tagName === "LI").length;
 
 export default [

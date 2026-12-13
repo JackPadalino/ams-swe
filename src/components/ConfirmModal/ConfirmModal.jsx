@@ -1,3 +1,8 @@
+// ConfirmModal.jsx: an "are you sure?" dialog over the page.
+//
+// Exports:
+//   ConfirmModal (default)  props: title, message, confirmLabel, onConfirm, onCancel, tone ("dark")
+
 import { useEffect, useRef } from "react";
 import Button from "../Button/Button";
 import "./ConfirmModal.css";
@@ -11,6 +16,7 @@ export default function ConfirmModal({ title, message, confirmLabel = "OK", onCo
 
   useEffect(() => {
     cancelRef.current?.focus();
+    // Escape cancels.
     const onKey = (e) => e.key === "Escape" && onCancel();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

@@ -15,7 +15,9 @@ import { applicationDefault, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 
 const args = process.argv.slice(2);
+// Whether a command-line flag (like --dry-run) was given.
 const flag = (name) => args.includes(name);
+// The value after a command-line option (like --project <id>).
 const option = (name) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
@@ -25,7 +27,9 @@ const dryRun = flag("--dry-run");
 // Same rules as courseRenames() in src/lib/loadCourse.js, read from disk.
 function renamesFromContent() {
   const root = new URL("../src/content/units/", import.meta.url).pathname;
+  // Reads a JSON file.
   const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+  // The folder names inside a folder.
   const dirs = (path) => readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
   const renames = {};
   for (const unitId of dirs(root)) {
@@ -60,6 +64,7 @@ if (flag("--emulator")) {
   initializeApp({ credential: applicationDefault(), projectId: option("--project") });
 }
 const db = getFirestore();
+// A lesson id as a Firestore document id (slashes become "~").
 const docIdFor = (lessonId) => lessonId.replaceAll("/", "~");
 
 let moved = 0;

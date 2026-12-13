@@ -1,9 +1,17 @@
+// UploadPanel.jsx: the right side of an upload lesson: choose a folder, see its files, preview the page.
+//
+// Exports:
+//   UploadPanel (default)  see the comment above it for props
+// Helpers in this file:
+//   PictureAlert  explains pictures that were too big to save, and how to fix them
+
 import { useRef, useState } from "react";
 import { buildPage } from "../../lib/buildPage";
 import { readFolder } from "../../lib/readFolder";
 import Button from "../../components/Button/Button";
 import Preview from "../../components/Preview/Preview";
 
+// Pictures are saved as data: URLs; everything else is text.
 const isPicture = (value) => value.startsWith("data:");
 
 // Shown when pictures in the folder were too big to upload, with how to fix it.
@@ -44,6 +52,7 @@ export default function UploadPanel({ files, previewRef, onUpload, notSaved }) {
     ? Object.keys(files).filter((path) => !left.has(path)).sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b)))
     : [];
 
+  // Reads the folder the student picked and hands it to onUpload.
   async function choose(e) {
     if (e.target.files.length === 0) return;
     setReading(true);

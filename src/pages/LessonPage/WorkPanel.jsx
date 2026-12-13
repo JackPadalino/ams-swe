@@ -1,3 +1,8 @@
+// WorkPanel.jsx: file tabs, the code editor and the live preview (lessons, the sandbox and quizzes).
+//
+// Exports:
+//   WorkPanel (default)  see the comment above it for props
+
 import { useEffect, useRef, useState } from "react";
 import { useWorkspace } from "../../context/WorkspaceContext";
 import { buildPage, pageToShow } from "../../lib/buildPage";
@@ -26,6 +31,7 @@ export default function WorkPanel({ unit, lesson, previewRef, blockPaste, syntax
   const page = pageToShow(files, activeFile);
   const openUrl = `/view/${lesson.id}${page === "index.html" ? "" : `?file=${encodeURIComponent(page)}`}`;
 
+  // Shows a short message in the tab bar for 3 seconds (like "paste blocked").
   function showNotice(text) {
     setNotice(text);
     clearTimeout(noticeTimer.current);

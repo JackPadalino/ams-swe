@@ -1,7 +1,15 @@
+// checks.js for "Dev Skills: Asking Questions, Doing Research" (Structure & Text).
+//
+// Exports (default): the checks behind Check my work, run in order, stopping at the first one that fails.
+// Each check is { label, hint, test } (or { question, … } for a question);
+// see src/lib/checkHelpers.js for the format and helpers.
+
 import { inYourTurn, namesTag, searchQuestionTip, tagCounts, textOf, wordCount } from "@/lib/checkHelpers";
 
 // Dev Skills: for each mission, a search question, the answer they found,
 // then the code. Search questions get a specific tip right away.
+
+// A check for one search question, using searchQuestionTip's rules for what makes it good.
 const searchCheck = (id, rules) => ({
   question: id,
   label: "Writes a good search question",

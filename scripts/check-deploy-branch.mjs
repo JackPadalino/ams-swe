@@ -2,6 +2,7 @@
 // committed work on main, so this stops the deploy otherwise.
 import { execSync } from "node:child_process";
 
+// Runs a git command and returns its output.
 const git = (cmd) => execSync(`git ${cmd}`, { encoding: "utf8" }).trim();
 
 const branch = git("rev-parse --abbrev-ref HEAD");

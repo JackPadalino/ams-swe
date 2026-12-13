@@ -1,3 +1,6 @@
+/* CodeEditor.css: the editor's container. Colors and fonts are in
+   CodeEditor.jsx (CodeMirror themes). */
+
 .code-editor {
   height: 100%;
   min-height: 0;

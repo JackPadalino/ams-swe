@@ -1,3 +1,13 @@
+// ChallengeList.jsx: a lesson's challenge: its questions and tasks, with feedback.
+//
+// Feedback follows the "productive struggle" rules in ProgressContext: "not
+// quite" first, the hint from the second wrong try, then a nudge to ask for help.
+//
+// Exports:
+//   ChallengeList (default)  the list (see the comment above it for props)
+// Variables:
+//   NOT_QUITE, STILL_STUCK   the feedback box's wording
+
 import { useState } from "react";
 import { HELP_PROMPT_AFTER_ATTEMPTS, HINT_AFTER_ATTEMPTS } from "../../context/ProgressContext";
 import { isFromApp } from "../../lib/appClipboard";
@@ -43,6 +53,7 @@ export default function ChallengeList({ checks, questions, progress, onSubmit, a
   const [blockedId, setBlockedId] = useState(null);
   const questionsById = Object.fromEntries(questions.map((q) => [q.id, q]));
 
+  // Blocks pasting text from outside the app into an answer box (students only).
   function guardPaste(event, id, text) {
     if (!blockPaste || isFromApp(text)) return;
     event.preventDefault();

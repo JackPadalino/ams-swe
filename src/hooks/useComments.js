@@ -1,3 +1,8 @@
+// useComments.js: the teacher's comments on one student's lesson, live.
+//
+// Exports:
+//   useComments(uid, lessonId)  [comments], oldest first
+
 import { useEffect, useState } from "react";
 import { watchComments } from "../lib/progressStore";
 

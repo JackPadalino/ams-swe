@@ -1,3 +1,6 @@
+/* TeacherDashboardPage.css: styles for the teacher dashboard: stats,
+   "Who's where" (lessons and quizzes), stuck students and hardest checks. */
+
 .teacher-dashboard { max-width: 1320px; }
 .teacher-dashboard-header { margin-bottom: 22px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 16px; }
 .teacher-dashboard-header .eyebrow { flex-basis: 100%; }

@@ -1,3 +1,5 @@
+/* StudentWorkPage.css: styles for the teacher's view of one student's work. */
+
 .student-work { max-width: 1320px; }
 .student-work-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
 .student-work-header h1 { font-size: 36px; margin-top: 4px; }

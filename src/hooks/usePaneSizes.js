@@ -1,3 +1,11 @@
+// usePaneSizes.js: how big each pane is, set by dragging the splitters.
+//
+// Exports:
+//   usePaneSizes(layout)  [sizes, setSize(name, value), resetSize(name)]
+// Variables:
+//   KEY       where sizes are remembered in localStorage
+//   DEFAULTS  starting sizes for each layout (lessons, uploads, the sandbox IDE, quizzes)
+
 import { useState } from "react";
 
 // How much room each pane gets in a lesson, as percentages. Each layout keeps
@@ -17,6 +25,7 @@ const DEFAULTS = {
   "quiz-stacked": { lesson: 45, code: 50 },
 };
 
+// Every saved size, or {} if there aren't any (or storage is blocked).
 function load() {
   try {
     return JSON.parse(localStorage.getItem(KEY)) ?? {};
@@ -30,6 +39,7 @@ export function usePaneSizes(layout) {
   const [saved, setSaved] = useState(load);
   const sizes = { ...DEFAULTS[layout], ...saved[layout] };
 
+  // Sets one size for this layout and remembers it.
   function update(name, value) {
     setSaved((all) => {
       const next = { ...all, [layout]: { ...all[layout], [name]: value } };

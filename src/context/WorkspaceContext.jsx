@@ -1,3 +1,10 @@
+// WorkspaceContext.jsx: the files open in the code editor (a lesson's, the sandbox's or a quiz's).
+//
+// Exports:
+//   WorkspaceProvider  holds the files and saves them as they change
+//   useWorkspace()     { files, activeFile, setActiveFile, updateFile, addFile,
+//                        removeFile, renameFile, resetFile, version }
+
 import { createContext, useContext, useRef, useState } from "react";
 import { useProgress } from "./ProgressContext";
 
@@ -18,6 +25,7 @@ export function WorkspaceProvider({ lesson, children, initialFiles, onSaveFiles 
   // file even when its name stays the same (like index.html after Start over).
   const [version, setVersion] = useState(0);
 
+  // Replaces the files, shows them, and saves them.
   function save(next) {
     filesRef.current = next;
     setFiles(next);
@@ -25,6 +33,7 @@ export function WorkspaceProvider({ lesson, children, initialFiles, onSaveFiles 
     else saveFiles(lesson.id, next);
   }
 
+  // Changes one file's text (the student typed).
   function updateFile(name, text) {
     save({ ...filesRef.current, [name]: text });
   }
@@ -36,6 +45,7 @@ export function WorkspaceProvider({ lesson, children, initialFiles, onSaveFiles 
     setVersion((v) => v + 1);
   }
 
+  // For the sandbox: deletes a file, opening another one if it was open.
   function removeFile(name) {
     const { [name]: _removed, ...rest } = filesRef.current;
     save(rest);
@@ -62,6 +72,7 @@ export function WorkspaceProvider({ lesson, children, initialFiles, onSaveFiles 
   return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>;
 }
 
+// The open files. Use inside <WorkspaceProvider>.
 export function useWorkspace() {
   const ctx = useContext(WorkspaceContext);
   if (!ctx) throw new Error("useWorkspace must be used inside <WorkspaceProvider>");

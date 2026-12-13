@@ -1,3 +1,8 @@
+// StuckList.jsx: (teacher) "Stuck students" on the dashboard.
+//
+// Exports:
+//   StuckList (default)  props: stuck from classStats.stuckList
+
 import Button from "../../components/Button/Button";
 
 // Students stuck on a check, most wrong tries first.

@@ -1,9 +1,15 @@
+// LessonContent.jsx: renders lesson, study guide and quiz text written in Markdown.
+//
+// Exports:
+//   LessonContent (default)  props: markdown, images, imageText
+
 import { useMemo } from "react";
 import { Marked } from "marked";
 import { useTheme } from "../../context/ThemeContext";
 import { squareCornersUrl } from "../../lib/squareCorners";
 import "./LessonContent.css";
 
+// Escapes text for use inside an HTML attribute.
 const escapeAttr = (text = "") => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 // Renders a lesson's Markdown. Lesson files are written by the teacher and
