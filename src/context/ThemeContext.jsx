@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 // personal home page). The choice is remembered in this browser only.
 // The theme is set as <html data-theme="…">, and styles/themes/*.css restyle
 // the app for it.
-export const THEMES = { modern: "Modern", geocities: "90's Retro" };
+export const THEMES = { modern: "Modern", geocities: "Retro" };
 const KEY = "ams-swe:theme";
 
 const ThemeContext = createContext(null);
