@@ -239,7 +239,7 @@
 :root[data-theme="geocities"] .study-guide-card { background: var(--mc-soft, var(--surface)); }
 
 /* ---- The code editor's surroundings (the editor's own colors are in CodeEditor.jsx) ---- */
-:root[data-theme="geocities"] .code-editor { background: #fff; }
+:root[data-theme="geocities"] .code-editor { background: #000; }
 :root[data-theme="geocities"] .file-tabs { background: #c0c0c0; border-bottom: 2px solid #808080; padding: 6px 8px 0; }
 :root[data-theme="geocities"] .file-tab { color: #000; font-family: var(--system); border-radius: 0; border: 2px solid; border-color: #fff #404040 transparent #fff; background: #c0c0c0; margin-bottom: -2px; }
 :root[data-theme="geocities"] .file-tab.active { background: #fff; color: #000; border-color: #fff #404040 #fff #fff; }

@@ -7,7 +7,7 @@
 //   CodeEditor (default)  see the comment above it for props
 // Variables:
 //   highlightStyle, editorTheme                   the Modern look (dark)
-//   ninetiesHighlightStyle, ninetiesTheme         the Retro look (a late-90s HTML editor)
+//   ninetiesHighlightStyle, ninetiesTheme         the Retro look (dark, like a DOS-era editor)
 //   looks                                         { themeId: those extensions }
 //   setErrorLine, errorLineField                  highlight the line with an HTML mistake
 
@@ -94,33 +94,37 @@ const editorTheme = EditorView.theme(
   { dark: true },
 );
 
-// The 90s GeoCities theme: a late-90s HTML editor. A white page, Courier New,
-// a gray gutter, navy tags, maroon attributes and blue values.
+// The Retro theme's editor: dark, like a DOS-era editor. A black page,
+// Courier New, and the old 16-color palette: cyan tags, yellow attributes,
+// bright green values, gray comments.
 const ninetiesHighlightStyle = HighlightStyle.define([
-  { tag: [t.tagName, t.angleBracket], color: "#000080", fontWeight: "bold" },
-  { tag: t.attributeName, color: "#800000" },
-  { tag: [t.attributeValue, t.string], color: "#0000ff" },
-  { tag: t.comment, color: "#008000", fontStyle: "italic" },
-  { tag: [t.propertyName], color: "#800080" },
-  { tag: [t.number, t.color, t.unit], color: "#ff0000" },
+  { tag: [t.tagName, t.angleBracket], color: "#55ffff", fontWeight: "bold" },
+  { tag: t.attributeName, color: "#ffff55" },
+  { tag: [t.attributeValue, t.string], color: "#55ff55" },
+  { tag: t.comment, color: "#808080", fontStyle: "italic" },
+  { tag: [t.propertyName], color: "#ff55ff" },
+  { tag: [t.number, t.color, t.unit], color: "#ff5555" },
   { tag: t.documentMeta, color: "#808080" },
-  { tag: t.invalid, color: "#ff0000", textDecoration: "underline wavy" },
+  { tag: t.invalid, color: "#ff5555", textDecoration: "underline wavy" },
 ]);
 
-const ninetiesTheme = EditorView.theme({
-  "&": { height: "100%", fontSize: "14px", backgroundColor: "#ffffff", color: "#000000" },
-  ".cm-scroller": { fontFamily: '"Courier New", Courier, monospace', lineHeight: "1.5", fontVariantLigatures: "none" },
-  ".cm-content": { padding: "8px 0", caretColor: "#000000" },
-  ".cm-gutters": { backgroundColor: "#c0c0c0", color: "#404040", borderRight: "2px solid #808080" },
-  ".cm-lineNumbers .cm-gutterElement": { padding: "0 8px 0 10px" },
-  ".cm-activeLine": { backgroundColor: "#ffffcc" },
-  ".cm-error-line": { backgroundColor: "rgba(255,0,0,0.25)" },
-  ".cm-activeLineGutter": { backgroundColor: "#a0a0a0", color: "#000000" },
-  ".cm-cursor": { borderLeftColor: "#000000", borderLeftWidth: "2px" },
-  "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "#a6caf0" },
-  "&.cm-focused .cm-matchingBracket": { backgroundColor: "#ffff00", outline: "1px solid #000000" },
-  "&.cm-focused": { outline: "none" },
-});
+const ninetiesTheme = EditorView.theme(
+  {
+    "&": { height: "100%", fontSize: "14px", backgroundColor: "#000000", color: "#c0c0c0" },
+    ".cm-scroller": { fontFamily: '"Courier New", Courier, monospace', lineHeight: "1.5", fontVariantLigatures: "none" },
+    ".cm-content": { padding: "8px 0", caretColor: "#ffff55" },
+    ".cm-gutters": { backgroundColor: "#202020", color: "#808080", borderRight: "2px solid #404040" },
+    ".cm-lineNumbers .cm-gutterElement": { padding: "0 8px 0 10px" },
+    ".cm-activeLine": { backgroundColor: "#101040" },
+    ".cm-error-line": { backgroundColor: "rgba(255,0,0,0.35)" },
+    ".cm-activeLineGutter": { backgroundColor: "#303030", color: "#ffffff" },
+    ".cm-cursor": { borderLeftColor: "#ffff55", borderLeftWidth: "2px" },
+    "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { backgroundColor: "#0000aa" },
+    "&.cm-focused .cm-matchingBracket": { backgroundColor: "#555500", outline: "1px solid #ffff55" },
+    "&.cm-focused": { outline: "none" },
+  },
+  { dark: true },
+);
 
 // The editor's colors for each app theme (see context/ThemeContext.jsx).
 const looks = {
