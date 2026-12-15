@@ -1,0 +1,15 @@
+{
+  "title": "Ghost Club card",
+  "order": 2,
+  "minutes": 20,
+  "questions": [
+    {
+      "id": "items",
+      "label": "How many list items (<li>) are on your page?"
+    },
+    {
+      "id": "width",
+      "label": "How wide is the ghost picture on your page, in pixels?"
+    }
+  ]
+}

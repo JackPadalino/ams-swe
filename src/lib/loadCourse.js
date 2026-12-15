@@ -4,11 +4,15 @@
 // lesson is just adding a folder (see src/content/README.md).
 //
 // Exports:
-//   loadCourse()          [units], each with its modules, lessons, capstone,
+//   loadCourse()          [units], each with its modules (with their lessons and
+//                         practice challenges), capstone,
 //                         downloads, sandbox and quiz templates
 //   courseRenames(units)  { oldId: currentId } for renamed units and lessons
 // Variables:
 //   unitFiles, moduleFiles, lessonFiles, …  every content file, keyed by path
+//                         (each practice/<slug>/solution.html is left out on
+//                         purpose: it's only for drawing goal.png, see
+//                         scripts/render-practice-goals.mjs)
 
 const unitFiles = import.meta.glob("../content/units/*/unit.json", { eager: true, import: "default" });
 const downloadFiles = import.meta.glob("../content/units/*/downloads/*", { eager: true, query: "?raw", import: "default" });
@@ -26,6 +30,11 @@ const lessonImages = import.meta.glob("../content/units/*/*/*/*.{svg,png,jpg,jpe
 const lessonSvgText = import.meta.glob("../content/units/*/*/*/*.svg", { eager: true, query: "?raw", import: "default" });
 const lessonStarters = import.meta.glob("../content/units/*/*/*/starter/*", { eager: true, query: "?raw", import: "default" });
 const lessonChecks = import.meta.glob("../content/units/*/*/*/checks.js", { eager: true, import: "default" });
+const practiceFiles = import.meta.glob("../content/units/*/*/practice/*/practice.json", { eager: true, import: "default" });
+const practiceBodies = import.meta.glob("../content/units/*/*/practice/*/practice.md", { eager: true, query: "?raw", import: "default" });
+const practiceImages = import.meta.glob("../content/units/*/*/practice/*/*.{svg,png,jpg,jpeg,gif,webp}", { eager: true, query: "?url", import: "default" });
+const practiceStarters = import.meta.glob("../content/units/*/*/practice/*/starter/*", { eager: true, query: "?raw", import: "default" });
+const practiceChecks = import.meta.glob("../content/units/*/*/practice/*/checks.js", { eager: true, import: "default" });
 
 // "../content/units/unit-1/structure/module.json" -> ["unit-1", "structure", "module.json"]
 function partsOf(path) {
@@ -64,6 +73,34 @@ function sandboxFor(unitId) {
     // { "images/tree.svg": svg text } so downloads include the pictures.
     downloadExtras: Object.fromEntries(Object.entries(filesIn(sandboxImageText, `${folder}images/`)).map(([name, text]) => [`images/${name}`, text])),
   };
+}
+
+// A module's practice challenges (practice/<slug>/ folders), shown at the
+// bottom of its study guide with their own code editor. They work like
+// lessons (starter files, checks.js, hints) but never count toward progress,
+// and show a picture of the finished page (goal.png) instead of example code.
+// Each saves under the id "<module id>/practice/<slug>".
+function practiceFor(unitId, moduleSlug) {
+  const folder = `../content/units/${unitId}/${moduleSlug}/practice/`;
+  return Object.entries(practiceFiles)
+    .filter(([path]) => path.startsWith(folder))
+    .map(([path, data]) => {
+      const slug = path.slice(folder.length).split("/")[0];
+      const own = `${folder}${slug}/`;
+      return {
+        questions: [],
+        ...data,
+        id: `${unitId}/${moduleSlug}/practice/${slug}`,
+        slug,
+        unitId,
+        type: "practice",
+        body: practiceBodies[`${own}practice.md`] ?? "",
+        images: filesIn(practiceImages, own),
+        starterFiles: filesIn(practiceStarters, `${own}starter/`),
+        checks: practiceChecks[`${own}checks.js`] ?? [],
+      };
+    })
+    .sort(byOrder);
 }
 
 // Ready-made quizzes the teacher can start a new quiz from
@@ -137,7 +174,7 @@ export function loadCourse() {
     if (!unit) continue;
     // study-guide.md: the module's study guide, which opens once its lessons are done.
     const studyGuide = studyGuides[path.replace("module.json", "study-guide.md")] ?? null;
-    const module = { ...data, id: `${unitId}/${moduleSlug}`, slug: moduleSlug, unitId, lessons: [], studyGuide };
+    const module = { ...data, id: `${unitId}/${moduleSlug}`, slug: moduleSlug, unitId, lessons: [], studyGuide, practice: practiceFor(unitId, moduleSlug) };
     unit.modules.push(module);
     modulesById[module.id] = module;
   }

@@ -58,6 +58,7 @@ export default function App() {
         <Route path="/learn/:unitId/:moduleSlug/:lessonSlug" element={<LessonPage />} />
         <Route path="/view/:unitId/sandbox" element={<ProjectViewPage />} />
         <Route path="/view/:unitId/:moduleSlug/:lessonSlug" element={<ProjectViewPage />} />
+        <Route path="/view/:unitId/:moduleSlug/practice/:practiceSlug" element={<ProjectViewPage />} />
         <Route path="/teacher" element={<RequireRole role="teacher"><TeacherDashboardPage /></RequireRole>} />
         <Route path="/teacher/students/:uid" element={<RequireRole role="teacher"><StudentWorkPage /></RequireRole>} />
         <Route path="/teacher/quizzes/:unitId/:quizId" element={<RequireRole role="teacher"><QuizResultsPage /></RequireRole>} />

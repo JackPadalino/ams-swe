@@ -1,0 +1,64 @@
+/* PracticeChallenges.css: the practice challenges at the bottom of a study
+   guide tab: challenge tabs, the task and goal picture, the embedded code
+   editor and preview, and the checklist. (The editor itself is styled by
+   LessonPage.css.) */
+
+.practice { margin-top: 34px; padding-top: 22px; border-top: 3px dashed var(--ink); }
+.practice h2 { font-size: 22px; margin: 0 0 6px; }
+.practice-intro { color: var(--text-muted); margin: 0 0 16px; }
+
+/* One tab per challenge, with ✓ once it's done */
+.practice-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.practice-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 700 14px var(--sans);
+  cursor: pointer;
+}
+.practice-tab:hover { background: var(--mc-soft); }
+.practice-tab.active { background: var(--mc); color: var(--mc-text); box-shadow: var(--shadow-sm); }
+.practice-tab:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.practice-tab-num { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); display: grid; place-items: center; font-size: 12px; }
+
+/* The task on the left, the goal picture on the right. Students read the
+   words off the picture, so it gets more room than the text. */
+.practice-task { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: start; margin-bottom: 16px; }
+.practice-task-text .eyebrow { color: var(--mc); margin-bottom: 4px; }
+.practice-task-text .lesson-content > :first-child { margin-top: 0; }
+.practice-goal { margin: 0; }
+.practice-goal a { display: block; }
+.practice-goal img {
+  display: block;
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+}
+.practice-goal figcaption { margin-top: 8px; font-size: 13px; font-weight: 700; text-align: center; }
+
+/* The editor and preview: a fixed height, since the page itself scrolls */
+.practice-editor { height: 520px; display: grid; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.practice-editor.stacked { height: 720px; }
+.practice-editor .work-panel { min-height: 0; }
+
+.practice-checks { margin-top: 18px; }
+.practice-checks h3 { font-size: 17px; margin: 0 0 12px; }
+.practice-checks .lesson-result { margin: 12px 0 0; }
+.practice-check-bar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 12px; }
+
+@media (max-width: 720px) {
+  .practice-task { grid-template-columns: 1fr; }
+  .practice-editor, .practice-editor.stacked { height: auto; }
+}
+
+/* Printing: the study guide only, without the practice editor. */
+@media print {
+  .practice { display: none !important; }
+}

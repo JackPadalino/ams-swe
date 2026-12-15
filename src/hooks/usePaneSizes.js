@@ -4,7 +4,7 @@
 //   usePaneSizes(layout)  [sizes, setSize(name, value), resetSize(name)]
 // Variables:
 //   KEY       where sizes are remembered in localStorage
-//   DEFAULTS  starting sizes for each layout (lessons, uploads, the sandbox IDE, quizzes)
+//   DEFAULTS  starting sizes for each layout (lessons, uploads, the sandbox IDE, quizzes, practice)
 
 import { useState } from "react";
 
@@ -23,6 +23,9 @@ const DEFAULTS = {
   // Quizzes: "lesson" is the questions, which need more room than a lesson.
   "quiz-side": { lesson: 42, code: 50 },
   "quiz-stacked": { lesson: 45, code: 50 },
+  // Practice challenges in the study guides: just the code and preview.
+  "practice-side": { lesson: 0, code: 50 },
+  "practice-stacked": { lesson: 0, code: 50 },
 };
 
 // Every saved size, or {} if there aren't any (or storage is blocked).

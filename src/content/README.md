@@ -18,6 +18,7 @@ units/
     url-params/               ← a module
       module.json             { "title": "URL Parameters", "order": 3, "color": "violet", "description": "…" }
       study-guide.md          the module's study guide / cheat sheet (always open; a tab on the unit's study guide page)
+      practice/trading-card/  a practice challenge, at the bottom of the study guide (see "Practice challenges" below)
       greeting-card/          ← a lesson
         lesson.json           { "title": "Greeting card: two parameters", "order": 3, "minutes": 20 }
         lesson.md             the lesson text students read on the left side
@@ -93,6 +94,39 @@ HyperText Markup Language.
 
 Leave a blank line after `</summary>` so the answer is read as Markdown.
 Printing the page shows every answer.
+
+## Practice challenges
+
+Each module's study guide ends with its practice challenges, each with its
+own code editor, preview and Check my work, right on the page. They work like
+lessons (starter files, a checks.js, hints from the second wrong try), but
+never count toward progress or unlocking. Work saves under the id
+`unit/module/practice/slug`.
+
+Practice shows **no example code and no solution**. Students get a picture
+of the finished page instead, so there's nothing to copy:
+
+```
+practice/trading-card/
+  practice.json     { "title": "Freddy's trading card", "order": 2, "minutes": 20 }
+                    (can also have "questions" and "skipSyntaxCheck", like lesson.json)
+  practice.md       "Build a page that looks like the picture", then a short list of
+                    what the page needs, in plain words (what it should do, not what
+                    to type). Students read the words off the picture, so only give
+                    what a picture can't show: picture paths, link addresses, the tab title.
+  starter/index.html  always the same bare file: <!DOCTYPE html> and empty <html>,
+                    <head> and <body> (a copy of the sandbox's), so students build it all
+  checks.js         like a lesson's: labels say what the page does ("Freddy's picture
+                    is a circle"), and hints point the way without giving the code
+  solution.html     one finished answer. The app never loads it: it's only for
+                    drawing goal.png, so it never reaches students' browsers.
+  goal.png          the picture students aim for, drawn from solution.html
+```
+
+After adding or changing a `solution.html`, draw its picture again with
+`npm run practice:goals` (it uses Google Chrome, without opening a window;
+`npm run practice:goals -- trading-card` draws just one), and commit the new
+`goal.png`. Check that the solution passes every check before you commit.
 
 ## Sandboxes
 

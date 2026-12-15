@@ -1,4 +1,5 @@
-// StudyGuidePage.jsx: a unit's study guides (/learn/:unit/study-guide), one tab per module.
+// StudyGuidePage.jsx: a unit's study guides (/learn/:unit/study-guide), one tab per module,
+// each ending with that module's practice challenges (PracticeChallenges).
 //
 // Exports:
 //   StudyGuidePage (default)
@@ -14,10 +15,12 @@ import Card from "../../components/Card/Card";
 import LessonContent from "../../components/LessonContent/LessonContent";
 import TopBar from "../../components/TopBar/TopBar";
 import NotFoundPage from "../NotFoundPage/NotFoundPage";
+import PracticeChallenges from "./PracticeChallenges";
 import "./StudyGuidePage.css";
 
 // A unit's study guides, one tab per module (each module's study-guide.md),
-// for reviewing before quizzes. Always open. ?module=<slug> picks the tab, so
+// for reviewing before quizzes, with the module's practice challenges and
+// their code editor at the bottom. Always open. ?module=<slug> picks the tab, so
 // links can open a module's guide and the browser's Back button works.
 export default function StudyGuidePage() {
   const { unitId } = useParams();
@@ -85,6 +88,8 @@ export default function StudyGuidePage() {
           <h2 className="study-guide-module-title">{module.title}</h2>
           {/* key: a fresh page per tab, so answers opened on one tab don't stay open on the next */}
           <LessonContent key={module.id} markdown={module.studyGuide} />
+          {/* key: switching modules starts on that module's first challenge */}
+          <PracticeChallenges key={`practice-${module.id}`} unit={unit} module={module} />
         </Card>
       </main>
     </div>
